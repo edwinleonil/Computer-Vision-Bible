@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="325" viewBox="0 0 980 325" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Pixels per feature: how much resolution is enough</title>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5f666e"/></marker></defs>
+<rect width="980" height="325" fill="#ffffff"/>
+<text x="15" y="28" font-size="18" font-weight="600" fill="#191919">Pixels per feature: how much resolution is enough</text>
+<text x="15" y="47" font-size="12" fill="#555">Rules of thumb from section 5.4. Confirm by trial.</text>
+<rect x="15" y="60" width="300" height="250" rx="8" fill="#f6f7f9" stroke="#dde1e6"/>
+<rect x="335" y="60" width="300" height="250" rx="8" fill="#f6f7f9" stroke="#dde1e6"/>
+<rect x="655" y="60" width="310" height="250" rx="8" fill="#f6f7f9" stroke="#dde1e6"/>
+<rect x="77" y="75" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="99" y="75" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="121" y="75" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="143" y="75" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="165" y="75" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="187" y="75" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="209" y="75" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="231" y="75" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="77" y="97" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="99" y="97" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="121" y="97" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="143" y="97" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="165" y="97" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="187" y="97" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="209" y="97" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="231" y="97" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="77" y="119" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="99" y="119" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="121" y="119" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="143" y="119" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="165" y="119" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="187" y="119" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="209" y="119" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="231" y="119" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="77" y="141" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="99" y="141" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="121" y="141" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="143" y="141" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="165" y="141" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="187" y="141" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="209" y="141" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="231" y="141" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="77" y="163" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="99" y="163" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="121" y="163" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="143" y="163" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="165" y="163" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="187" y="163" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="209" y="163" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="231" y="163" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="77" y="185" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="99" y="185" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="121" y="185" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="143" y="185" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="165" y="185" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="187" y="185" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="209" y="185" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="231" y="185" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="77" y="207" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="99" y="207" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="121" y="207" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="143" y="207" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="165" y="207" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="187" y="207" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="209" y="207" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="231" y="207" width="22" height="22" fill="#eef0f3" stroke="#c4c9cf"/>
+<rect x="143" y="119" width="22" height="22" fill="#9aa3ad" stroke="#c4c9cf"/>
+<rect x="165" y="119" width="22" height="22" fill="#9aa3ad" stroke="#c4c9cf"/>
+<rect x="187" y="119" width="22" height="22" fill="#9aa3ad" stroke="#c4c9cf"/>
+<rect x="143" y="141" width="22" height="22" fill="#9aa3ad" stroke="#c4c9cf"/>
+<rect x="165" y="141" width="22" height="22" fill="#9aa3ad" stroke="#c4c9cf"/>
+<rect x="187" y="141" width="22" height="22" fill="#9aa3ad" stroke="#c4c9cf"/>
+<rect x="143" y="163" width="22" height="22" fill="#9aa3ad" stroke="#c4c9cf"/>
+<rect x="165" y="163" width="22" height="22" fill="#9aa3ad" stroke="#c4c9cf"/>
+<rect x="187" y="163" width="22" height="22" fill="#9aa3ad" stroke="#c4c9cf"/>
+<circle cx="176.0" cy="152.0" r="31.9" fill="#41474e" fill-opacity="0.85"/>
+<text x="176.0" y="245" font-size="11" fill="#555" text-anchor="middle">defect covers about 3 × 3 pixels</text>
+<text x="27" y="268" font-size="13" font-weight="600" fill="#191919">Detect: at least 3 × 3 pixels</text><text x="27" y="286" font-size="11.5" fill="#555">on the smallest defect. Double the</text><text x="27" y="301" font-size="11.5" fill="#555">pixel count for a Bayer colour sensor.</text>
+<rect x="375" y="140" width="22" height="44" fill="#2b2b2b" stroke="#c4c9cf"/>
+<rect x="397" y="140" width="22" height="44" fill="#2b2b2b" stroke="#c4c9cf"/>
+<rect x="419" y="140" width="22" height="44" fill="#2b2b2b" stroke="#c4c9cf"/>
+<rect x="441" y="140" width="22" height="44" fill="#4d4d4d" stroke="#c4c9cf"/>
+<rect x="463" y="140" width="22" height="44" fill="#808080" stroke="#c4c9cf"/>
+<rect x="485" y="140" width="22" height="44" fill="#b3b3b3" stroke="#c4c9cf"/>
+<rect x="507" y="140" width="22" height="44" fill="#d9d9d9" stroke="#c4c9cf"/>
+<rect x="529" y="140" width="22" height="44" fill="#f2f2f2" stroke="#c4c9cf"/>
+<rect x="551" y="140" width="22" height="44" fill="#f2f2f2" stroke="#c4c9cf"/>
+<rect x="573" y="140" width="22" height="44" fill="#f2f2f2" stroke="#c4c9cf"/>
+<polyline points="386,128 408,128 430,128 452,118 474,106 496,94 518,84 540,80 562,80 584,80" fill="none" stroke="#257de0" stroke-width="2"/>
+<text x="375" y="70" font-size="10" fill="#666">intensity</text>
+<path d="M441,192 L441,198 L529,198 L529,192" stroke="#191919" fill="none" stroke-width="1.5"/>
+<text x="485" y="214" font-size="11" fill="#191919" text-anchor="middle">about 4 pixels across the edge</text>
+<text x="347" y="268" font-size="13" font-weight="600" fill="#191919">Locate an edge: about 4 pixels</text><text x="347" y="286" font-size="11.5" fill="#555">across the transition; subpixel</text><text x="347" y="301" font-size="11.5" fill="#555">methods then refine the position.</text>
+<text x="669" y="88" font-size="12" font-weight="600" fill="#191919">Size the camera</text>
+<text x="669" y="110" font-size="11.5" fill="#191919" font-family="Consolas, Menlo, monospace" xml:space="preserve">pixel size on the object =</text>
+<text x="669" y="126" font-size="11.5" fill="#191919" font-family="Consolas, Menlo, monospace" xml:space="preserve">   field of view ÷ pixels across</text>
+<text x="669" y="142" font-size="11.5" fill="#191919" font-family="Consolas, Menlo, monospace" xml:space="preserve"></text>
+<text x="669" y="158" font-size="11.5" fill="#191919" font-family="Consolas, Menlo, monospace" xml:space="preserve">pixels needed across =</text>
+<text x="669" y="174" font-size="11.5" fill="#191919" font-family="Consolas, Menlo, monospace" xml:space="preserve">   (field of view ÷ smallest feature)</text>
+<text x="669" y="190" font-size="11.5" fill="#191919" font-family="Consolas, Menlo, monospace" xml:space="preserve">   × pixels per feature</text>
+<rect x="669" y="210" width="282" height="40" rx="4" fill="#dbe9fb"/>
+<text x="677" y="226" font-size="11" fill="#191919">Example: 100 mm field, 0.2 mm defect, 3 px</text>
+<text x="677" y="242" font-size="11" fill="#191919">→ (100 ÷ 0.2) × 3 = 1,500 pixels across</text>
+<text x="667" y="278" font-size="13" font-weight="600" fill="#191919">Then add margin</text><text x="667" y="296" font-size="11.5" fill="#555">for positioning tolerance and lens quality.</text>
+</svg>

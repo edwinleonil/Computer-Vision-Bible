@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Lighting techniques at a glance</title>
+  <defs>
+    <marker id="ar" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#e07b00"/></marker>
+    <marker id="ab" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#257de0"/></marker>
+    <g id="cam"><rect x="-20" y="-40" width="40" height="26" rx="3" fill="#3a3f45"/><rect x="-12" y="-14" width="24" height="14" fill="#5f666e"/></g>
+    <style>
+      .bg{fill:#f6f7f9;stroke:#dde1e6}
+      .ray{stroke:#e07b00;stroke-width:2;fill:none;marker-end:url(#ar)}
+      .rayn{stroke:#e07b00;stroke-width:2;fill:none}
+      .sc{stroke:#257de0;stroke-width:2;fill:none;stroke-dasharray:5 3;marker-end:url(#ab)}
+      .part{fill:#9aa3ad}
+      .sil{fill:#41474e}
+      .lamp{fill:#f2a600;stroke:#b87400}
+      .t{font-size:13px;font-weight:600;fill:#191919}
+      .d{font-size:11.5px;fill:#555}
+      .s{font-size:10px;fill:#666}
+    </style>
+  </defs>
+  <rect width="980" height="620" fill="#ffffff"/>
+  <text x="15" y="28" font-size="18" font-weight="600" fill="#191919">Lighting techniques at a glance</text>
+  <text x="15" y="47" font-size="12" fill="#555">Side views. Orange: illumination. Blue dashed: light scattered by a defect into the lens. See section 5.1 for the full table.</text>
+
+  <!-- a Bright field -->
+  <g transform="translate(15,60)">
+    <rect class="bg" width="230" height="265" rx="8"/>
+    <use href="#cam" transform="translate(115,58)"/>
+    <rect class="lamp" x="76" y="64" width="24" height="8"/><rect class="lamp" x="130" y="64" width="24" height="8"/>
+    <rect class="part" x="55" y="184" width="120" height="14"/>
+    <path class="rayn" d="M89,72 L102,184"/><path class="ray" d="M102,184 L116,62"/>
+    <path class="rayn" d="M141,72 L128,184"/><path class="ray" d="M128,184 L114,62"/>
+    <text class="t" x="12" y="226">Bright field (ring light)</text>
+    <text class="d" x="12" y="244">Light reflects straight into the lens.</text>
+    <text class="d" x="12" y="259">Risk of glare on shiny parts.</text>
+  </g>
+
+  <!-- b Dark field -->
+  <g transform="translate(255,60)">
+    <rect class="bg" width="230" height="265" rx="8"/>
+    <use href="#cam" transform="translate(115,58)"/>
+    <rect class="lamp" x="16" y="160" width="28" height="10"/><rect class="lamp" x="186" y="160" width="28" height="10"/>
+    <rect class="part" x="55" y="184" width="120" height="14"/>
+    <path d="M110,184 L117,191 L124,184 z" fill="#41474e"/>
+    <path class="ray" d="M44,168 L96,183 L150,167"/>
+    <path class="ray" d="M186,168 L126,183"/>
+    <path class="sc" d="M117,182 L116,62"/>
+    <text class="s" x="128" y="206">scratch</text>
+    <text class="t" x="12" y="226">Dark field (low angle)</text>
+    <text class="d" x="12" y="244">Flat areas look dark; scratches,</text>
+    <text class="d" x="12" y="259">edges and texture glow.</text>
+  </g>
+
+  <!-- c Coaxial -->
+  <g transform="translate(495,60)">
+    <rect class="bg" width="230" height="265" rx="8"/>
+    <use href="#cam" transform="translate(115,58)"/>
+    <rect class="lamp" x="174" y="80" width="14" height="38"/>
+    <path d="M93,78 L137,122" stroke="#6b7380" stroke-width="2.5"/>
+    <text class="s" x="140" y="138">beam splitter</text>
+    <rect class="part" x="55" y="184" width="120" height="14"/>
+    <path class="ray" d="M172,94 L109,94 L109,182"/>
+    <path class="ray" d="M121,182 L121,62"/>
+    <text class="t" x="12" y="226">Coaxial (on axis)</text>
+    <text class="d" x="12" y="244">Flat mirror-like parts look even;</text>
+    <text class="d" x="12" y="259">defects that scatter look dark.</text>
+  </g>
+
+  <!-- d Dome -->
+  <g transform="translate(735,60)">
+    <rect class="bg" width="230" height="265" rx="8"/>
+    <use href="#cam" transform="translate(115,58)"/>
+    <path d="M35,184 A80,80 0 0 1 195,184" stroke="#f2a600" stroke-width="7" fill="none"/>
+    <rect x="103" y="96" width="24" height="14" fill="#f6f7f9"/>
+    <path d="M30,184 L200,184" stroke="#6b7380" stroke-width="1.5"/>
+    <path class="part" d="M75,184 A40,22 0 0 1 155,184 z"/>
+    <path class="ray" d="M57,128 L94,170"/><path class="ray" d="M173,128 L136,170"/>
+    <path class="ray" d="M42,165 L80,178"/><path class="ray" d="M188,165 L150,178"/>
+    <path class="ray" d="M85,111 L104,162"/><path class="ray" d="M145,111 L126,162"/>
+    <path class="ray" d="M115,158 L115,62"/>
+    <text class="t" x="12" y="226">Dome (cloudy day)</text>
+    <text class="d" x="12" y="244">Light from every direction: no</text>
+    <text class="d" x="12" y="259">hot spots on shiny, curved parts.</text>
+  </g>
+
+  <!-- e Diffuse backlight -->
+  <g transform="translate(15,335)">
+    <rect class="bg" width="230" height="265" rx="8"/>
+    <use href="#cam" transform="translate(115,58)"/>
+    <rect class="lamp" x="40" y="192" width="150" height="10"/>
+    <rect class="sil" x="90" y="140" width="50" height="40"/>
+    <path class="ray" d="M62,190 L104,62"/><path class="ray" d="M168,190 L126,62"/>
+    <path class="ray" d="M48,190 L48,150"/><path class="ray" d="M182,190 L182,150"/>
+    <text class="t" x="12" y="226">Diffuse backlight</text>
+    <text class="d" x="12" y="244">The part shows as a silhouette:</text>
+    <text class="d" x="12" y="259">outlines, holes and presence.</text>
+  </g>
+
+  <!-- f Collimated backlight + telecentric -->
+  <g transform="translate(255,335)">
+    <rect class="bg" width="230" height="265" rx="8"/>
+    <use href="#cam" transform="translate(115,40)"/>
+    <path d="M88,40 L142,40 L168,80 L62,80 z" fill="#5f666e"/>
+    <text class="s" x="172" y="64">telecentric</text><text class="s" x="172" y="76">lens</text>
+    <rect class="lamp" x="40" y="192" width="150" height="10"/>
+    <rect class="sil" x="95" y="140" width="40" height="40"/>
+    <path class="ray" d="M68,190 L68,84"/><path class="ray" d="M84,190 L84,84"/>
+    <path class="ray" d="M146,190 L146,84"/><path class="ray" d="M162,190 L162,84"/>
+    <text class="t" x="12" y="226">Collimated backlight</text>
+    <text class="d" x="12" y="244">Parallel rays and constant</text>
+    <text class="d" x="12" y="259">magnification for precise gauging.</text>
+  </g>
+
+  <!-- g Dark field backlight -->
+  <g transform="translate(495,335)">
+    <rect class="bg" width="230" height="265" rx="8"/>
+    <use href="#cam" transform="translate(115,58)"/>
+    <rect x="55" y="126" width="120" height="16" fill="#dbe9fb" stroke="#257de0"/>
+    <path d="M109,126 L115,133 L121,126" stroke="#41474e" stroke-width="2" fill="none"/>
+    <rect class="lamp" x="28" y="182" width="44" height="8"/><rect class="lamp" x="158" y="182" width="44" height="8"/>
+    <rect x="88" y="182" width="54" height="8" fill="#222"/>
+    <text class="s" x="103" y="204">light stop</text>
+    <path class="ray" d="M50,180 L22,92"/><path class="ray" d="M180,180 L208,92"/>
+    <path class="ray" d="M66,180 L110,144"/>
+    <path class="sc" d="M115,126 L115,62"/>
+    <text class="t" x="12" y="226">Dark field backlight</text>
+    <text class="d" x="12" y="244">Clear parts: only scratches and</text>
+    <text class="d" x="12" y="259">embossing scatter into the lens.</text>
+  </g>
+
+  <!-- h Cross polarised -->
+  <g transform="translate(735,335)">
+    <rect class="bg" width="230" height="265" rx="8"/>
+    <use href="#cam" transform="translate(115,58)"/>
+    <rect x="99" y="60" width="32" height="6" fill="#222"/>
+    <text class="s" x="136" y="67">analyser</text>
+    <rect class="lamp" x="26" y="84" width="28" height="12"/>
+    <path class="ray" d="M48,98 L106,182"/>
+    <path d="M54,126 L76,111" stroke="#222" stroke-width="4"/>
+    <text class="s" x="14" y="144">polariser</text>
+    <path class="rayn" d="M106,184 L113,70"/>
+    <text x="120" y="96" font-size="11" fill="#191919">glare blocked</text>
+    <rect class="part" x="55" y="184" width="120" height="14"/>
+    <text class="t" x="12" y="226">Cross polarised</text>
+    <text class="d" x="12" y="244">Analyser at 90° to the polariser</text>
+    <text class="d" x="12" y="259">blocks specular glare.</text>
+  </g>
+</svg>

@@ -16,7 +16,7 @@
 |---|---|---|
 | v0.1 | – | First draft: acquisition technologies, processing, traditional and AI methods, material and task guides, matrices, checklists. |
 | v0.2 | – | Added technical guidance from the STEMMER IMAGING *Imaging & Vision Handbook 2016/17* (preview edition) on illumination, optics, cameras, acquisition, software and system integration. Its physical principles, rules of thumb and worked examples remain valid; its product-level figures are marked **(2016 figure)**. |
-| v0.3 | 18 December 2026 | Added section [13](#13-sector-guide-aerospace-manufacturing), the aerospace sector guide, with checked standards sources. Navigation: full contents list, linked cross-references, quick selection table grouped by task with links to details, and a marker register in section [19](#19-open-items-for-the-team). |
+| v0.3 | 18 December 2026 | Added section [13](#13-sector-guide-aerospace-manufacturing), the aerospace sector guide, with checked standards sources. Navigation: full contents list, linked cross-references, quick selection table grouped by task with links to details, diagrams (workflow, sensor layouts, line scan, spectral bands, 3D ranges, lighting, pixels per feature), Mermaid flowcharts, and a marker register in section [19](#19-open-items-for-the-team). |
 
 ---
 
@@ -166,6 +166,8 @@
 4. **Choose the method** (traditional rules, AI, or a hybrid).
 5. **Validate** against agreed acceptance criteria (false reject, escape rate, measurement repeatability).
 
+![Five step workflow: define, make it visible, choose the sensor, choose the method, validate](images/selection-workflow.svg)
+
 **Reading the tables.**
 
 | Symbol | Meaning |
@@ -295,9 +297,35 @@ Find the closest row, then follow the **Details** links for the full guidance. J
 
 ## 3. Decision flowcharts
 
-These text flowcharts are first pass guides. Always confirm with a feasibility trial.
+These flowcharts are first pass guides. Each has a text version underneath for viewers that do not render Mermaid. Always confirm with a feasibility trial.
 
 ### 3.1 Which acquisition modality?
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "14px", "lineColor": "#9aa3ad", "textColor": "#191919", "primaryColor": "#e8f1fc", "primaryTextColor": "#191919", "primaryBorderColor": "#257de0", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff"}, "flowchart": {"padding": 18, "nodeSpacing": 28, "rankSpacing": 55, "wrappingWidth": 220}}}%%
+flowchart LR
+  S(["What must be<br/>detected or measured?"]):::q
+  S -->|"Colour or<br/>colour difference"| C1["Colour camera<br/>+ calibrated,<br/>stable lighting"]:::ans
+  S -->|"Shape, height,<br/>flatness, volume"| C2["Go to 3.2<br/>(3D selection)"]:::ans
+  S -->|"Surface defect"| D{"What kind<br/>of surface?"}:::q
+  D -->|"Flat and<br/>mirror-like"| D1["Coaxial<br/>(collimated coaxial<br/>for shallow dents)"]:::ans
+  D -->|"Shiny, curved<br/>or undulating"| D2["Dome, flat dome or<br/>advanced coaxial<br/>+ polarisation"]:::ans
+  D -->|"Shiny with<br/>µm-scale relief"| D3["Shape from shading /<br/>photometric stereo"]:::ans
+  D -->|"Transparent part"| D4["Dark field backlight<br/>or edge injected light"]:::ans
+  D -->|"Moving web or<br/>very long part"| D5["Line scan<br/>(TDI if light limited)"]:::ans
+  D -->|"Otherwise"| D6["Monochrome area scan,<br/>lighting matched<br/>to the defect"]:::ans
+  S -->|"Material, moisture,<br/>contamination<br/>not visible in RGB"| C3["Hyperspectral or<br/>multispectral<br/>(VNIR or SWIR)"]:::ans
+  S -->|"Stress in transparent<br/>plastic or glass"| C4["Polarised imaging,<br/>backlit, crossed<br/>polarisers"]:::ans
+  S -->|"Subsurface defect<br/>or delamination"| C5["Active thermal<br/>+ X-ray or ultrasound<br/>if needed"]:::ans
+  S -->|"2D silhouette dimension,<br/>tight tolerance"| C6["Monochrome<br/>+ telecentric lens<br/>+ telecentric backlight"]:::ans
+  S -->|"Text, code, label"| C7["Area scan, mono<br/>or colour, lighting<br/>for the mark type"]:::ans
+  classDef ans fill:#e8f1fc,stroke:#257de0,stroke-width:1.5px,color:#191919
+  classDef q fill:#ffffff,stroke:#5f666e,stroke-width:1.5px,color:#191919
+  linkStyle default stroke:#9aa3ad,stroke-width:2px
+```
+
+<details>
+<summary>Text version</summary>
 
 ```text
 START: What must be detected or measured?
@@ -326,9 +354,36 @@ START: What must be detected or measured?
 └─ Text, code, label? ───────────────────────► Area scan mono or colour, lighting for mark type
 ```
 
+</details>
+
 **Read next.** Colour [4.2](#42-colour-cameras) · 3D [3.2](#32-which-depth-or-3d-technology) · surface lighting [5.1](#51-lighting-techniques), [5.2](#52-lighting-choices-by-surface-type) · photometric stereo [4.7.6](#476-photometric-stereo) · line scan [4.4](#44-line-scan-cameras-line-scanners) · hyperspectral [4.5](#45-hyperspectral-imaging-and-multispectral) · polarisation [4.3](#43-polarised-cameras) · thermal and SWIR [4.6](#46-other-spectral-and-thermal-options-swir-nir-uv-thermal) · telecentric gauging [5.5](#55-lens-types), [12.2](#122-dimensional-measurement-and-cmm-style-tasks) · codes and text [8.6](#86-ocr-and-code-reading)
 
 ### 3.2 Which depth or 3D technology?
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "14px", "lineColor": "#9aa3ad", "textColor": "#191919", "primaryColor": "#e8f1fc", "primaryTextColor": "#191919", "primaryBorderColor": "#257de0", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff"}, "flowchart": {"padding": 18, "nodeSpacing": 28, "rankSpacing": 55, "wrappingWidth": 220}}}%%
+flowchart TD
+  S(["What field of view<br/>and accuracy<br/>are needed?"]):::q
+  S --> M{"Micrometre level,<br/>small field<br/>(under ~50 mm)"}:::q
+  M -->|"Surface point<br/>or thickness"| M1["Chromatic confocal<br/>or focus variation"]:::ans
+  M -->|"Area"| M2["Fringe projection<br/>(blue light) or<br/>microscopy-based 3D"]:::ans
+  S --> T{"Tens of µm to sub mm,<br/>~50 mm to ~1 m"}:::q
+  T -->|"Stationary part,<br/>full surface"| T1["Structured light<br/>(fringe projection)"]:::ans
+  T -->|"Part moving<br/>on conveyor"| T2["Laser line<br/>triangulation<br/>(profile + motion)"]:::ans
+  T -->|"Very glossy<br/>or specular"| T3["Deflectometry,<br/>matte spray or<br/>multi exposure"]:::ans
+  S --> L{"Sub mm to mm,<br/>0.5 m to several m"}:::q
+  L -->|"Textured,<br/>well lit scene"| L1["Passive stereo"]:::ans
+  L -->|"Low texture<br/>or dim"| L2["Active stereo<br/>(IR projector) or<br/>structured light"]:::ans
+  L -->|"Frame rate and<br/>compactness"| L3["Time of flight<br/>(lower accuracy)"]:::ans
+  S -->|"Fine relief,<br/>scratches, embossing"| R["Photometric<br/>stereo"]:::ans
+  S -->|"Large objects,<br/>outdoor, long range"| X["LiDAR or<br/>photogrammetry<br/>with targets"]:::ans
+  classDef ans fill:#e8f1fc,stroke:#257de0,stroke-width:1.5px,color:#191919
+  classDef q fill:#ffffff,stroke:#5f666e,stroke-width:1.5px,color:#191919
+  linkStyle default stroke:#9aa3ad,stroke-width:2px
+```
+
+<details>
+<summary>Text version</summary>
 
 ```text
 START: What field of view and accuracy are needed?
@@ -352,9 +407,29 @@ START: What field of view and accuracy are needed?
 └─ Large objects / outdoor / long range ─────► LiDAR or photogrammetry with targets
 ```
 
+</details>
+
 **Read next.** Structured light [4.7.1](#471-structured-light-fringe-projection) · laser triangulation [4.7.2](#472-laser-line-triangulation-profilers) · passive stereo [4.7.3](#473-passive-stereo-vision) · active stereo [4.7.4](#474-active-stereo-and-infrared-depth-cameras) · time of flight [4.7.5](#475-time-of-flight-tof) · photometric stereo [4.7.6](#476-photometric-stereo) · deflectometry [4.7.7](#477-deflectometry) · other options [4.7.8](#478-other-3d-options-brief) · side by side comparison [4.7.9](#479-3d-technology-comparison)
 
 ### 3.3 Traditional vision, AI or hybrid?
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "14px", "lineColor": "#9aa3ad", "textColor": "#191919", "primaryColor": "#e8f1fc", "primaryTextColor": "#191919", "primaryBorderColor": "#257de0", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff"}, "flowchart": {"padding": 18, "nodeSpacing": 28, "rankSpacing": 55, "wrappingWidth": 220}}}%%
+flowchart TD
+  S{"Is the appearance<br/>well defined and<br/>consistent?"}:::q
+  S -->|"Yes, rules<br/>can be written"| T["Traditional vision<br/>(explainable, easy<br/>to validate)"]:::ans
+  S -->|"No, high<br/>natural variation"| N{"What data<br/>and outputs?"}:::q
+  N -->|"Plenty of labelled<br/>defect images"| N1["Supervised AI<br/>(classification,<br/>detection,<br/>segmentation)"]:::ans
+  N -->|"Few or no<br/>defect images"| N2["Unsupervised or<br/>one class anomaly<br/>detection"]:::ans
+  N -->|"Measurement<br/>needed too"| N3["Hybrid<br/>(AI finds,<br/>classical measures)"]:::ans
+  S -->|"Safety critical or<br/>regulated, in<br/>either case"| Q["Traditional or hybrid<br/>with documented<br/>validation; AI as a<br/>secondary check"]:::ans
+  classDef ans fill:#e8f1fc,stroke:#257de0,stroke-width:1.5px,color:#191919
+  classDef q fill:#ffffff,stroke:#5f666e,stroke-width:1.5px,color:#191919
+  linkStyle default stroke:#9aa3ad,stroke-width:2px
+```
+
+<details>
+<summary>Text version</summary>
 
 ```text
 START: Is the defect or object appearance well defined and consistent?
@@ -370,6 +445,8 @@ START: Is the defect or object appearance well defined and consistent?
 └─ Safety critical or regulated?
     └─► Prefer traditional or hybrid with documented validation; add AI as secondary check
 ```
+
+</details>
 
 **Read next.** Traditional vision [7](#7-traditional-machine-vision) · choosing an AI task [8.1](#81-choosing-the-task-type) · anomaly detection [8.7](#87-anomaly-detection-unsupervised-and-semi-supervised) · hybrid approaches [9](#9-traditional-versus-ai-and-hybrid-approaches) · validation [17.2](#172-acceptance-criteria-and-validation) · regulated aerospace work [13.5](#135-quality-standards-certification-and-validation)
 
@@ -514,6 +591,8 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 
 **Do you really need colour?** Many algorithms work on contrast alone, and a colour camera costs spatial resolution, bandwidth and processing. Where only a colour *difference* matters, a monochrome camera with coloured lighting or a colour filter is often more stable. Use colour cameras when colours must be measured or many colours distinguished.
 
+![Pixel layouts of monochrome, Bayer colour, 3 chip prism and polarised sensors](images/sensor-pixel-layouts.svg)
+
 **Colour camera architectures**
 
 | Type | How it works | Strengths | Limitations | Best for |
@@ -578,6 +657,8 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 **What it is.** A camera with one (or a few) rows of pixels that builds an image line by line as the object or camera moves.
 
 **How it works.** The part moves past the sensor, typically triggered by an encoder so each line has a precise spatial position. Lines are assembled into a 2D image of arbitrary length. Variants include multi line (TDI) sensors that integrate light over several lines for higher sensitivity at high speed, and tri linear colour line scan.
+
+![Area scan captures a 2D frame per trigger; line scan builds the image line by line from encoder pulses](images/area-scan-vs-line-scan.svg)
 
 **Indicative performance.** Line widths range from about 512 pixels to well over 16,000 pixels. Line rates run from kilohertz into the hundreds of kilohertz class. `[CONFIRM]` against datasheets for the specific sensor.
 
@@ -684,6 +765,8 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 | Active thermography | LWIR plus heating (flash or lock in) | Subsurface delaminations and voids | Composite panels, bonded joints, coatings | Complementary to ultrasound and X-ray |
 | MWIR thermal (MCT or InSb) | about 3 to 8 µm | Emitted and reflected heat, hot processes | High temperature process monitoring, gas and specialist thermography | Cooled detectors, high cost |
 | X-ray (via scintillator and camera) | Below 10 nm | Internal structure, density | Foreign bodies, voids, assembly checks inside packages | A phosphor or scintillator converts X-rays to visible light for the camera; radiation safety applies |
+
+![Spectral bands from UV to LWIR on a log wavelength scale, with what each reveals and the detector that covers it](images/spectral-bands.svg)
 
 **Infrared band definitions.** Usage varies between sources. The handbook gives NIR about 750 to 1400 nm, SWIR about 1.4 to 3 µm, MWIR about 3 to 8 µm, LWIR about 8 to 15 µm and far infrared beyond 15 µm. In machine vision, "SWIR camera" usually means an InGaAs camera covering about 900 to 1700 nm. State the actual wavelength range in specifications to avoid confusion.
 
@@ -873,6 +956,8 @@ where Z is distance, f is focal length in pixels, B is baseline and Δd is the d
 | Deflectometry | Very high for slope | Small to medium | Medium | Poor | Excellent | n/a | Fair | Medium to high | Medium |
 | Chromatic confocal | Very high | Very short | Point or line | Limited | Good | OK | Good | High | High |
 
+![Indicative accuracy and working range of 3D sensing technologies on log scales](images/3d-technology-map.svg)
+
 ---
 ### 4.8 Specialist cameras
 
@@ -914,6 +999,8 @@ Lighting design usually decides whether an inspection works, yet it is the eleme
 ### 5.1 Lighting techniques
 
 **Bright field versus dark field.** Imagine replacing the part with a flat mirror. In **bright field** lighting, light reflected by the mirror enters the lens, so flat areas look bright. In **dark field** lighting, the mirror would reflect the light away from the lens, so flat areas look dark and only light scattered by edges, scratches, particles or engraving reaches the camera.
+
+![Side view diagrams of eight lighting techniques: bright field, dark field, coaxial, dome, diffuse backlight, collimated backlight, dark field backlight and cross polarised](images/lighting-techniques.svg)
 
 | Technique | Geometry | Reveals | Best for | Watch out for |
 |---|---|---|---|---|
@@ -976,6 +1063,8 @@ Lighting design usually decides whether an inspection works, yet it is the eleme
 `pixel size on the object = field of view ÷ number of pixels across that axis`
 
 `required pixels across = (field of view ÷ smallest feature) × pixels per feature`
+
+![At least 3 by 3 pixels on the smallest defect, about 4 pixels across an edge, and the formula for pixels needed](images/pixels-per-feature.svg)
 
 **Basic lens relationships (thin lens approximation)**
 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="422" viewBox="0 0 980 422" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>3D sensing technologies: accuracy and working range</title>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5f666e"/></marker></defs>
+<rect width="980" height="422" fill="#ffffff"/>
+<text x="15" y="28" font-size="18" font-weight="600" fill="#191919">3D sensing technologies: accuracy and working range</text>
+<text x="15" y="47" font-size="12" fill="#555">Log scales. Each bar spans the typical range for that technology. See section 4.7.9 for surface and cost factors.</text>
+<text x="250" y="80" font-size="13" font-weight="600" fill="#191919">Typical accuracy</text>
+<text x="250" y="95" font-size="11" fill="#666">finer to the left</text>
+<text x="625" y="80" font-size="13" font-weight="600" fill="#191919">Typical field of view or range</text>
+<text x="625" y="95" font-size="11" fill="#666">larger to the right</text>
+<line x1="250.0" y1="110" x2="250.0" y2="350" stroke="#e6e8eb"/><text x="250.0" y="366" font-size="10.5" fill="#555" text-anchor="middle">0.1 µm</text>
+<line x1="307.5" y1="110" x2="307.5" y2="350" stroke="#e6e8eb"/><text x="307.5" y="366" font-size="10.5" fill="#555" text-anchor="middle">1 µm</text>
+<line x1="365.0" y1="110" x2="365.0" y2="350" stroke="#e6e8eb"/><text x="365.0" y="366" font-size="10.5" fill="#555" text-anchor="middle">10 µm</text>
+<line x1="422.5" y1="110" x2="422.5" y2="350" stroke="#e6e8eb"/><text x="422.5" y="366" font-size="10.5" fill="#555" text-anchor="middle">0.1 mm</text>
+<line x1="480.0" y1="110" x2="480.0" y2="350" stroke="#e6e8eb"/><text x="480.0" y="366" font-size="10.5" fill="#555" text-anchor="middle">1 mm</text>
+<line x1="537.5" y1="110" x2="537.5" y2="350" stroke="#e6e8eb"/><text x="537.5" y="366" font-size="10.5" fill="#555" text-anchor="middle">10 mm</text>
+<line x1="595.0" y1="110" x2="595.0" y2="350" stroke="#e6e8eb"/><text x="595.0" y="366" font-size="10.5" fill="#555" text-anchor="end">100 mm</text>
+<line x1="625.0" y1="110" x2="625.0" y2="350" stroke="#e6e8eb"/><text x="625.0" y="366" font-size="10.5" fill="#555" text-anchor="start">0.1 mm</text>
+<line x1="692.0" y1="110" x2="692.0" y2="350" stroke="#e6e8eb"/><text x="692.0" y="366" font-size="10.5" fill="#555" text-anchor="middle">1 mm</text>
+<line x1="759.0" y1="110" x2="759.0" y2="350" stroke="#e6e8eb"/><text x="759.0" y="366" font-size="10.5" fill="#555" text-anchor="middle">10 mm</text>
+<line x1="826.0" y1="110" x2="826.0" y2="350" stroke="#e6e8eb"/><text x="826.0" y="366" font-size="10.5" fill="#555" text-anchor="middle">100 mm</text>
+<line x1="893.0" y1="110" x2="893.0" y2="350" stroke="#e6e8eb"/><text x="893.0" y="366" font-size="10.5" fill="#555" text-anchor="middle">1 m</text>
+<line x1="960.0" y1="110" x2="960.0" y2="350" stroke="#e6e8eb"/><text x="960.0" y="366" font-size="10.5" fill="#555" text-anchor="middle">10 m</text>
+<line x1="250" y1="350" x2="595" y2="350" stroke="#8a929b"/><line x1="625" y1="350" x2="960" y2="350" stroke="#8a929b"/>
+<text x="238" y="134.0" font-size="12" fill="#191919" text-anchor="end">Chromatic confocal / focus variation</text>
+<rect x="250.0" y="124.0" width="74.8" height="12" rx="6" fill="#257de0"/>
+<rect x="671.8" y="124.0" width="113.8" height="12" rx="6" fill="#257de0"/>
+<text x="238" y="174.0" font-size="12" fill="#191919" text-anchor="end">Laser line triangulation</text>
+<rect x="307.5" y="164.0" width="132.3" height="12" rx="6" fill="#257de0"/>
+<rect x="759.0" y="164.0" width="134.0" height="12" rx="6" fill="#257de0"/>
+<text x="238" y="214.0" font-size="12" fill="#191919" text-anchor="end">Structured light (fringe projection)</text>
+<rect x="324.8" y="204.0" width="125.1" height="12" rx="6" fill="#257de0"/>
+<rect x="779.2" y="204.0" width="113.8" height="12" rx="6" fill="#257de0"/>
+<text x="238" y="254.0" font-size="12" fill="#191919" text-anchor="end">Active stereo (IR projector)</text>
+<rect x="449.9" y="244.0" width="70.3" height="12" rx="6" fill="#257de0"/>
+<rect x="846.2" y="244.0" width="78.8" height="12" rx="6" fill="#257de0"/>
+<text x="238" y="294.0" font-size="12" fill="#191919" text-anchor="end">Passive stereo</text>
+<rect x="462.7" y="284.0" width="57.5" height="12" rx="6" fill="#257de0"/>
+<rect x="872.8" y="284.0" width="67.0" height="12" rx="6" fill="#257de0"/>
+<text x="238" y="334.0" font-size="12" fill="#191919" text-anchor="end">Time of flight</text>
+<rect x="480.0" y="324.0" width="84.9" height="12" rx="6" fill="#257de0"/>
+<rect x="872.8" y="324.0" width="87.2" height="12" rx="6" fill="#257de0"/>
+<text x="15" y="392" font-size="10.5" fill="#666">Indicative ranges for orientation only, from sections 3.2 and 4.7.1 to 4.7.8 [CONFIRM]. Real performance depends on the system, surface, calibration and stand-off.</text>
+<text x="15" y="407" font-size="10.5" fill="#666">Photometric stereo and deflectometry are not shown: they measure surface relief and slope rather than absolute height.</text>
+</svg>
