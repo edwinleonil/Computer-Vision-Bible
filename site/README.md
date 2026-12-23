@@ -20,3 +20,5 @@ Search works in the built site (`npm run build`, then `npm run preview`), not in
 ## Publishing
 
 `.github/workflows/site.yml` builds, tests and publishes on every push to `main`. Turn it on once in the GitHub repository: **Settings > Pages > Source: GitHub Actions**.
+
+If the deploy job fails with `Failed to create deployment (status: 404)`, a repository administrator should check that GitHub Pages is enabled with that source. Then rerun the failed workflow from the Actions tab, or run the Website workflow on `main` using **Run workflow**.
