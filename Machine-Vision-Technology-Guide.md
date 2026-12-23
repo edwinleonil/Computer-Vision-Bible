@@ -1,22 +1,23 @@
 # Machine Vision Technology and Application Guide
 
-**Purpose.** A selection reference for the team's machine vision capability. It explains each acquisition technology, processing method and AI technique, and links them to use cases in inspection, dimensional measurement (CMM style), stereo and depth sensing, tracking and anomaly detection across metals, plastics and glass, textiles and web materials, food, packaging and electronics, and composites such as carbon fibre. Section [13](#13-sector-guide-aerospace-manufacturing) adds a sector guide for aerospace manufacturing.
+**Purpose.** A selection reference for the team's machine vision capability. It explains each acquisition technology, processing method and AI technique, and links them to use cases in inspection, dimensional measurement (CMM style), stereo and depth sensing, tracking and anomaly detection across metals, plastics and glass, textiles and web materials, food, packaging and electronics, and composites such as carbon fibre. Section [13](#13-sector-guide-aerospace-manufacturing) adds a sector guide for aerospace manufacturing, and section [14](#14-non-destructive-testing-ndt-technologies) covers non-destructive testing (NDT) technologies for flaws that vision cannot see.
 
 > [!WARNING]
-> **Draft v0.3, updated 18 December 2026. All performance figures are indicative.** Use them for orientation only, and confirm them against vendor datasheets and a feasibility trial before quoting them to a customer.
+> **Draft v0.4, updated 23 December 2026. All performance figures are indicative.** Use them for orientation only, and confirm them against vendor datasheets and a feasibility trial before quoting them to a customer.
 >
 > - `[CONFIRM]` marks an item that needs input from the team.
 > - **(2016 figure)** marks a product-level figure from the 2016/17 handbook that has probably changed. Treat it as a lower bound and check current datasheets.
 >
-> Every marked item is listed in the [marker register](#192-marker-register).
+> Every marked item is listed in the [marker register](#202-marker-register).
 
 **Version history**
 
 | Version | Date | Changes |
 |---|---|---|
 | v0.1 | – | First draft: acquisition technologies, processing, traditional and AI methods, material and task guides, matrices, checklists. |
-| v0.2 | – | Added technical guidance from the STEMMER IMAGING *Imaging & Vision Handbook 2016/17* (preview edition) on illumination, optics, cameras, acquisition, software and system integration. Its physical principles, rules of thumb and worked examples remain valid; its product-level figures are marked **(2016 figure)**. |
-| v0.3 | 18 December 2026 | Added section [13](#13-sector-guide-aerospace-manufacturing), the aerospace sector guide, with checked standards sources. Navigation: full contents list, linked cross-references, quick selection table grouped by task with links to details, diagrams (workflow, sensor layouts, line scan, spectral bands, 3D ranges, lighting, pixels per feature), Mermaid flowcharts, and a marker register in section [19](#19-open-items-for-the-team). |
+| v0.2 | – | Added technical guidance from a published 2016/17 machine vision handbook on illumination, optics, cameras, acquisition, software and system integration. Its physical principles, rules of thumb and worked examples remain valid; its product-level figures are marked **(2016 figure)**. |
+| v0.3 | 18 December 2026 | Added section [13](#13-sector-guide-aerospace-manufacturing), the aerospace sector guide, with checked standards sources. Navigation: full contents list, linked cross-references, quick selection table grouped by task with links to details, diagrams (workflow, sensor layouts, line scan, spectral bands, 3D ranges, lighting, pixels per feature), Mermaid flowcharts, and a marker register in section [20](#20-open-items-for-the-team). |
+| v0.4 | 23 December 2026 | Added section [14](#14-non-destructive-testing-ndt-technologies), NDT technologies: method selection, principles, technology profiles grouped by detection zone (surface to internal), comparison matrix, links with vision and AI, emerging methods, standards and safety. The former sections 14 to 20 are now 15 to 21. Added 20 diagrams across the guide and a list of figures. |
 
 ---
 
@@ -35,13 +36,14 @@
 11. [Application guides by material](#11-application-guides-by-material)
 12. [Application guides by task](#12-application-guides-by-task)
 13. [Sector guide: aerospace manufacturing](#13-sector-guide-aerospace-manufacturing)
-14. [Technology versus use case matrix](#14-technology-versus-use-case-matrix)
-15. [Cost, complexity and maturity](#15-cost-complexity-and-maturity)
-16. [Performance summary (indicative)](#16-performance-summary-indicative)
-17. [Validation, pitfalls and scoping checklist](#17-validation-pitfalls-and-scoping-checklist)
-18. [Glossary and abbreviations](#18-glossary-and-abbreviations)
-19. [Open items for the team](#19-open-items-for-the-team)
-20. [Sources](#20-sources)
+14. [Non-destructive testing (NDT) technologies](#14-non-destructive-testing-ndt-technologies)
+15. [Technology versus use case matrix](#15-technology-versus-use-case-matrix)
+16. [Cost, complexity and maturity](#16-cost-complexity-and-maturity)
+17. [Performance summary (indicative)](#17-performance-summary-indicative)
+18. [Validation, pitfalls and scoping checklist](#18-validation-pitfalls-and-scoping-checklist)
+19. [Glossary and abbreviations](#19-glossary-and-abbreviations)
+20. [Open items for the team](#20-open-items-for-the-team)
+21. [Sources](#21-sources)
 
 <details>
 <summary><b>Full contents (all subsections)</b></summary>
@@ -136,21 +138,70 @@
   - [13.5 Quality standards, certification and validation](#135-quality-standards-certification-and-validation)
   - [13.6 Scoping questions for aerospace projects](#136-scoping-questions-for-aerospace-projects)
   - [13.7 Recommended starting configurations](#137-recommended-starting-configurations)
-- [14. Technology versus use case matrix](#14-technology-versus-use-case-matrix)
-  - [14.1 Acquisition technologies](#141-acquisition-technologies)
-  - [14.2 Methods versus tasks](#142-methods-versus-tasks)
-- [15. Cost, complexity and maturity](#15-cost-complexity-and-maturity)
-- [16. Performance summary (indicative)](#16-performance-summary-indicative)
-- [17. Validation, pitfalls and scoping checklist](#17-validation-pitfalls-and-scoping-checklist)
-  - [17.1 Project scoping checklist](#171-project-scoping-checklist)
-  - [17.2 Acceptance criteria and validation](#172-acceptance-criteria-and-validation)
-  - [17.3 Common pitfalls](#173-common-pitfalls)
-- [18. Glossary and abbreviations](#18-glossary-and-abbreviations)
-- [19. Open items for the team](#19-open-items-for-the-team)
-  - [19.1 Actions](#191-actions)
-  - [19.2 Marker register](#192-marker-register)
-  - [19.3 Team capability mapping template](#193-team-capability-mapping-template)
-- [20. Sources](#20-sources)
+- [14. Non-destructive testing (NDT) technologies](#14-non-destructive-testing-ndt-technologies)
+  - [14.1 Choosing an NDT method](#141-choosing-an-ndt-method)
+  - [14.2 Principles and detection zones](#142-principles-and-detection-zones)
+  - [14.3 Technology profiles](#143-technology-profiles)
+    - [14.3.1 Group A: surface only](#1431-group-a-surface-only)
+    - [14.3.2 Group B: surface and near surface](#1432-group-b-surface-and-near-surface)
+    - [14.3.3 Group C: subsurface and internal](#1433-group-c-subsurface-and-internal)
+    - [14.3.4 Group D: whole part or active flaws](#1434-group-d-whole-part-or-active-flaws)
+  - [14.4 Materials, coatings and access](#144-materials-coatings-and-access)
+  - [14.5 NDT comparison matrix](#145-ndt-comparison-matrix)
+  - [14.6 Combining NDT with machine vision and AI](#146-combining-ndt-with-machine-vision-and-ai)
+  - [14.7 Emerging NDT technologies](#147-emerging-ndt-technologies)
+  - [14.8 NDT standards, qualification and safety](#148-ndt-standards-qualification-and-safety)
+  - [14.9 NDT scoping questions and pitfalls](#149-ndt-scoping-questions-and-pitfalls)
+- [15. Technology versus use case matrix](#15-technology-versus-use-case-matrix)
+  - [15.1 Acquisition technologies](#151-acquisition-technologies)
+  - [15.2 Methods versus tasks](#152-methods-versus-tasks)
+- [16. Cost, complexity and maturity](#16-cost-complexity-and-maturity)
+- [17. Performance summary (indicative)](#17-performance-summary-indicative)
+- [18. Validation, pitfalls and scoping checklist](#18-validation-pitfalls-and-scoping-checklist)
+  - [18.1 Project scoping checklist](#181-project-scoping-checklist)
+  - [18.2 Acceptance criteria and validation](#182-acceptance-criteria-and-validation)
+  - [18.3 Common pitfalls](#183-common-pitfalls)
+- [19. Glossary and abbreviations](#19-glossary-and-abbreviations)
+- [20. Open items for the team](#20-open-items-for-the-team)
+  - [20.1 Actions](#201-actions)
+  - [20.2 Marker register](#202-marker-register)
+  - [20.3 Team capability mapping template](#203-team-capability-mapping-template)
+- [21. Sources](#21-sources)
+
+</details>
+
+<details>
+<summary><b>List of figures</b></summary>
+
+| Figure | Section |
+|---|---|
+| Selection workflow | [1. How to use this guide](#1-how-to-use-this-guide) |
+| Shutter type and motion blur | [4.0.1 Sensor technologies](#401-sensor-technologies) |
+| Sensor pixel layouts | [4.2 Colour cameras](#42-colour-cameras) |
+| What a polarised camera measures | [4.3 Polarised cameras](#43-polarised-cameras) |
+| Area scan and line scan | [4.4 Line scan cameras (line scanners)](#44-line-scan-cameras-line-scanners) |
+| Hyperspectral data cube | [4.5 Hyperspectral imaging (and multispectral)](#45-hyperspectral-imaging-and-multispectral) |
+| Spectral bands | [4.6 Other spectral and thermal options (SWIR, NIR, UV, thermal)](#46-other-spectral-and-thermal-options-swir-nir-uv-thermal) |
+| Six 3D sensing principles | [4.7 Depth cameras and 3D sensing](#47-depth-cameras-and-3d-sensing) |
+| 3D accuracy charts | [4.7.3 Passive stereo vision](#473-passive-stereo-vision) |
+| 3D accuracy and range map | [4.7.9 3D technology comparison](#479-3d-technology-comparison) |
+| Lighting techniques | [5.1 Lighting techniques](#51-lighting-techniques) |
+| Pixels per feature | [5.4 Resolution and optics sizing](#54-resolution-and-optics-sizing) |
+| Field of view and depth of field | [5.4 Resolution and optics sizing](#54-resolution-and-optics-sizing) |
+| Standard and telecentric lenses | [5.5 Lens types](#55-lens-types) |
+| Image processing steps | [6.1 Processing toolbox](#61-processing-toolbox) |
+| AI task types | [8.1 Choosing the task type](#81-choosing-the-task-type) |
+| Hybrid inspection flow | [9. Traditional versus AI, and hybrid approaches](#9-traditional-versus-ai-and-hybrid-approaches) |
+| Parts of a vision station | [10. Vision system architecture and integration](#10-vision-system-architecture-and-integration) |
+| Trigger and reject timing | [10.4 Robust image acquisition and synchronisation](#104-robust-image-acquisition-and-synchronisation) |
+| Accuracy and repeatability | [12.2 Dimensional measurement and CMM style tasks](#122-dimensional-measurement-and-cmm-style-tasks) |
+| Probability of detection | [13.5 Quality standards, certification and validation](#135-quality-standards-certification-and-validation) |
+| Eddy current depth | [14.2 Principles and detection zones](#142-principles-and-detection-zones) |
+| CT magnification | [14.2 Principles and detection zones](#142-principles-and-detection-zones) |
+| NDT detection zones | [14.3 Technology profiles](#143-technology-profiles) |
+| Six NDT principles | [14.3 Technology profiles](#143-technology-profiles) |
+| Ultrasonic beam direction | [14.3.3 Group C: subsurface and internal](#1433-group-c-subsurface-and-internal) |
+| Decision threshold | [18.2 Acceptance criteria and validation](#182-acceptance-criteria-and-validation) |
 
 </details>
 
@@ -196,7 +247,16 @@
 
 ### 2.1 Use case to technology (start here)
 
-Find the closest row, then follow the **Details** links for the full guidance. Jump to: [Presence, counting and tracking](#presence-counting-and-tracking) · [Surface defects](#surface-defects) · [Transparent materials](#transparent-materials) · [Dimensions and 3D](#dimensions-and-3d) · [Colour and spectral](#colour-and-spectral) · [Codes, text and labels](#codes-text-and-labels) · [Webs and fast lines](#webs-and-fast-lines) · [Aerospace](#aerospace)
+**Surface or subsurface?** Decide this first.
+
+| Where is the feature or flaw? | Go to |
+|---|---|
+| **On the exposed surface, and visible** under some lighting, wavelength or 3D method | The vision tables below, starting with [Surface defects](#surface-defects) or [Dimensions and 3D](#dimensions-and-3d) |
+| **On the surface, but too tight to image or under paint** | [Flaws vision cannot see (NDT)](#flaws-vision-cannot-see-ndt), then [14.3](#143-technology-profiles) groups A and B |
+| **Below the surface or inside the part** | [Flaws vision cannot see (NDT)](#flaws-vision-cannot-see-ndt), then [14.3](#143-technology-profiles) group C |
+| **Not known: is the whole part sound?** | [14.3.4](#1434-group-d-whole-part-or-active-flaws) |
+
+Find the closest row, then follow the **Details** links for the full guidance. Jump to: [Presence, counting and tracking](#presence-counting-and-tracking) · [Surface defects](#surface-defects) · [Transparent materials](#transparent-materials) · [Dimensions and 3D](#dimensions-and-3d) · [Colour and spectral](#colour-and-spectral) · [Codes, text and labels](#codes-text-and-labels) · [Webs and fast lines](#webs-and-fast-lines) · [Aerospace](#aerospace) · [Flaws vision cannot see (NDT)](#flaws-vision-cannot-see-ndt)
 
 #### Presence, counting and tracking
 
@@ -217,7 +277,6 @@ Find the closest row, then follow the **Details** links for the full guidance. J
 | Glare on shiny or wrapped surfaces | Polarised camera or cross polarised lighting | Diffuse with polarisers | Traditional or AI | Polarisation suppresses specular reflection | [4.3](#43-polarised-cameras) |
 | Fibre orientation and ply defects (carbon fibre) | Line scan or area scan, polarised | Directional low angle plus polarisation | AI segmentation, classical texture | Dark, anisotropic surface | [11.7](#117-composites-and-carbon-fibre) |
 | Unknown or rare defects, little defect data | Any, driven by visibility | As per material | Unsupervised anomaly detection | Needs good "normal" samples | [8.7](#87-anomaly-detection-unsupervised-and-semi-supervised), [12.5](#125-anomaly-detection-across-materials-and-colours) |
-| Subsurface defects, delaminations | Thermal (active thermography) | Flash or lock in heating | Thermal processing plus AI | Complementary to optical | [4.6](#46-other-spectral-and-thermal-options-swir-nir-uv-thermal) |
 
 #### Transparent materials
 
@@ -276,6 +335,17 @@ Find the closest row, then follow the **Details** links for the full guidance. J
 | Aerospace: automated FPI indication evaluation | Camera matched to penetrant dye emission | UV-A LED, darkened booth, filters | Indication detection with inspector disposition | Must follow the accredited penetrant procedure | [13.3](#133-primary-aerospace-use-cases), [13.5](#135-quality-standards-certification-and-validation) |
 | Aerospace: FOD and closure checks in enclosed structures | Area scan cameras, borescopes | Diffuse, integrated borescope light | Deep learning detection; archived closure images | Supports AS9146 FOD programmes | [13.3](#133-primary-aerospace-use-cases) |
 
+#### Flaws vision cannot see (NDT)
+
+| Use case | First choice technology | Alternative | Notes | Details |
+|---|---|---|---|---|
+| Surface cracks on bare metal | Fluorescent penetrant; magnetic particle on ferromagnetic steel | Eddy current | Penetrant needs coatings removed | [Penetrant](#penetrant-testing), [magnetic](#acfm-and-magnetic-methods) |
+| Surface cracks under paint | Eddy current array | ACFM | Conductive metals only | [Eddy current](#eddy-current-and-eddy-current-array), [ACFM](#acfm-and-magnetic-methods) |
+| Internal cracks and hidden corrosion in metal | Phased array or TFM ultrasonics | CT on small parts | Couplant and trained operators needed | [Ultrasonics](#ultrasonic-testing) |
+| Porosity, voids and inclusions | Radiography or CT | Phased array ultrasonics | Part size and thickness limit CT | [Radiography and CT](#radiography-and-computed-tomography) |
+| Delamination and disbonds in composites | Ultrasonic C-scan | Thermography, shearography | Choose by panel size and access | [Thermography and shearography](#thermography-and-shearography), [4.6](#46-other-spectral-and-thermal-options-swir-nir-uv-thermal) |
+| Bores and blind sides | Measuring video borescope | Shaped eddy current probes | Borescopes see surfaces only | [Optical and remote visual](#optical-surface-and-remote-visual-methods) |
+
 ### 2.2 Sensor selection at a glance
 
 | If you need... | Consider | Avoid |
@@ -289,7 +359,7 @@ Find the closest row, then follow the **Details** links for the full guidance. J
 | Continuous or very high resolution scanning | Line scan | Area scan with stitching at high speed |
 | Chemical or material differences invisible to the eye | Hyperspectral or multispectral | RGB alone |
 | Geometry, height or volume | 3D sensors | 2D only for height defects |
-| Subsurface features | Thermal, X-ray, ultrasound (outside vision scope) | Visible light only |
+| Subsurface features | Thermal, X-ray, ultrasound, eddy current (see [14](#14-non-destructive-testing-ndt-technologies)) | Visible light only |
 
 [↑ Back to contents](#contents)
 
@@ -316,7 +386,7 @@ flowchart LR
   D -->|"Otherwise"| D6["Monochrome area scan,<br/>lighting matched<br/>to the defect"]:::ans
   S -->|"Material, moisture,<br/>contamination<br/>not visible in RGB"| C3["Hyperspectral or<br/>multispectral<br/>(VNIR or SWIR)"]:::ans
   S -->|"Stress in transparent<br/>plastic or glass"| C4["Polarised imaging,<br/>backlit, crossed<br/>polarisers"]:::ans
-  S -->|"Subsurface defect<br/>or delamination"| C5["Active thermal<br/>+ X-ray or ultrasound<br/>if needed"]:::ans
+  S -->|"Subsurface defect<br/>or delamination"| C5["Active thermal, or<br/>NDT: go to 14.1"]:::ans
   S -->|"2D silhouette dimension,<br/>tight tolerance"| C6["Monochrome<br/>+ telecentric lens<br/>+ telecentric backlight"]:::ans
   S -->|"Text, code, label"| C7["Area scan, mono<br/>or colour, lighting<br/>for the mark type"]:::ans
   classDef ans fill:#e8f1fc,stroke:#257de0,stroke-width:1.5px,color:#191919
@@ -347,7 +417,7 @@ START: What must be detected or measured?
 │
 ├─ Stress in transparent plastic or glass? ──► Polarised imaging, backlit, crossed polarisers
 │
-├─ Subsurface defect or delamination? ───────► Thermal (active), plus X-ray / ultrasound if needed
+├─ Subsurface defect or delamination? ───────► Thermal (active), or NDT: go to 14.1
 │
 ├─ 2D dimension of silhouette (tight tol.)? ─► Monochrome + telecentric lens + telecentric backlight
 │
@@ -356,7 +426,7 @@ START: What must be detected or measured?
 
 </details>
 
-**Read next.** Colour [4.2](#42-colour-cameras) · 3D [3.2](#32-which-depth-or-3d-technology) · surface lighting [5.1](#51-lighting-techniques), [5.2](#52-lighting-choices-by-surface-type) · photometric stereo [4.7.6](#476-photometric-stereo) · line scan [4.4](#44-line-scan-cameras-line-scanners) · hyperspectral [4.5](#45-hyperspectral-imaging-and-multispectral) · polarisation [4.3](#43-polarised-cameras) · thermal and SWIR [4.6](#46-other-spectral-and-thermal-options-swir-nir-uv-thermal) · telecentric gauging [5.5](#55-lens-types), [12.2](#122-dimensional-measurement-and-cmm-style-tasks) · codes and text [8.6](#86-ocr-and-code-reading)
+**Read next.** NDT [14.1](#141-choosing-an-ndt-method) · colour [4.2](#42-colour-cameras) · 3D [3.2](#32-which-depth-or-3d-technology) · surface lighting [5.1](#51-lighting-techniques), [5.2](#52-lighting-choices-by-surface-type) · photometric stereo [4.7.6](#476-photometric-stereo) · line scan [4.4](#44-line-scan-cameras-line-scanners) · hyperspectral [4.5](#45-hyperspectral-imaging-and-multispectral) · polarisation [4.3](#43-polarised-cameras) · thermal and SWIR [4.6](#46-other-spectral-and-thermal-options-swir-nir-uv-thermal) · telecentric gauging [5.5](#55-lens-types), [12.2](#122-dimensional-measurement-and-cmm-style-tasks) · codes and text [8.6](#86-ocr-and-code-reading)
 
 ### 3.2 Which depth or 3D technology?
 
@@ -448,7 +518,7 @@ START: Is the defect or object appearance well defined and consistent?
 
 </details>
 
-**Read next.** Traditional vision [7](#7-traditional-machine-vision) · choosing an AI task [8.1](#81-choosing-the-task-type) · anomaly detection [8.7](#87-anomaly-detection-unsupervised-and-semi-supervised) · hybrid approaches [9](#9-traditional-versus-ai-and-hybrid-approaches) · validation [17.2](#172-acceptance-criteria-and-validation) · regulated aerospace work [13.5](#135-quality-standards-certification-and-validation)
+**Read next.** Traditional vision [7](#7-traditional-machine-vision) · choosing an AI task [8.1](#81-choosing-the-task-type) · anomaly detection [8.7](#87-anomaly-detection-unsupervised-and-semi-supervised) · hybrid approaches [9](#9-traditional-versus-ai-and-hybrid-approaches) · validation [18.2](#182-acceptance-criteria-and-validation) · regulated aerospace work [13.5](#135-quality-standards-certification-and-validation)
 
 [↑ Back to contents](#contents)
 
@@ -466,13 +536,15 @@ Camera choice rests on three things: sensor performance, camera features, and th
 
 | Topic | What matters for selection |
 |---|---|
-| **CCD versus CMOS** | CCDs (interline, frame transfer and full frame types) dominated machine vision for image quality. CMOS sensors now match or beat interline CCDs on sensitivity and dynamic range, read out faster and support regions of interest. Sony announced the closure of CCD production in 2015, so CCDs are now a niche for very large, ultra high performance sensors **(2016 figure)**. Choose CMOS for new designs unless there is a specific reason not to |
+| **CCD versus CMOS** | CCDs (interline, frame transfer and full frame types) dominated machine vision for image quality. CMOS sensors now match or beat interline CCDs on sensitivity and dynamic range, read out faster and support regions of interest. A major manufacturer announced the end of CCD production in 2015, so CCDs are now a niche for very large, ultra high performance sensors **(2016 figure)**. Choose CMOS for new designs unless there is a specific reason not to |
 | **Fill factor and microlenses** | Interline CCD and CMOS pixels devote part of their area to electronics, so only about 20 to 50% may be light sensitive. Microlenses and light guides steer light onto the sensitive area. Frame transfer and full frame CCDs can reach 100% fill factor |
 | **Front side versus back side illuminated (BSI)** | BSI sensors put the wiring behind the photodiode. They overtake front side designs at pixel sizes of roughly 1 to 2 µm and below. Back side thinned sensors extend the benefit to larger pixels for very low light work |
 | **Full well capacity** | The maximum charge a pixel can hold. It scales roughly with pixel area and sets the upper limit on dynamic range and signal to noise ratio |
 | **Pixel defects** | Dead, hot and warm pixels are normal in small numbers and are listed in the sensor blemish specification. Cameras usually replace them with neighbour values. Cosmic rays can create new defects, notably during air transport |
 | **Global versus rolling shutter** | Global shutter exposes all pixels at once and is the default for moving parts. Rolling shutter exposes rows in sequence, taking up to one frame period, which skews moving objects. Rolling shutter can be acceptable with a short strobe that fires while all rows are exposing |
 | **Interlaced versus progressive** | Interlaced readout is a legacy of analogue TV. Use progressive scan for full vertical resolution and asynchronous triggering |
+
+![Global shutter keeps a moving circle round, rolling shutter skews it, and a long exposure smears it](images/shutter-and-motion-blur.svg)
 
 #### 4.0.2 Noise, sensitivity and dynamic range
 
@@ -613,6 +685,8 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 
 **How it works.** Light reflected from surfaces becomes partially polarised depending on surface angle and material. By comparing the four orientations per pixel group, the camera computes the Stokes parameters, the degree of linear polarisation (DoLP) and the angle of linear polarisation (AoLP), and can synthesise images with glare removed.
 
+![Four polariser angles sampled per pixel group and the fitted curve giving angle and degree of linear polarisation](images/polarisation-principle.svg)
+
 **Indicative performance.** Typical on chip polarised sensors sit in the single digit to low double digit megapixel range. Each polarisation super pixel uses four pixels, so spatial resolution of the derived DoLP or AoLP maps is lower than the raw sensor resolution unless interpolation is applied. `[CONFIRM]` current available sensor sizes and frame rates before quoting.
 
 **Main applications**
@@ -723,6 +797,8 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 
 **How it works.** The most common industrial design is the **push broom** (line scan spectrograph): a slit selects one spatial line, a dispersive element spreads it into a spectrum on a 2D sensor, and motion builds the second spatial axis. Other designs include snapshot mosaic sensors, filter wheel or tunable filter systems, and Fourier transform instruments. Typical spectral ranges are VNIR (about 400 to 1000 nm, silicon sensors), SWIR (about 900 to 1700 nm, InGaAs, extending to about 2500 nm with other detectors) and, less commonly, thermal infrared.
 
+![Push broom scan, the data cube of narrow band images, and two polymers separated by their infrared spectra](images/hyperspectral-cube.svg)
+
 **Indicative performance.** Spectral resolution from a few nanometres to about 10 nm or more. Spatial resolution is typically lower than a standard monochrome camera. Data volumes are large. `[CONFIRM]` real time capability with the chosen processing hardware.
 
 **Main applications:** material identification and sorting (plastics, recycling, minerals), food quality (moisture, sugar, fat, foreign material, contamination), pharmaceutical and tablet verification, coating thickness and uniformity indicators, agriculture and produce grading, textile fibre identification, paper and wood quality, composite and resin cure state indications `[CONFIRM]`.
@@ -793,6 +869,8 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 ### 4.7 Depth cameras and 3D sensing
 
 3D sensing converts a scene into height or depth data (depth map, point cloud or mesh). The correct technology depends on field of view, required accuracy, speed, surface finish and cost.
+
+![Side views of structured light, laser triangulation, stereo, time of flight, photometric stereo and deflectometry](images/3d-principles.svg)
 
 #### 4.7.1 Structured light (fringe projection)
 
@@ -869,6 +947,8 @@ A larger angle improves height resolution but returns less light to the camera a
 `ΔZ ≈ (Z² / (f × B)) × Δd`
 
 where Z is distance, f is focal length in pixels, B is baseline and Δd is the disparity error in pixels. Doubling the working distance roughly quadruples depth error, which is why stereo suits mid range tasks and why baseline is a key design parameter.
+
+![Charts of height resolution against triangulation angle, and stereo depth error against distance for two baselines](images/3d-geometry-charts.svg)
 
 **Indicative performance.** Depends strongly on baseline, resolution and scene texture. Millimetre level accuracy is feasible at close to mid range with good calibration and texture.
 
@@ -1076,6 +1156,8 @@ Lighting design usually decides whether an inspection works, yet it is the eleme
 | Depth of field | Grows as the aperture closes and as magnification falls | Closing beyond about F8 makes diffraction limit sharpness; the blur spot should not exceed one pixel |
 | Minimum object distance | Shortest focus distance of a standard lens | Extension tubes allow closer focus but lose infinity focus, reduce light and depth of field; prefer a lens designed for the distance |
 
+![Field of view, working distance and image distance through a lens, and depth of field for open and closed apertures](images/lens-geometry.svg)
+
 **Matching lens and sensor**
 
 - **Image circle ≥ sensor diagonal**, otherwise the image corners shade or vignette.
@@ -1109,6 +1191,8 @@ Lighting design usually decides whether an inspection works, yet it is the eleme
 | UV and IR specific | Quartz or CaF₂ for UV; germanium, silicon or sapphire for LWIR | Non visible imaging | Visible work |
 | Wide angle | Large view at short distance | Enclosures, cell monitoring | Measurement (distortion) |
 
+![A standard lens shows a nearer pin larger; a telecentric lens shows both pins the same size](images/telecentric-vs-standard.svg)
+
 **Lens coatings** reduce reflections and improve transmission, and can be tuned for IR. Standard glass absorbs UV, hence quartz or CaF₂ for UV work.
 
 ### 5.6 Sensor formats and lens mounts
@@ -1132,7 +1216,7 @@ Sensor "inch" sizes are legacy tube formats and do not equal the physical size. 
 | S-mount (M12 × 0.5) | Not defined | Board level and micro head cameras | Little adjustment |
 | C-mount (1″ × 32 TPI) | 17.526 mm | Most machine vision cameras | Widest choice of lenses and accessories |
 | CS-mount (1″ × 32 TPI) | 12.526 mm | CCTV, cost sensitive | A C lens fits a CS camera with a 5 mm spacer; a CS lens cannot focus on a C camera |
-| F-mount (Nikon bayonet) | 46.5 mm | Line scan and large sensors | Quick lens change |
+| F-mount (bayonet) | 46.5 mm | Line scan and large sensors | Quick lens change |
 | M42, M58, M72 threads | Varies | Line scan and high resolution sensors | More robust than bayonet; T-mount (M42) does not define back focus, so check compatibility |
 | Canon EF | Bayonet | Large format with motorised focus and iris | Needs camera support |
 
@@ -1219,6 +1303,8 @@ Image processing prepares raw sensor data so that detection, measurement or lear
 | **3D processing** | Point cloud filtering, registration (ICP and variants), mesh generation, plane and cylinder fitting, surface comparison to CAD, GD&T evaluation | Convert 3D data to measurements | CMM style inspection, flatness, volume |
 | **Polarisation processing** | Stokes parameters, DoLP, AoLP, specular removal | Reveal stress, remove glare | Polarised camera applications |
 | **Image quality metrics** | Sharpness, SNR, MTF, uniformity | Verify the acquisition meets requirements | Commissioning and monitoring |
+
+![The same defect image as raw, flat field corrected, thresholded, cleaned by morphology and measured](images/image-processing-steps.svg)
 
 ### 6.2 Practical guidance
 
@@ -1339,6 +1425,8 @@ AI (deep learning) learns features from examples instead of relying on hand writ
 | **OCR** | Text strings | What does the text say? | Serial numbers, labels, dates, dot peen marks |
 | **Anomaly detection** | Anomaly score and map | Does it look different from normal? | Unknown defects, scarce defect data |
 | **Tracking** | Identity over time | Which object is which across frames? | Counting, conveyor sorting, flow analysis |
+
+![The same defect scene answered by classification, detection, semantic segmentation, instance segmentation, key points and anomaly detection](images/ai-task-types.svg)
 
 ### 8.2 Classification
 
@@ -1487,6 +1575,8 @@ AI (deep learning) learns features from examples instead of relying on hand writ
 3. **AI anomaly screen plus supervised classifier.** Anomaly detection catches the unknown, a classifier labels known defect types, and unknown anomalies go to human review.
 4. **Rules as safety net.** Hard limits (for example maximum dimensions) enforced by classical checks regardless of AI output.
 
+![Flow from image through alignment to AI detection and anomaly screening, then rule based measurement and decision, with human review](images/hybrid-inspection-flow.svg)
+
 [↑ Back to contents](#contents)
 
 ---
@@ -1494,6 +1584,8 @@ AI (deep learning) learns features from examples instead of relying on hand writ
 ## 10. Vision system architecture and integration
 
 A working inspection depends as much on how the system is built and connected as on the camera and algorithm. This section covers system types, factory integration, camera interfaces, robust acquisition, computers and cabling.
+
+![Vision station with part sensor, encoder, timing control, light, camera, vision computer, PLC, reject and database](images/system-architecture.svg)
 
 ### 10.1 Types of vision system
 
@@ -1553,6 +1645,8 @@ Intermittent faults are often caused by acquisition design, not algorithms. Desi
 | Not knowing which image belongs to which part | Wrong part rejected | Time stamp images with encoder position or a synchronised clock |
 | Small FIFO buffers in direct transfer interfaces | Data loss under bus or CPU load | Frame grabbers with onboard memory, or cameras with frame buffers; robust drivers |
 | Several cameras needing to capture together | Unrelated images | Hardware triggers, or IEEE 1588 Precision Time Protocol (PTP) in GigE Vision 2.0, which synchronises camera clocks to within about 2 µs and allows scheduled simultaneous software triggers |
+
+![Timing chain from part sensor through exposure, strobe, transfer and processing to the reject signal](images/trigger-timing.svg)
 
 **Direct transfer or frame grabber.** Network and USB cameras send images straight into PC memory and need no extra card. Frame grabbers are required for Camera Link, CoaXPress and Camera Link HS, and add onboard memory, preprocessing and deterministic I/O. Network centric systems can place the PC up to about 100 m away in a clean server room, with Ethernet timing controllers handling triggers, encoders and reject gates.
 
@@ -1770,7 +1864,7 @@ For aerospace alloys (aluminium, titanium, nickel superalloys) and their specifi
 | Weave and fibre orientation checks with a single camera | Polarisation camera | Unpolarised diffuse or directional | Polarisation angle (AoLP) analysis, AI |
 | Surface topography of cured glossy panels | Shape from shading or deflectometry | Multi segment dome or pattern display | Classical tools on slope and curvature images |
 
-**Pitfalls:** angle dependent appearance means set ups must control geometry tightly. Dark surfaces need strong lighting. Visible and NIR hyperspectral signal is weak. Optical methods see surface only, so combine with NDT where integrity is critical. For aerospace composites, see also sections [13.2](#132-defect-types-and-how-to-detect-them), [13.3](#133-primary-aerospace-use-cases) and [13.7](#137-recommended-starting-configurations).
+**Pitfalls:** angle dependent appearance means set ups must control geometry tightly. Dark surfaces need strong lighting. Visible and NIR hyperspectral signal is weak. Optical methods see surface only, so combine with NDT (section [14](#14-non-destructive-testing-ndt-technologies)) where integrity is critical. For aerospace composites, see also sections [13.2](#132-defect-types-and-how-to-detect-them), [13.3](#133-primary-aerospace-use-cases) and [13.7](#137-recommended-starting-configurations).
 
 [↑ Back to contents](#contents)
 
@@ -1813,6 +1907,8 @@ For aerospace alloys (aluminium, titanium, nickel superalloys) and their specifi
 - **Software.** Point cloud registration (best fit, datum based), feature fitting (planes, cylinders, spheres), deviation maps, and reporting.
 
 **Accuracy versus repeatability versus resolution.** Resolution is the smallest increment displayed. Repeatability is the scatter of repeated measurements. Accuracy (trueness) is the closeness to the true value. A system can have fine resolution but poor accuracy.
+
+![Four targets showing combinations of accurate and repeatable measurements](images/accuracy-and-repeatability.svg)
 
 **Practical rules for 2D and 3D gauging**
 
@@ -1915,7 +2011,7 @@ In aerospace manufacturing, machine vision is used mainly for four jobs: high pr
 
 Two principles shape every aerospace application:
 
-1. **Vision supports, and does not replace, qualified non-destructive testing (NDT).** Cameras see surfaces. Subsurface flaws (internal porosity, lack of fusion, delamination, voids) need ultrasound, radiography or CT, eddy current or thermography, carried out under the relevant NDT qualification and accreditation.
+1. **Vision supports, and does not replace, qualified non-destructive testing (NDT).** Cameras see surfaces. Subsurface flaws (internal porosity, lack of fusion, delamination, voids) need ultrasound, radiography or CT, eddy current or thermography, carried out under the relevant NDT qualification and accreditation. Section [14](#14-non-destructive-testing-ndt-technologies) explains how to choose between them.
 2. **The system's role decides the validation effort.** An inspection *aid* that flags candidates for a certified inspector needs far less evidence than a system that *accepts* parts on its own (section [13.5](#135-quality-standards-certification-and-validation)).
 
 ### 13.1 Aerospace materials and how they image
@@ -1998,6 +2094,8 @@ Customer and prime contractor specifications often add their own requirements `[
 6. **Control configuration.** Version the software, models, recipes, lighting settings and calibration. Any change triggers documented impact assessment and revalidation before release.
 7. **Record everything for traceability:** part and serial number, operation, images or point clouds, results, system and model version, calibration status, operator and time.
 
+![Probability of detection curve with a 95% confidence bound, marking a90 and a90/95](images/pod-curve.svg)
+
 ### 13.6 Scoping questions for aerospace projects
 
 - **Component type:** turbine blades and vanes, composite panels or AFP layup, fasteners and riveted joints, machined parts, welded structures, harness assemblies.
@@ -2029,11 +2127,389 @@ These are first pass suggestions for feasibility trials, not final designs.
 
 ---
 
-## 14. Technology versus use case matrix
+## 14. Non-destructive testing (NDT) technologies
+
+Machine vision sees surfaces. Non-destructive testing (NDT) uses electromagnetic fields, sound, radiation, heat and vibration to find what a camera cannot: cracks too tight to image, damage under paint, and flaws inside the part. This section covers the main NDT technologies, when to choose each one, and how to combine them with vision and AI.
+
+**Status of the content.** This section is generic guidance based on published standards and general NDT practice. It names no products or suppliers. Ratings are engineering judgement for a first shortlist, and points that still need checking carry `[CONFIRM]`.
+
+Jump to: [Choosing a method](#141-choosing-an-ndt-method) · [Principles and detection zones](#142-principles-and-detection-zones) · [Technologies](#143-technology-profiles) · [Materials and coatings](#144-materials-coatings-and-access) · [Comparison matrix](#145-ndt-comparison-matrix) · [With vision and AI](#146-combining-ndt-with-machine-vision-and-ai) · [Emerging](#147-emerging-ndt-technologies) · [Standards and safety](#148-ndt-standards-qualification-and-safety) · [Scoping and pitfalls](#149-ndt-scoping-questions-and-pitfalls)
+
+### 14.1 Choosing an NDT method
+
+Three questions remove most of the options:
+
+1. **Where is the flaw?** Open to the surface, just below it, or deep inside.
+2. **What is the material?** Electrically conductive, ferromagnetic, composite, coarse-grained.
+3. **What is in the way?** Coating, geometry, or access from one side only.
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "14px", "lineColor": "#9aa3ad", "textColor": "#191919", "primaryColor": "#e8f1fc", "primaryTextColor": "#191919", "primaryBorderColor": "#257de0", "edgeLabelBackground": "#ffffff", "clusterBkg": "#ffffff"}, "flowchart": {"padding": 18, "nodeSpacing": 28, "rankSpacing": 55, "wrappingWidth": 220}}}%%
+flowchart LR
+  S(["Where is<br/>the flaw?"]):::q
+  S -->|"Surface shape:<br/>pits, scores, wear, dents"| V["Optical 3D or<br/>measuring borescope<br/>(4.7, 14.3.1)"]:::ans
+  S -->|"Surface-breaking<br/>crack"| A{"Coating<br/>present?"}:::q
+  A -->|"No, or it can<br/>be stripped"| A1["Penetrant (any<br/>non-porous material)<br/>or magnetic particle<br/>(ferromagnetic only)"]:::ans
+  A -->|"Yes, must stay"| A2["Eddy current array<br/>or ACFM<br/>(conductive metals)"]:::ans
+  S -->|"Just below<br/>the surface"| N["Eddy current at low<br/>frequency, or dual array<br/>ultrasonics"]:::ans
+  S -->|"Deep inside"| D{"What<br/>material?"}:::q
+  D -->|"Metal"| D1["Phased array / TFM<br/>ultrasonics; CT or<br/>radiography for voids"]:::ans
+  D -->|"Composite or<br/>bonded joint"| D2["Ultrasonics,<br/>thermography or<br/>shearography"]:::ans
+  S -->|"Unknown: is the whole<br/>part sound?"| R["Resonance testing<br/>(screening only)"]:::ans
+  classDef ans fill:#e8f1fc,stroke:#257de0,stroke-width:1.5px,color:#191919
+  classDef q fill:#ffffff,stroke:#5f666e,stroke-width:1.5px,color:#191919
+  linkStyle default stroke:#9aa3ad,stroke-width:2px
+```
+
+<details>
+<summary>Text version</summary>
+
+```text
+START: Where is the flaw?
+│
+├─ Surface shape (pits, scores, wear, dents)? ► Optical 3D or measuring borescope (4.7, 14.3.1)
+│
+├─ Surface-breaking crack?
+│   ├─ No coating, or it can be stripped ────► Penetrant (any non-porous material) or
+│   │                                          magnetic particle (ferromagnetic only)
+│   └─ Coating must stay ────────────────────► Eddy current array or ACFM (conductive metals)
+│
+├─ Just below the surface? ──────────────────► Eddy current at low frequency, or dual array ultrasonics
+│
+├─ Deep inside?
+│   ├─ Metal ────────────────────────────────► Phased array / TFM ultrasonics; CT or radiography for voids
+│   └─ Composite or bonded joint ────────────► Ultrasonics, thermography or shearography
+│
+└─ Unknown: is the whole part sound? ────────► Resonance testing (screening only)
+```
+
+</details>
+
+**Selection by inspection problem**
+
+| Inspection problem | First choice | Alternative or complement | Watch out for |
+|---|---|---|---|
+| Fine surface cracks, bare metal | Fluorescent penetrant; magnetic particle on ferromagnetic steel | Eddy current | Smeared metal or residual coating closes the crack to penetrant |
+| Surface cracks under paint | Eddy current array | ACFM | Conductive or uneven metallic coatings disturb the signal |
+| Crack depth sizing | ACFM (surface-breaking); TFM or phased array | Eddy current with matched reference cracks | Inclined and clustered cracks are hard to size |
+| Cracks in threads and at stress raisers | ACFM or shaped eddy current probes | Magnetic particle after disassembly (steel) | Probe must reach the root |
+| Pitting and corrosion on an exposed surface | Laser scanning or structured light | Contact gel imaging, eddy current array | Optical methods measure the coating, not the metal |
+| Hidden corrosion and wall loss | Ultrasonic thickness or corrosion mapping | EMAT, low frequency or pulsed eddy current | Pit tips can be missed by a coarse scan |
+| Internal fatigue cracks | Phased array or TFM ultrasonics | CT on small parts | Crack orientation relative to the beam |
+| Porosity, voids and inclusions in castings, welds and additive parts | Radiography or CT | Phased array ultrasonics | Section thickness and density limit penetration |
+| Delamination and disbonds in composites | Ultrasonic C-scan | Flash thermography, shearography | Film radiography is weak on delaminations parallel to the surface |
+| Internal bores and blind sides | Measuring video borescope | Rotating or shaped eddy current probes | The borescope sees surfaces only |
+| Grinding burn on hardened steel | Magnetic Barkhausen noise | Nital etch (current industry reference) | Ferromagnetic steels only; needs reference samples |
+| Fast go or no-go on a repeated part | Resonance testing | Eddy current sorting | No flaw location or size |
+
+### 14.2 Principles and detection zones
+
+The physical principle largely decides which flaws can be found and whether a coating must come off. This table is organised by principle; the profiles in [14.3](#143-technology-profiles) are organised by detection zone.
+
+| Principle | Technologies | Detection zone | Coating removal needed? |
+|---|---|---|---|
+| Electromagnetic | Eddy current (ET), eddy current array (ECA), ACFM, magnetic flux leakage (MFL), Barkhausen noise | Surface and near surface | Usually not for thin, uniform, non-conductive coatings |
+| Magnetic particle | MT, wet fluorescent or dry | Surface and slightly below, ferromagnetic only | Often, depending on coating thickness and procedure |
+| Capillary | Visible and fluorescent penetrant (PT, FPI) | Open to the surface only | Yes |
+| Ultrasonic | Conventional UT, phased array (PAUT), FMC/TFM, EMAT, air-coupled, laser UT | Below the surface to full volume; weak very close to the probe face | Usually not if well bonded, but coatings attenuate the signal |
+| Radiographic | Digital radiography (DR), computed tomography (CT) | Full volume | No |
+| Thermal and optical-mechanical | Active thermography, shearography | Near surface; depth depends on material | Usually not; coating affects the response |
+| Optical surface and remote visual | 3D scanning, interferometry, contact gel imaging, video borescope | Exposed surface only | The top layer is what is measured |
+| Vibration and acoustic | Resonance testing, acoustic emission, tap testing | Whole part, or active defects | No |
+
+**Eddy current depth.** The field falls to about 37% of its surface value at the standard depth of penetration, δ = 1/√(π f μ σ). Higher frequency, conductivity or permeability all make it shallower. These values are calculated from typical material properties:
+
+| Material (assumed properties) | 1 kHz | 10 kHz | 100 kHz | 1 MHz |
+|---|---|---|---|---|
+| Aluminium alloy (20 MS/m) | 3.6 mm | 1.1 mm | 0.36 mm | 0.11 mm |
+| Magnesium alloy (7 MS/m) | 6.0 mm | 1.9 mm | 0.60 mm | 0.19 mm |
+| Titanium alloy (0.58 MS/m) | 21 mm | 6.6 mm | 2.1 mm | 0.66 mm |
+| Ferromagnetic steel (4 MS/m, relative permeability 100) | 0.80 mm | 0.25 mm | 0.08 mm | 0.03 mm |
+
+The formula ignores coil size, lift-off and part thickness, so real reach is often less, especially with small probes. Use it to choose a starting frequency, then prove depth on a reference block.
+
+![Log chart of eddy current penetration depth against frequency for titanium, magnesium, aluminium and ferromagnetic steel](images/eddy-current-depth.svg)
+
+**Ultrasonic wavelength.** Wavelength is sound velocity divided by frequency. A common rule of thumb is that a flaw needs to be about half a wavelength or larger to be detected reliably. At 5 MHz, longitudinal waves are about 1.2 mm long in steel and 1.3 mm in aluminium, and shear waves in steel about 0.65 mm. Raising the frequency improves resolution but increases attenuation, particularly in coarse-grained castings and composites.
+
+**CT resolution.** Voxel size is roughly the detector pixel pitch divided by the geometric magnification, and a feature normally needs to span several voxels. Larger parts sit further from the source, so magnification falls: small parts can be scanned finely, large parts cannot.
+
+![A small part near the source has high magnification; a large part further away has low magnification](images/ct-magnification.svg)
+
+### 14.3 Technology profiles
+
+Profiles are grouped by **where each method finds flaws**. Several methods work in more than one zone, so each appears once, under its main strength, and its detection zone line says what else it covers.
+
+| Group | Use it when | Methods |
+|---|---|---|
+| **A** [Surface only](#1431-group-a-surface-only) | The flaw is open to, or part of, the exposed surface | [Penetrant](#penetrant-testing); [3D scanning, interferometry, contact gel imaging, video borescope](#optical-surface-and-remote-visual-methods) |
+| **B** [Surface and near surface](#1432-group-b-surface-and-near-surface) | The flaw is at or just under the surface of a metal, possibly beneath paint | [Eddy current and arrays](#eddy-current-and-eddy-current-array); [ACFM, magnetic particle, flux leakage, Barkhausen noise](#acfm-and-magnetic-methods) |
+| **C** [Subsurface and internal](#1433-group-c-subsurface-and-internal) | The flaw is hidden inside the part or at a bond line | [Ultrasonics](#ultrasonic-testing); [radiography and CT](#radiography-and-computed-tomography); [thermography and shearography](#thermography-and-shearography) |
+| **D** [Whole part or active flaws](#1434-group-d-whole-part-or-active-flaws) | You need to know whether the part is sound, or whether damage is growing | [Resonance](#resonance-testing); [acoustic emission and tap testing](#acoustic-emission-and-tap-testing) |
+
+![Cross-section of a coated part showing how deep each NDT method reaches, grouped into surface only, surface and near surface, subsurface and internal, and whole part](images/ndt-detection-zones.svg)
+
+![Side views of penetrant, eddy current, magnetic particle, ultrasonic, radiographic and thermographic testing](images/ndt-principles.svg)
+
+#### 14.3.1 Group A: surface only
+
+##### Penetrant testing
+
+**Detection zone.** Flaws open to the surface only. Any coating must come off first.
+
+**How it works.** A coloured or fluorescent liquid enters surface-breaking flaws by capillary action. Excess is removed, and a developer draws the liquid back out to form an indication.
+
+- **Finds:** cracks, laps, porosity and leaks open to the surface in any non-porous material.
+- **Strengths:** low cost, whole part in one process, works on complex shapes and non-magnetic alloys.
+- **Limitations:** coatings must be removed and the part cleaned, often with an etch after machining or blasting; chemical handling; gives no depth. Results depend on process control and the inspector.
+- **Vision link:** camera evaluation of fluorescent indications is an established automation route. See [13.3](#133-primary-aerospace-use-cases) and [13.7](#137-recommended-starting-configurations).
+
+##### Optical surface and remote visual methods
+
+**Detection zone.** The exposed surface only, which means the coating if there is one.
+
+These overlap directly with machine vision. They measure surface damage well, but they do not detect cracks reliably and they see only the top layer.
+
+| Method | Best for | Main limits |
+|---|---|---|
+| **Handheld laser scanning** (see [4.7.2](#472-laser-line-triangulation-profilers)) | Dents, wear, corrosion area and comparison with CAD on large parts | Line of sight; often needs targets; polished metal may need spray |
+| **Handheld interferometry** | Micrometre-level depth of pits, scratches and edge breaks | Small field of view; glare on mirror finishes; sizing rather than screening |
+| **Contact gel imaging** | Texture and small defects on shiny surfaces, because the gel removes glare | Contact needed; the gel wears; one spot at a time |
+| **Measuring video borescope (RVI)** | Bores, blind sides and assembled equipment, with 3D measurement of indications | Surface only; accuracy falls with distance from the tip |
+
+For borescope measurement, about ±0.05 mm is achievable only under ideal conditions, and features much below 0.125 mm are difficult to measure. Run a gauge R&R study for each application `[CONFIRM]`.
+
+#### 14.3.2 Group B: surface and near surface
+
+##### Eddy current and eddy current array
+
+**Detection zone.** Surface and near surface, through thin non-conductive coatings. Depth depends on material and frequency (see the table in [14.2](#142-principles-and-detection-zones)).
+
+**How it works.** A coil carrying alternating current induces eddy currents in a conductive part. A crack or a change in material disturbs them and alters the coil impedance. An array multiplexes many coils, so one pass covers a wide strip and produces a C-scan image.
+
+- **Finds:** surface and near-surface cracks, corrosion, pitting, heat damage; also sorts alloys and measures conductivity and non-conductive coating thickness.
+- **Strengths:** no couplant, fast, inspects through paint, portable, digital record. Flexible arrays follow curved surfaces.
+- **Limitations:** conductive materials only; shallow in ferromagnetic steel; sensitive to lift-off, edges and geometry; does not measure scores or wear steps. Accurate depth sizing needs a suitable probe design.
+
+##### ACFM and magnetic methods
+
+| Method | Detection zone | How it works | Best for | Main limits |
+|---|---|---|---|---|
+| **ACFM** | Surface; only slightly below | Uniform alternating current is induced in the surface; sensors read the magnetic field as current flows around and under a crack | Length and depth sizing of surface-breaking cracks, through paint and without electrical contact. Depth sizing to about 25 mm is quoted `[CONFIRM]` | Narrow defect range; on inclined cracks it measures the crack path, not the through-wall depth; multiple cracks reduce accuracy |
+| **Magnetic particle (MT)** | Surface; slightly below | The part is magnetised; particles gather where flux leaks at a flaw | Fast, sensitive crack detection on ferromagnetic steel | Not for aluminium, magnesium, titanium or austenitic stainless steel; two field directions needed; demagnetise and clean afterwards |
+| **Magnetic flux leakage (MFL)** | Surface and near surface; through the wall on thin plate and pipe | Strong magnetisation; sensors detect leakage at metal loss | Corrosion and wall loss on ferromagnetic plate, pipe and rope | Ferromagnetic only; sizing is indirect |
+| **Magnetic Barkhausen noise** | Shallow surface layer | Measures noise from magnetic domain movement, which depends on hardness and residual stress | Grinding burn and stress checks on hardened steel gears and bearings | Ferromagnetic only; comparative, so it needs reference samples |
+
+#### 14.3.3 Group C: subsurface and internal
+
+##### Ultrasonic testing
+
+**Detection zone.** Below the surface to full depth. Also covers surface-breaking cracks, especially from the opposite face. Weak very close to the probe, unless dual arrays are used.
+
+**How it works.** High frequency sound (typically 0.5 to 10 MHz for general phased array equipment) travels through the part and reflects from flaws and boundaries. Arrival time gives depth.
+
+| Variant | What it adds | Best for | Main limits |
+|---|---|---|---|
+| **Conventional UT** | Single element, A-scan or thickness reading | Thickness, simple geometry | Slow by hand; operator skill |
+| **Phased array (PAUT)** | Many elements steered and focused electronically; sector and C-scan images | Internal cracks, welds, corrosion mapping | Couplant, dead zone near the probe, geometry echoes |
+| **FMC / TFM** | Records every transmit and receive pair, then focuses at every image point | Sharper images and better flaw characterisation | Data heavy; result depends on the chosen wave path. ISO 23865 assumes homogeneous, isotropic material |
+| **Plane wave (PWI) and phase coherence imaging (PCI)** | PWI speeds up TFM; PCI uses signal phase rather than amplitude | Faster scans; small or diffraction-type indications | Newer, so fewer procedures and codes |
+| **Dual array (pitch-catch)** | Separate transmit and receive arrays | Near-surface flaws and noisy materials | Needs a host instrument; probe size |
+| **EMAT** | Generates sound in the metal electromagnetically, with no couplant | Hot, rough or coated surfaces, thickness, guided waves | Conductive or ferromagnetic metals only; weak signal that falls quickly with lift-off |
+| **Air-coupled UT** | No liquid couplant | Sandwich panels and light composites | Large losses at the air boundary; poor for dense metals |
+
+- **Strengths:** the main portable route to internal flaws, with depth and size; one-sided access; no radiation.
+- **Limitations:** couplant (except EMAT, laser and air-coupled), trained operators, attenuation in coarse-grained castings. A flaw parallel to the beam reflects little.
+
+![A flaw facing the beam echoes, a flaw along the beam does not, and a phased array steers the beam to an angled flaw](images/ultrasonic-beams.svg)
+
+##### Radiography and computed tomography
+
+**Detection zone.** Full volume. CT also captures external and internal surface shape on parts that fit the system.
+
+**How it works.** X-rays or gamma rays pass through the part, and denser or thicker regions absorb more. DR gives a 2D projection. CT combines many projections into a 3D volume.
+
+- **Finds:** porosity, voids, inclusions, wall thickness variation, assembly errors. CT also gives internal dimensions and comparison with CAD.
+- **Strengths:** full volume, unaffected by paint, no line of sight needed, intuitive images. CT is a strong reference for checking what other methods report, and a source of geometry for simulation.
+- **Limitations:** a tight crack shows only when it lies close to the beam direction (DR) or opens wider than the voxel size allows (CT). Thick steel limits penetration. CT is a fixed installation with limits on part size and weight, and radiation controls apply.
+- **Before choosing CT:** check scan envelope, payload and penetration for each part.
+
+##### Thermography and shearography
+
+**Detection zone.** Mainly shallow subsurface flaws in composites and bonds. Induction thermography also covers surface cracks in metal.
+
+- **Active thermography.** Heat is applied by flash, lamp, induction or ultrasound, and an infrared camera watches the surface cool. Subsurface flaws change the heat flow. It is fast, non-contact and well suited to composite skins and bonds. Contrast falls quickly with depth, so shallow flaws show best. **Induction thermography** heats metal directly and shows surface cracks without chemicals. Camera guidance is in [4.6](#46-other-spectral-and-thermal-options-swir-nir-uv-thermal).
+- **Shearography.** A laser speckle interferometer compares the surface before and during a light load (vacuum, heat or vibration). Disbonds and delaminations appear as local strain changes. It covers large sandwich panels quickly, but needs a load that opens the flaw, and it gives limited depth information.
+
+#### 14.3.4 Group D: whole part or active flaws
+
+##### Resonance testing
+
+**Detection zone.** The whole part at once, with no flaw location or size.
+
+- **Process compensated resonance testing (PCRT).** The part is vibrated over a swept frequency range and its resonance pattern is compared with a teaching set of good and bad parts. It is fast and objective for whole-part screening, but does not locate or size flaws. It needs consistent parts, because normal variation in mass or dimensions can mask defects.
+- **Nonlinear resonance.** Looks for resonance shifts as the vibration amplitude rises, which indicates contact-type flaws such as closed cracks. The part acts as its own reference. Independent published evidence is limited, so test it on your own parts `[CONFIRM]`.
+
+##### Acoustic emission and tap testing
+
+**Detection zone.** Acoustic emission covers active flaws anywhere within sensor range. Tap testing covers the area around each tap.
+
+- **Acoustic emission (AE).** Sensors listen for energy released as a crack grows under load. It suits proof tests, pressure vessels and rigs. It finds only active defects and is sensitive to background noise.
+- **Tap testing.** A change in tone suggests a disbond or loose part. It is simple but subjective; instrumented tap or resonance methods give a recordable result.
+
+### 14.4 Materials, coatings and access
+
+| Material | Works well | Limited or unsuitable |
+|---|---|---|
+| Aluminium alloys | ET and ECA, PT, UT, radiography and CT | MT, MFL and Barkhausen noise do not work |
+| Magnesium alloys | ET and ECA, PT with compatible chemicals, radiography and CT | MT does not work; UT can be attenuated in coarse-grained castings `[CONFIRM]` by trial |
+| Ferromagnetic steels | MT, ACFM, UT, PT, ET for surface cracks, Barkhausen noise | ET is very shallow; CT is limited by thickness |
+| Titanium and nickel alloys | FPI, ET, UT | MT does not work; coarse grain adds ultrasonic noise |
+| Austenitic stainless steel | PT, ET | MT does not work; welds and castings scatter ultrasound |
+| CFRP and sandwich panels | UT, thermography, shearography, CT on small parts | MT does not work; ET is specialist because conductivity is low and directional |
+| Additively manufactured metal | CT, resonance screening, PT after surface finishing | Rough surfaces give PT background and poor UT coupling |
+
+**Coatings**
+
+- **Paint and primer:** ECA and ACFM work through thin, uniform, non-conductive layers. Sensitivity falls as the coating gets thicker, because it adds lift-off. Calibrate with a shim of equal thickness.
+- **Plating and metallic coatings:** these change the eddy current response and can hide flaws in the base metal. Treat each combination as a separate trial.
+- **Anodising, conversion coats and shot peening:** effects vary by process. Include them in the reference samples `[CONFIRM]`.
+- **Optical methods measure the coating.** Corrosion under intact paint is invisible to them. Use ECA or UT, or strip the part.
+
+**Access.** Check probe size, cable and angle against the tightest feature before comparing sensitivity figures. A less sensitive probe that reaches the crack is more useful than a better one that does not.
+
+### 14.5 NDT comparison matrix
+
+Key as in section [1](#1-how-to-use-this-guide): ●●● strong, ●● good, ● limited, – poor or not applicable. Cost is relative. Groups are those in [14.3](#143-technology-profiles): **A** surface only, **B** surface and near surface, **C** subsurface and internal, **D** whole part or active flaws.
+
+| Group | Technology | Surface cracks | Surface shape and wear | Near surface | Deep internal | Through paint | Sizing | Portable | Equipment cost | Maturity |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **A** | Penetrant (PT, FPI) | ●●● | – | – | – | – | ● (length) | ●● | Low (line: high) | Very high |
+| **A** | 3D scanning | – | ●●● | – | – | – | ●●● (geometry) | ●●● | Medium to high | Very high |
+| **A** | Contact gel imaging | ● | ●●● | – | – | – | ●●● (relief) | ●●● | Medium | Medium |
+| **A** | Measuring borescope | ● | ●● | – | – | – | ●● | ●●● | Medium to high | Very high |
+| **B** | Eddy current, single probe | ●●● | – | ●● | – | ●●● | ●● | ●●● | Low to medium | Very high |
+| **B** | Eddy current array | ●●● | ● (corrosion) | ●● | – | ●●● | ●● | ●●● | Medium to high | High |
+| **B** | ACFM | ●●● | – | ● | – | ●●● | ●●● (crack depth) | ●●● | Medium | High |
+| **B** | Magnetic particle | ●●● (ferromagnetic) | – | ● | – | ● | ● (length) | ●● | Low to medium | Very high |
+| **C** | Conventional UT | ● | – | ● | ●●● | ●● | ●● | ●●● | Low to medium | Very high |
+| **C** | Phased array and TFM | ●● | – | ●● | ●●● | ●● | ●●● | ●●● | Medium to high | High |
+| **C** | EMAT | ● | – | ● | ●● | ●● | ● | ●●● | Medium to high | Medium to high |
+| **C** | Digital radiography | ● | – | ●● | ●● (voids) | ●●● | ●● (2D) | ● | High | Very high |
+| **C** | CT | ●● (small parts) | ●● | ●●● | ●●● | ●●● | ●●● | – | Very high | High |
+| **C** | Active thermography | ●● (induction) | – | ●●● (composites) | – | ●● | ●● | ●● | Medium to high | Medium to high |
+| **C** | Shearography | – | – | ●●● (composites) | ● | ●● | ● | ●● | High | Medium to high |
+| **D** | Resonance testing | ●● (screening) | – | ●● (screening) | ●● (screening) | ●●● | – | ● | Medium to high | Medium to high |
+| **D** | Acoustic emission | ● (active) | – | ● (active) | ● (active) | ●●● | – | ●● | Medium | High |
+
+**No single row covers everything.** A practical set for coated metal parts takes one method from each of the first three groups: optical for geometry and access (A), electromagnetic for surface cracks (B) and ultrasonic for internal flaws (C), with CT as the laboratory reference.
+
+### 14.6 Combining NDT with machine vision and AI
+
+| Pattern | How it works | Benefit |
+|---|---|---|
+| **Vision screens, NDT confirms** | Cameras or 3D scanning cover the whole surface; NDT is applied to flagged areas and known hot spots | Saves NDT time. It must never replace a mandatory NDT zone |
+| **Vision reads the NDT indication** | Cameras evaluate fluorescent penetrant or magnetic particle indications | Consistent evaluation and an image record |
+| **Vision positions the probe** | 3D scan or camera tracking locates the part and guides a robot or handheld probe | Repeatable coverage, results mapped to CAD |
+| **Data fusion** | Register C-scan, CT, thermal and 3D surface data in one coordinate frame | Links surface damage to what lies beneath it |
+| **AI on NDT data** | Segmentation or detection on C-scans, B-scans, radiographs, CT slices and thermal sequences | Faster screening, less operator variation |
+
+**AI on NDT data: practical points**
+
+- Methods in section [8](#8-ai-methods-for-detection-and-classification) carry over: segmentation for C-scans and CT, detection for radiographs, anomaly detection where defects are rare.
+- Keep the raw signal (A-scan, impedance plane, 16-bit image). Screenshots with a colour map lose information.
+- Real defects are scarce. Use seeded flaws and simulation for training, but keep real flaws for the test set.
+- Validate with POD and false call rate (section [13.5](#135-quality-standards-certification-and-validation)), not only mAP or IoU.
+- Published progress is strongest in nuclear ultrasonic testing, where AI has been used in qualified inspections. Do not assume that this evidence transfers to another part or sector.
+
+### 14.7 Emerging NDT technologies
+
+The readiness views are engineering judgement `[CONFIRM]`.
+
+| Technology | Potential | Main barrier | Readiness view |
+|---|---|---|---|
+| Resonance screening (PCRT, nonlinear) | Whole-part go or no-go in minutes or less | No location or size; PCRT needs a teaching set | Trial in 1 to 2 years |
+| Robotic 3D metrology with automatic reporting | Repeatable surface damage maps against CAD | Surface only | Trial in 1 to 2 years |
+| Induction thermography | Chemical-free crack screening of gears and complex metal parts | Depth and sizing need validation; coatings affect heating | 2 to 3 years |
+| AI analysis of eddy current and ultrasonic data | Less operator variation, faster review | Training data and validation for each part | 2 to 3 years |
+| Optical (airborne) acoustic emission | Crack growth monitoring on test rigs without contact | Background noise; active defects only | 2 to 3 years, test rigs |
+| Laser ultrasonics | Couplant-free, non-contact ultrasonics on contoured parts | Laser safety enclosure, cost, surface effects | 3 to 5 years |
+| Nonlinear ultrasonics | Signs of fatigue damage before a crack forms | Expert set-up and interpretation | 3 to 5 years |
+| Terahertz imaging | Coating thickness and defects under non-conductive layers | Cannot penetrate metal or conductive CFRP | 3 to 5 years |
+| Portable backscatter X-ray | One-sided imaging of hidden corrosion | Radiation safety, resolution | Monitor |
+
+Laser ultrasonics is already used in some composite production lines. The view above is for portable use on coated metal parts.
+
+### 14.8 NDT standards, qualification and safety
+
+Editions were checked in December 2026 through publishers' and resellers' public listings, not the full texts. Confirm the edition that your contract calls up `[CONFIRM]`.
+
+| Area | Standard | Covers |
+|---|---|---|
+| Personnel | [EN 4179:2026](https://www.evs.ee/en/evs-en-4179-2026) / NAS 410 | Qualification of aerospace NDT personnel: eddy current, penetrant, magnetic particle, radiographic, shearographic, thermographic and ultrasonic |
+| Personnel | [ISO 9712:2021](https://www.iso.org/standard/75614.html) | Third-party certification of industrial NDT personnel |
+| Penetrant | [ASTM E1417/E1417M-21e1](https://store.astm.org/e1417_e1417m-21e01.html) | Minimum requirements for penetrant testing of non-porous parts |
+| Magnetic particle | [ASTM E1444/E1444M-26](https://store.astm.org/e1444_e1444m-26.html) | Aerospace magnetic particle testing, wet fluorescent method |
+| Eddy current | [ISO 15549:2019](https://www.iso.org/standard/75550.html); [ISO 15548-1:2026](https://www.iso.org/standard/87406.html) | General principles; instrument characteristics and verification |
+| Eddy current array | [ASTM E2884-22](https://store.astm.org/e2884-22.html); [ASTM E3052-21](https://store.astm.org/e3052-21.html) | Guide to conformable arrays; carbon steel welds |
+| ACFM | ASTM E2261/E2261M | Examination of welds |
+| Ultrasonic | ASTM E2375; ASTM E2700 | Wrought products; phased array testing of welds |
+| Ultrasonic arrays | [ISO 23865:2021](https://www.iso.org/standard/78034.html); [ISO 18563-1:2022](https://www.iso.org/standard/82513.html) | General use of FMC/TFM; phased array instrument verification |
+| Ultrasonic, composites | [ASTM E2580-24](https://store.astm.org/e2580-24.html) | Flat panel composites and sandwich core in aerospace |
+| Radiography and CT | [ASTM E1742/E1742M-23](https://store.astm.org/e1742_e1742m-23.html); ASTM E2698; ASTM E1570; ISO 15708 (parts 1 to 4) | Radiographic practice; digital detector arrays; fan beam CT; CT terminology, principles, operation and qualification |
+| Thermography | [ASTM E2582-21(2025)](https://store.astm.org/e2582-21r25.html) | Flash thermography of aerospace composite panels and repairs |
+| Shearography | [ASTM E2581-14(2023)](https://store.astm.org/e2581-14r23.html) | Aerospace polymer composites and sandwich core |
+| Resonance | [ASTM E2534-20(2025)](https://store.astm.org/e2534-20r25.html) | PCRT with swept sine input |
+| Additive manufacturing | [ISO/ASTM TR 52905:2023](https://www.iso.org/standard/82539.html) | Defect detection in metal additive parts (a technical report) |
+| Reliability | MIL-HDBK-1823A; ASTM E2862; ASTM E3023 | POD study design (guidance only); hit/miss analysis; signal response analysis |
+
+**Three points that are often missed**
+
+- **Metrology accreditation is not NDT qualification.** ISO/IEC 17025 calibration or ISO 10360 testing proves that a scanner measures well. It does not qualify it to accept or reject parts for defects.
+- **A compliant instrument is not a qualified inspection.** The procedure, reference standards, personnel and acceptance criteria all have to be approved.
+- **A method that fits an existing process specification is quicker to adopt** than one that needs a new specification and newly qualified operators.
+
+**Safety**
+
+- **X-ray and gamma:** in Great Britain the Ionising Radiations Regulations 2017 apply. HSE guidance is that a radiography cabinet a person can enter needs [consent](https://www.hse.gov.uk/radiation/ionising/consent.htm), and one that cannot be entered needs [registration](https://www.hse.gov.uk/radiation/ionising/registration.htm). Consult a radiation protection adviser early.
+- **Lasers** (laser UT, shearography, scanners) and **UV-A lamps**: see [5.9](#59-illumination-safety).
+- **Chemicals and magnetic fields:** penetrant and etch chemicals need COSHH assessment. Strong magnetising equipment can affect pacemakers and other implants.
+
+### 14.9 NDT scoping questions and pitfalls
+
+**Ask at the start**
+
+- What is the smallest flaw that matters, and who set that size (stress analysis, drawing, specification)?
+- What type of flaw is it, where is it, and which way does it run?
+- What are the alloy, heat treatment, grain structure, coating stack and surface finish?
+- Can the coating be removed, and at what cost?
+- What are the tightest access dimensions, and is the part assembled or stripped?
+- Is the need to detect, to size, or to monitor? Each needs different evidence.
+- Which process specification and personnel qualification apply? Is a new method allowed?
+- Are parts or coupons with known flaws available for trials?
+- What output is needed: pass or fail, a map on CAD, input for finite element analysis?
+
+**Common pitfalls**
+
+| Pitfall | Consequence | Mitigation |
+|---|---|---|
+| Quoting the smallest flaw ever found as the capability | Overstated performance | Use a90/95 from a POD study: the largest flaw that could be missed matters |
+| Trials on simple notches only | Real, tight cracks behave differently | Include real or realistic fatigue cracks |
+| Reference block of a different alloy or with no coating | Wrong sensitivity and depth | Match alloy, heat treatment, geometry and coating |
+| Scanning in one direction only | Cracks along the beam or current are missed | Use two directions or suitable array layouts |
+| Taking a clean optical scan as proof of soundness | Cracks and hidden corrosion escape | State that the scan covers surface geometry only |
+| Comparing methods on datasheets | Different conditions make the numbers incomparable | Side by side trial on the same parts, including the current method |
+| Exporting images only | No later re-analysis or AI training | Agree open raw data formats, for example [DICONDE](https://store.astm.org/e2339-21.html), at purchase |
+
+[↑ Back to contents](#contents)
+
+---
+
+## 15. Technology versus use case matrix
 
 Ratings are guidance for a first shortlist. See section [1](#1-how-to-use-this-guide) for the key (●●● strong, ●● good, ● limited, – poor or not applicable).
 
-### 14.1 Acquisition technologies
+### 15.1 Acquisition technologies
 
 | Technology | Surface defects | 2D gauging | 3D form and height | Colour | Material identification | Shiny surfaces | Transparent items | Continuous web | Moving parts and tracking | Codes and OCR |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -2059,7 +2535,7 @@ Ratings are guidance for a first shortlist. See section [1](#1-how-to-use-this-g
 | Monochrome with telecentric optics and collimated backlight | ● | ●●● | – | – | – | ●● | ●● | – | ●● | – |
 | High speed camera | ● | – | – | ●● | – | ● | ● | – | ●●● (diagnostics) | – |
 
-### 14.2 Methods versus tasks
+### 15.2 Methods versus tasks
 
 | Method | Pass or fail | Defect location | Defect size or area | Precise measurement | Counting | Pose and alignment | Unknown defects | Text reading | Few training samples |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2080,7 +2556,7 @@ Ratings are guidance for a first shortlist. See section [1](#1-how-to-use-this-g
 
 ---
 
-## 15. Cost, complexity and maturity
+## 16. Cost, complexity and maturity
 
 Relative ratings, not currency values. Convert to real figures from vendor quotes. `[CONFIRM]` pricing assumptions.
 
@@ -2117,7 +2593,7 @@ Relative ratings, not currency values. Convert to real figures from vendor quote
 
 ---
 
-## 16. Performance summary (indicative)
+## 17. Performance summary (indicative)
 
 | Technology | Resolution or spatial detail | Speed | Accuracy class |
 |---|---|---|---|
@@ -2143,9 +2619,9 @@ All figures are orientation only. Confirm with datasheets and a feasibility tria
 
 ---
 
-## 17. Validation, pitfalls and scoping checklist
+## 18. Validation, pitfalls and scoping checklist
 
-### 17.1 Project scoping checklist
+### 18.1 Project scoping checklist
 
 Ask these questions at the start. The answers narrow technology choice quickly.
 
@@ -2173,7 +2649,7 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 - Will the system be built in-house or by a turnkey integrator, and has a sample feasibility study been done on real parts?
 - Safety, regulatory and customer audit needs?
 
-### 17.2 Acceptance criteria and validation
+### 18.2 Acceptance criteria and validation
 
 | Metric | Definition | Use |
 |---|---|---|
@@ -2186,6 +2662,8 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **Throughput and cycle time** | Parts per minute with all processing | Line fit |
 | **Uptime and drift** | Availability and stability over time | Production readiness |
 
+![Overlapping score distributions for good and bad parts, with a threshold splitting false rejects from escapes](images/decision-threshold.svg)
+
 **Recommended validation steps**
 1. Build a **golden set** of good, bad and borderline parts, labelled by agreement of several experts.
 2. Keep a **hold out test set** separate from tuning or training data.
@@ -2194,7 +2672,7 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 5. **Document and version** algorithms, models, calibration records and results.
 6. Define **monitoring** (periodic reference part checks, drift alarms, image archive for rejects).
 
-### 17.3 Common pitfalls
+### 18.3 Common pitfalls
 
 | Pitfall | Consequence | Mitigation |
 |---|---|---|
@@ -2221,12 +2699,14 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 
 ---
 
-## 18. Glossary and abbreviations
+## 19. Glossary and abbreviations
 
 | Term | Meaning |
 |---|---|
 | **a90/95** | Flaw size detected with 90% probability at 95% confidence in a POD study |
+| **ACFM** | Alternating current field measurement, an electromagnetic method for sizing surface-breaking cracks |
 | **Advanced coaxial** | Coaxial lighting with an extra reflection chamber for more even light on uneven reflective surfaces |
+| **AE** | Acoustic emission |
 | **AFP / ATL** | Automated fibre placement / automated tape laying |
 | **AOI** | Automated optical inspection |
 | **AoLP** | Angle of linear polarisation |
@@ -2241,21 +2721,28 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **CIS** | Contact image sensor: line sensor with 1:1 rod lens array, as long as the object |
 | **CMM** | Coordinate measuring machine |
 | **Collimated light** | Light whose rays are parallel, giving sharp edges and revealing shallow dents |
+| **Couplant** | Liquid or gel that carries ultrasound between probe and part |
 | **CRC** | Cyclic redundancy check, used to detect corrupted image data packets |
+| **C-scan** | Plan view image built from ultrasonic or eddy current data |
+| **CT / DR** | Computed tomography / digital radiography |
 | **Deflectometry** | Surface measurement from the reflection of known patterns |
 | **Depth of field** | Range of distances over which the image stays acceptably sharp |
+| **DICONDE** | Image and data exchange standard for NDT (ASTM E2339), based on medical DICOM |
 | **DOE** | Diffractive optical element, used to project laser patterns |
 | **DoLP** | Degree of linear polarisation |
 | **DPM** | Direct part marking (laser etched, dot peen, engraved codes) |
 | **DSNU / FPN** | Dark signal non-uniformity, also called fixed pattern noise: pixel to pixel offset differences in darkness |
 | **ΔE** | Colour difference in a colour space such as CIE L\*a\*b\* |
 | **EBW / FSW** | Electron beam welding / friction stir welding |
+| **EMAT** | Electromagnetic acoustic transducer, which generates ultrasound without couplant |
 | **EMCCD** | Electron multiplying CCD, for extremely low light |
 | **EMVA 1288** | Standard for measuring and reporting camera and sensor performance |
+| **ET / ECA** | Eddy current testing / eddy current array |
 | **EXSYNC / line drive** | Trigger signal, usually from an encoder, that starts each line of a line scan camera |
 | **FAI** | First article inspection |
 | **Fill factor** | Fraction of the pixel area that is light sensitive |
 | **Flat field correction (FFC)** | Per pixel gain and offset correction for sensor non-uniformity and uneven lighting |
+| **FMC / TFM** | Full matrix capture / total focusing method (ultrasonic arrays) |
 | **FOD** | Foreign object debris |
 | **FOV** | Field of view |
 | **FPI** | Fluorescent penetrant inspection |
@@ -2269,20 +2756,26 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **InGaAs** | Indium gallium arsenide, the usual SWIR detector material (about 900 to 1700 nm) |
 | **IoU** | Intersection over union, overlap measure for boxes and masks |
 | **LiDAR** | Light detection and ranging |
+| **Lift-off** | Gap between an electromagnetic probe and the metal, including any coating |
 | **Lumogen coating** | Fluorescent sensor coating that converts UV to visible light |
 | **LUT** | Look-up table mapping input grey values to output values |
 | **mAP** | Mean average precision, standard detection metric |
 | **MBD** | Model based definition: product definition carried in the 3D CAD model |
 | **MCT / InSb** | Mercury cadmium telluride and indium antimonide, cooled MWIR detector materials |
+| **MFL** | Magnetic flux leakage |
 | **Microbolometer** | Uncooled LWIR thermal detector that senses heat as a resistance change |
 | **MSA** | Measurement system analysis |
 | **MTF** | Modulation transfer function, the contrast a lens or system transfers at each spatial frequency (line pairs per mm) |
+| **MT / PT / UT** | Magnetic particle, penetrant and ultrasonic testing |
 | **Nadcap** | Industry accreditation programme for aerospace special processes, administered by PRI |
 | **NDT / NDE** | Non-destructive testing / evaluation |
 | **NIR / SWIR / LWIR** | Near, short wave and long wave infrared |
 | **OCR / OCV** | Optical character recognition / verification |
 | **Overdrive** | Pulsing an LED above its continuous current rating for higher brief intensity |
 | **Panoptic segmentation** | Unified semantic plus instance segmentation |
+| **PAUT** | Phased array ultrasonic testing |
+| **PCI / PWI** | Phase coherence imaging / plane wave imaging (ultrasonic arrays) |
+| **PCRT** | Process compensated resonance testing |
 | **Photometric stereo** | Surface shape from images under different lighting directions |
 | **POD** | Probability of detection |
 | **Powell lens** | Optic that produces a laser line of uniform intensity |
@@ -2294,7 +2787,9 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **QIF** | Quality Information Framework (ISO 23952) for metrology data |
 | **ROI** | Region of interest: the part of the sensor that is read out or analysed |
 | **Rolling shutter** | Rows exposed at slightly different times (can distort motion) |
+| **RVI** | Remote visual inspection, usually by borescope |
 | **Shape from shading** | Surface topography from several images lit from different directions; related to photometric stereo |
+| **Shearography** | Laser speckle method that shows surface strain changes over hidden flaws |
 | **Speckle** | Granular pattern from coherent laser light on rough surfaces |
 | **Stokes parameters** | Mathematical description of the polarisation state of light |
 | **Strobing** | Switching lighting on only during exposure |
@@ -2310,11 +2805,11 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 
 ---
 
-## 19. Open items for the team
+## 20. Open items for the team
 
 Complete these before the guide is used externally.
 
-### 19.1 Actions
+### 20.1 Actions
 
 1. **Confirm indicative figures** (sensor sizes, line rates, accuracies, spectral ranges) against current vendor datasheets and the team's equipment.
 2. **Confirm standards and editions** cited (ISO 10360 series, VDI/VDE 2634, ISO/IEC print and code grading, ISO 1101 or ASME Y14.5) and which apply to your sectors.
@@ -2329,8 +2824,9 @@ Complete these before the guide is used externally.
 11. **Confirm the shape from shading system data** (field of view and throughput) with the vendor if the team intends to offer it.
 12. **Confirm aerospace requirements** for each target customer: applicable standards and editions (13.5), customer specifications, Nadcap scope, whether vision results may be used for acceptance, POD targets, and image and data retention periods.
 13. **Confirm material data** used in 13.1 (thermal expansion of the specific alloys and layups).
+14. **Confirm NDT content** in section [14](#14-non-destructive-testing-ndt-technologies): quoted figures, standards editions, and the readiness views in 14.7.
 
-### 19.2 Marker register
+### 20.2 Marker register
 
 Every `[CONFIRM]` and **(2016 figure)** marker outside this section, by subsection. Clear a row when its items are confirmed or updated.
 
@@ -2360,10 +2856,17 @@ Every `[CONFIRM]` and **(2016 figure)** marker outside this section, by subsecti
 | [13.2](#132-defect-types-and-how-to-detect-them) Defect types and how to detect them | 1 | – | Coating and surface treatment issues |
 | [13.4](#134-key-technical-challenges-and-how-to-address-them) Key technical challenges and how to address them | 1 | – | Data volume and traceability |
 | [13.5](#135-quality-standards-certification-and-validation) Quality standards, certification and validation | 4 | – | Standards and programmes commonly involved; ASTM E1417 and ASTM E3022; AWS D17.1; Customer and prime contractor specifications often add their… |
-| [15](#15-cost-complexity-and-maturity) Cost, complexity and maturity | 1 | – | Pricing assumptions |
-| [16](#16-performance-summary-indicative) Performance summary (indicative) | – | 4 | TDI line scan; LWIR thermal (microbolometer); High speed cameras |
+| [14](#14-non-destructive-testing-ndt-technologies) NDT technologies (introduction) | 1 | – | How the marker is used |
+| [14.3.1](#1431-group-a-surface-only) Group A: surface only | 1 | – | Borescope measurement accuracy |
+| [14.3.2](#1432-group-b-surface-and-near-surface) Group B: surface and near surface | 1 | – | ACFM depth sizing range |
+| [14.3.4](#1434-group-d-whole-part-or-active-flaws) Group D: whole part or active flaws | 1 | – | Nonlinear resonance evidence |
+| [14.4](#144-materials-coatings-and-access) Materials, coatings and access | 2 | – | Ultrasound in cast magnesium; Anodising, conversion coats and shot peening |
+| [14.7](#147-emerging-ndt-technologies) Emerging NDT technologies | 1 | – | Readiness views |
+| [14.8](#148-ndt-standards-qualification-and-safety) NDT standards, qualification and safety | 1 | – | Standards editions |
+| [16](#16-cost-complexity-and-maturity) Cost, complexity and maturity | 1 | – | Pricing assumptions |
+| [17](#17-performance-summary-indicative) Performance summary (indicative) | – | 4 | TDI line scan; LWIR thermal (microbolometer); High speed cameras |
 
-### 19.3 Team capability mapping template
+### 20.3 Team capability mapping template
 
 | Capability | In house status (none, pilot, production) | Equipment or software | Example project | Owner |
 |---|---|---|---|---|
@@ -2387,17 +2890,20 @@ Every `[CONFIRM]` and **(2016 figure)** marker outside this section, by subsecti
 | Aerospace: robot mounted 3D metrology and GD&T | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` |
 | Aerospace: AFP and composite layup inspection | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` |
 | Aerospace: fastener, FOD and assembly verification | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` |
+| NDT: eddy current and ultrasonics | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` |
+| NDT: radiography, CT, thermography and shearography | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` |
 | Aerospace: FPI evaluation, POD studies and validation | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` | `[CONFIRM]` |
 
 [↑ Back to contents](#contents)
 
 ---
 
-## 20. Sources
+## 21. Sources
 
-- STEMMER IMAGING, *The Imaging & Vision Handbook*, 2016/17 edition (preview), supplied by the team. Used for the v0.2 additions on illumination, optics, cameras, line scan, specialist and 3D cameras, acquisition and interfaces, software tools, computers, cabling and system integration. Product names from the handbook are not reproduced; figures from it are marked **(2016 figure)** where they are likely to have changed.
-- Standards information checked for the aerospace section (v0.3): [SAE AS9132B, Data Matrix Quality Requirements for Parts Marking](https://saemobilus.sae.org/content/AS9132B); [EN 9132:2017 (BSI summary)](https://knowledge.bsigroup.com/products/aerospace-series-quality-management-systems-data-matrix-quality-requirements-for-parts-marking); [SAE AS9146, FOD Prevention Program](https://saemobilus.sae.org/content/AS9146); [Boeing supplier FOD requirements (AS9146 and NAS 412)](https://boeingsuppliers.com/FOD.html); [ASTM E3022, LED UV-A lamps for penetrant and magnetic particle testing](https://store.astm.org/e3022-26.html); [ASTM E2297, UV-A and visible light sources and meters](https://store.astm.org/e2297-23.html).
-- Aerospace use case outline supplied by the team, extended with general aerospace NDT, metrology and quality practice.
-- General machine vision, metrology and machine learning practice for the remaining content (v0.1). Figures are indicative and need confirmation as listed in section [19](#19-open-items-for-the-team).
+- STEMMER IMAGING, *The Imaging & Vision Handbook*, 2016/17 edition (preview). Used for the v0.2 additions on illumination, optics, cameras, line scan, specialist and 3D cameras, acquisition and interfaces, software tools, computers, cabling and system integration. Product names from the handbook are not reproduced; figures from it are marked **(2016 figure)** where they are likely to have changed.
+- Standards information checked for the aerospace section (v0.3): [SAE AS9132B, Data Matrix Quality Requirements for Parts Marking](https://saemobilus.sae.org/content/AS9132B); [EN 9132:2017 (BSI summary)](https://knowledge.bsigroup.com/products/aerospace-series-quality-management-systems-data-matrix-quality-requirements-for-parts-marking); [SAE AS9146, FOD Prevention Program](https://saemobilus.sae.org/content/AS9146); [ASTM E3022, LED UV-A lamps for penetrant and magnetic particle testing](https://store.astm.org/e3022-26.html); [ASTM E2297, UV-A and visible light sources and meters](https://store.astm.org/e2297-23.html).
+- NDT principles for section 14 (v0.4): general NDT practice; [EMAT performance and lift-off (open access paper)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7570755/); [Barkhausen noise and grinding burn (open access paper)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10004644/); [HSE, industrial radiography](https://www.hse.gov.uk/radiation/ionising/indradiography.htm). Standards are linked where they are used in section 14. Most were checked from public listings and summaries, not full documents.
+- General aerospace NDT, metrology and quality practice.
+- General machine vision, metrology and machine learning practice for the remaining content (v0.1). Figures are indicative and need confirmation as listed in section [20](#20-open-items-for-the-team).
 
 [↑ Back to contents](#contents)

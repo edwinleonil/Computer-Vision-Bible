@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="345" viewBox="0 0 980 345" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>What a polarised camera measures</title>
+<defs><marker id="ab" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#257de0"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#e07b00"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#5f666e"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#c8372d"/></marker><marker id="an" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e8b57"/></marker></defs>
+<rect width="980" height="345" fill="#ffffff"/>
+<text x="15.0" y="28.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">What a polarised camera measures</text>
+<text x="15.0" y="47.0" font-size="12" fill="#555" text-anchor="start">Each group of four pixels samples the light through polarisers at four angles, then fits one curve. See section 4.3.</text>
+<rect x="15.0" y="60.0" width="300.0" height="270.0" rx="8" fill="#f5f7f9" stroke="#dfe3e8" stroke-width="1" fill-opacity="1"/>
+<text x="27.0" y="275.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Four samples per group</text>
+<text x="27.0" y="294.0" font-size="12" fill="#555" text-anchor="start">One 2 × 2 group sees the same point</text>
+<text x="27.0" y="309.0" font-size="12" fill="#555" text-anchor="start">through four polariser directions.</text>
+<rect x="85.0" y="80.0" width="80.0" height="80.0" rx="0" fill="#fff" stroke="#8a929b" stroke-width="1" fill-opacity="1"/>
+<line x1="149.0" y1="138.0" x2="149.0" y2="94.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="141.0" y1="138.0" x2="141.0" y2="94.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="133.0" y1="138.0" x2="133.0" y2="94.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="125.0" y1="138.0" x2="125.0" y2="94.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="117.0" y1="138.0" x2="117.0" y2="94.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="109.0" y1="138.0" x2="109.0" y2="94.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="101.0" y1="138.0" x2="101.0" y2="94.0" stroke="#257de0" stroke-width="1.6"/>
+<rect x="109.0" y="142.0" width="32.0" height="15.0" rx="0" fill="#fff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="125.0" y="154.0" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">90°</text>
+<rect x="170.0" y="80.0" width="80.0" height="80.0" rx="0" fill="#fff" stroke="#8a929b" stroke-width="1" fill-opacity="1"/>
+<line x1="211.4" y1="148.5" x2="242.5" y2="117.4" stroke="#257de0" stroke-width="1.6"/>
+<line x1="205.8" y1="142.9" x2="236.9" y2="111.8" stroke="#257de0" stroke-width="1.6"/>
+<line x1="200.1" y1="137.2" x2="231.2" y2="106.1" stroke="#257de0" stroke-width="1.6"/>
+<line x1="194.4" y1="131.6" x2="225.6" y2="100.4" stroke="#257de0" stroke-width="1.6"/>
+<line x1="188.8" y1="125.9" x2="219.9" y2="94.8" stroke="#257de0" stroke-width="1.6"/>
+<line x1="183.1" y1="120.2" x2="214.2" y2="89.1" stroke="#257de0" stroke-width="1.6"/>
+<line x1="177.5" y1="114.6" x2="208.6" y2="83.5" stroke="#257de0" stroke-width="1.6"/>
+<rect x="194.0" y="142.0" width="32.0" height="15.0" rx="0" fill="#fff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="210.0" y="154.0" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">45°</text>
+<rect x="85.0" y="165.0" width="80.0" height="80.0" rx="0" fill="#fff" stroke="#8a929b" stroke-width="1" fill-opacity="1"/>
+<line x1="157.5" y1="199.6" x2="126.4" y2="168.5" stroke="#257de0" stroke-width="1.6"/>
+<line x1="151.9" y1="205.2" x2="120.8" y2="174.1" stroke="#257de0" stroke-width="1.6"/>
+<line x1="146.2" y1="210.9" x2="115.1" y2="179.8" stroke="#257de0" stroke-width="1.6"/>
+<line x1="140.6" y1="216.6" x2="109.4" y2="185.4" stroke="#257de0" stroke-width="1.6"/>
+<line x1="134.9" y1="222.2" x2="103.8" y2="191.1" stroke="#257de0" stroke-width="1.6"/>
+<line x1="129.2" y1="227.9" x2="98.1" y2="196.8" stroke="#257de0" stroke-width="1.6"/>
+<line x1="123.6" y1="233.5" x2="92.5" y2="202.4" stroke="#257de0" stroke-width="1.6"/>
+<rect x="109.0" y="227.0" width="32.0" height="15.0" rx="0" fill="#fff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="125.0" y="239.0" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">135°</text>
+<rect x="170.0" y="165.0" width="80.0" height="80.0" rx="0" fill="#fff" stroke="#8a929b" stroke-width="1" fill-opacity="1"/>
+<line x1="188.0" y1="225.0" x2="232.0" y2="225.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="188.0" y1="217.0" x2="232.0" y2="217.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="188.0" y1="209.0" x2="232.0" y2="209.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="188.0" y1="201.0" x2="232.0" y2="201.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="188.0" y1="193.0" x2="232.0" y2="193.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="188.0" y1="185.0" x2="232.0" y2="185.0" stroke="#257de0" stroke-width="1.6"/>
+<line x1="188.0" y1="177.0" x2="232.0" y2="177.0" stroke="#257de0" stroke-width="1.6"/>
+<rect x="194.0" y="227.0" width="32.0" height="15.0" rx="0" fill="#fff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="210.0" y="239.0" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">0°</text>
+<rect x="330.0" y="60.0" width="635.0" height="270.0" rx="8" fill="#f5f7f9" stroke="#dfe3e8" stroke-width="1" fill-opacity="1"/>
+<text x="342.0" y="300.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600"></text>
+<line x1="400.0" y1="85.0" x2="400.0" y2="270.0" stroke="#e6e8eb" stroke-width="1"/>
+<text x="400.0" y="285.0" font-size="10.5" fill="#555" text-anchor="middle">0°</text>
+<line x1="485.0" y1="85.0" x2="485.0" y2="270.0" stroke="#e6e8eb" stroke-width="1"/>
+<text x="485.0" y="285.0" font-size="10.5" fill="#555" text-anchor="middle">45°</text>
+<line x1="570.0" y1="85.0" x2="570.0" y2="270.0" stroke="#e6e8eb" stroke-width="1"/>
+<text x="570.0" y="285.0" font-size="10.5" fill="#555" text-anchor="middle">90°</text>
+<line x1="655.0" y1="85.0" x2="655.0" y2="270.0" stroke="#e6e8eb" stroke-width="1"/>
+<text x="655.0" y="285.0" font-size="10.5" fill="#555" text-anchor="middle">135°</text>
+<line x1="740.0" y1="85.0" x2="740.0" y2="270.0" stroke="#e6e8eb" stroke-width="1"/>
+<text x="740.0" y="285.0" font-size="10.5" fill="#555" text-anchor="middle">180°</text>
+<line x1="400.0" y1="85.0" x2="400.0" y2="270.0" stroke="#8a929b" stroke-width="1.2"/>
+<line x1="400.0" y1="270.0" x2="740.0" y2="270.0" stroke="#8a929b" stroke-width="1.2"/>
+<text x="570.0" y="303.0" font-size="12" fill="#191919" text-anchor="middle">Polariser angle</text>
+<text x="354.0" y="177.5" font-size="12" fill="#191919" text-anchor="middle" transform="rotate(-90 354.0 177.5)">Brightness</text>
+<path d="M400.0,135.9 L405.7,130.2 L411.3,124.9 L417.0,120.1 L422.7,115.9 L428.3,112.2 L434.0,109.1 L439.7,106.7 L445.3,104.9 L451.0,103.9 L456.7,103.5 L462.3,103.9 L468.0,104.9 L473.7,106.7 L479.3,109.1 L485.0,112.2 L490.7,115.9 L496.3,120.1 L502.0,124.9 L507.7,130.2 L513.3,135.9 L519.0,141.9 L524.7,148.2 L530.3,154.8 L536.0,161.5 L541.7,168.2 L547.3,175.0 L553.0,181.7 L558.7,188.3 L564.3,194.6 L570.0,200.6 L575.7,206.3 L581.3,211.6 L587.0,216.4 L592.7,220.6 L598.3,224.3 L604.0,227.4 L609.7,229.8 L615.3,231.6 L621.0,232.6 L626.7,233.0 L632.3,232.6 L638.0,231.6 L643.7,229.8 L649.3,227.4 L655.0,224.3 L660.7,220.6 L666.3,216.4 L672.0,211.6 L677.7,206.3 L683.3,200.6 L689.0,194.6 L694.7,188.3 L700.3,181.7 L706.0,175.0 L711.7,168.2 L717.3,161.5 L723.0,154.8 L728.7,148.2 L734.3,141.9 L740.0,135.9" fill="none" fill-opacity="1" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="400.0" cy="135.9" r="5" fill="#e07b00" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<circle cx="485.0" cy="112.2" r="5" fill="#e07b00" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<circle cx="570.0" cy="200.6" r="5" fill="#e07b00" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<circle cx="655.0" cy="224.3" r="5" fill="#e07b00" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<line x1="456.7" y1="270.0" x2="456.7" y2="103.5" stroke="#2e8b57" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="626.7" y1="270.0" x2="626.7" y2="233.0" stroke="#c8372d" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="766.0" cy="105.0" r="5" fill="#e07b00" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<text x="778.0" y="109.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Measured values</text>
+<text x="778.0" y="124.0" font-size="11" fill="#555" text-anchor="start">the four pixels in the group</text>
+<circle cx="766.0" cy="151.0" r="5" fill="#2e8b57" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<text x="778.0" y="155.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">AoLP: angle of the peak</text>
+<text x="778.0" y="170.0" font-size="11" fill="#555" text-anchor="start">direction of polarisation</text>
+<circle cx="766.0" cy="197.0" r="5" fill="#257de0" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<text x="778.0" y="201.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">DoLP: size of the swing</text>
+<text x="778.0" y="216.0" font-size="11" fill="#555" text-anchor="start">(max − min) ÷ (max + min)</text>
+<circle cx="766.0" cy="243.0" r="5" fill="#c8372d" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<text x="778.0" y="247.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Minimum: glare removed</text>
+<text x="778.0" y="262.0" font-size="11" fill="#555" text-anchor="start">polarised glare suppressed</text>
+</svg>

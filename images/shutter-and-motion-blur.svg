@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="330" viewBox="0 0 980 330" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Shutter type and motion blur</title>
+<defs><marker id="ab" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#257de0"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#e07b00"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#5f666e"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#c8372d"/></marker><marker id="an" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e8b57"/></marker></defs>
+<rect width="980" height="330" fill="#ffffff"/>
+<text x="15.0" y="28.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">Shutter type and motion blur</text>
+<text x="15.0" y="47.0" font-size="12" fill="#555" text-anchor="start">A round part moving to the right. See sections 4.0.1, 4.0.4 and 4.0.5.</text>
+<rect x="15.0" y="60.0" width="305.0" height="255.0" rx="8" fill="#f5f7f9" stroke="#dfe3e8" stroke-width="1" fill-opacity="1"/>
+<text x="27.0" y="265.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Global shutter</text>
+<text x="27.0" y="284.0" font-size="12" fill="#555" text-anchor="start">All rows expose at the same moment.</text>
+<text x="27.0" y="299.0" font-size="12" fill="#555" text-anchor="start">The moving part keeps its true shape.</text>
+<rect x="35.0" y="80.0" width="120.0" height="150.0" rx="0" fill="#fff" stroke="#c3c9d0" stroke-width="1" fill-opacity="1"/>
+<text x="95.0" y="244.0" font-size="10.5" fill="#555" text-anchor="middle">rows and exposure time</text>
+<rect x="60.0" y="88.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="60.0" y="105.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="60.0" y="122.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="60.0" y="139.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="60.0" y="156.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="60.0" y="173.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="60.0" y="190.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="60.0" y="207.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<line x1="43.0" y1="224.0" x2="147.0" y2="224.0" stroke="#5f666e" stroke-width="1.2" marker-end="url(#ag)"/>
+<rect x="175.0" y="80.0" width="125.0" height="150.0" rx="0" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="237.0" y="244.0" font-size="10.5" fill="#555" text-anchor="middle">resulting image</text>
+<circle cx="237.0" cy="155.0" r="36" fill="#e8ecf1" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<rect x="337.0" y="60.0" width="305.0" height="255.0" rx="8" fill="#f5f7f9" stroke="#dfe3e8" stroke-width="1" fill-opacity="1"/>
+<text x="349.0" y="265.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Rolling shutter</text>
+<text x="349.0" y="284.0" font-size="12" fill="#555" text-anchor="start">Rows expose one after another.</text>
+<text x="349.0" y="299.0" font-size="12" fill="#555" text-anchor="start">The part moves in between, so it skews.</text>
+<rect x="357.0" y="80.0" width="120.0" height="150.0" rx="0" fill="#fff" stroke="#c3c9d0" stroke-width="1" fill-opacity="1"/>
+<text x="417.0" y="244.0" font-size="10.5" fill="#555" text-anchor="middle">rows and exposure time</text>
+<rect x="365.0" y="88.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="373.0" y="105.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="381.0" y="122.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="389.0" y="139.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="397.0" y="156.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="405.0" y="173.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="413.0" y="190.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="421.0" y="207.0" width="40.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<line x1="365.0" y1="224.0" x2="469.0" y2="224.0" stroke="#5f666e" stroke-width="1.2" marker-end="url(#ag)"/>
+<rect x="497.0" y="80.0" width="125.0" height="150.0" rx="0" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="559.0" y="244.0" font-size="10.5" fill="#555" text-anchor="middle">resulting image</text>
+<path d="M595.0,155.0 L597.9,160.6 L599.7,166.1 L600.6,171.3 L600.5,176.2 L599.3,180.5 L597.2,184.1 L594.1,187.1 L590.2,189.2 L585.4,190.6 L580.1,191.0 L574.2,190.6 L567.9,189.2 L561.4,187.1 L554.9,184.1 L548.4,180.5 L542.3,176.2 L536.5,171.3 L531.3,166.1 L526.7,160.6 L523.0,155.0 L520.1,149.4 L518.3,143.9 L517.4,138.7 L517.5,133.8 L518.7,129.5 L520.8,125.9 L523.9,122.9 L527.8,120.8 L532.6,119.4 L537.9,119.0 L543.8,119.4 L550.1,120.8 L556.6,122.9 L563.1,125.9 L569.6,129.5 L575.7,133.8 L581.5,138.7 L586.7,143.9 L591.3,149.4 Z" fill="#e8ecf1" fill-opacity="1" stroke="none" stroke-width="0"/>
+<rect x="659.0" y="60.0" width="305.0" height="255.0" rx="8" fill="#f5f7f9" stroke="#dfe3e8" stroke-width="1" fill-opacity="1"/>
+<text x="671.0" y="265.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Exposure too long</text>
+<text x="671.0" y="284.0" font-size="12" fill="#555" text-anchor="start">The part moves during the exposure.</text>
+<text x="671.0" y="299.0" font-size="12" fill="#555" text-anchor="start">Keep movement below one pixel.</text>
+<rect x="679.0" y="80.0" width="120.0" height="150.0" rx="0" fill="#fff" stroke="#c3c9d0" stroke-width="1" fill-opacity="1"/>
+<text x="739.0" y="244.0" font-size="10.5" fill="#555" text-anchor="middle">rows and exposure time</text>
+<rect x="689.0" y="88.0" width="100.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="689.0" y="105.0" width="100.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="689.0" y="122.0" width="100.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="689.0" y="139.0" width="100.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="689.0" y="156.0" width="100.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="689.0" y="173.0" width="100.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="689.0" y="190.0" width="100.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="689.0" y="207.0" width="100.0" height="10.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<line x1="687.0" y1="224.0" x2="791.0" y2="224.0" stroke="#5f666e" stroke-width="1.2" marker-end="url(#ag)"/>
+<rect x="819.0" y="80.0" width="125.0" height="150.0" rx="0" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="881.0" y="244.0" font-size="10.5" fill="#555" text-anchor="middle">resulting image</text>
+<circle cx="861.0" cy="155.0" r="36" fill="#e8ecf1" stroke="none" stroke-width="1.5" fill-opacity="0.16"/>
+<circle cx="866.0" cy="155.0" r="36" fill="#e8ecf1" stroke="none" stroke-width="1.5" fill-opacity="0.16"/>
+<circle cx="871.0" cy="155.0" r="36" fill="#e8ecf1" stroke="none" stroke-width="1.5" fill-opacity="0.16"/>
+<circle cx="876.0" cy="155.0" r="36" fill="#e8ecf1" stroke="none" stroke-width="1.5" fill-opacity="0.16"/>
+<circle cx="881.0" cy="155.0" r="36" fill="#e8ecf1" stroke="none" stroke-width="1.5" fill-opacity="0.16"/>
+<circle cx="886.0" cy="155.0" r="36" fill="#e8ecf1" stroke="none" stroke-width="1.5" fill-opacity="0.16"/>
+<circle cx="891.0" cy="155.0" r="36" fill="#e8ecf1" stroke="none" stroke-width="1.5" fill-opacity="0.16"/>
+<circle cx="896.0" cy="155.0" r="36" fill="#e8ecf1" stroke="none" stroke-width="1.5" fill-opacity="0.16"/>
+<circle cx="901.0" cy="155.0" r="36" fill="#e8ecf1" stroke="none" stroke-width="1.5" fill-opacity="0.16"/>
+</svg>

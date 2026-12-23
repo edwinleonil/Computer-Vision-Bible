@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="350" viewBox="0 0 980 350" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>CT resolution: why small parts scan finer</title>
+<defs><marker id="ab" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#257de0"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#e07b00"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#5f666e"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#c8372d"/></marker><marker id="an" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e8b57"/></marker></defs>
+<rect width="980" height="350" fill="#ffffff"/>
+<text x="15.0" y="28.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">CT resolution: why small parts scan finer</text>
+<text x="15.0" y="47.0" font-size="12" fill="#555" text-anchor="start">Cone beam CT seen from the side. See sections 14.2 and 14.3.3.</text>
+<rect x="15.0" y="60.0" width="467.0" height="275.0" rx="8" fill="#f5f7f9" stroke="#dfe3e8" stroke-width="1" fill-opacity="1"/>
+<text x="27.0" y="290.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Small part, close to the source</text>
+<text x="27.0" y="309.0" font-size="12" fill="#555" text-anchor="start">High magnification, so small voxels and fine detail.</text>
+<circle cx="50.0" cy="155.0" r="7" fill="#e07b00" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<text x="50.0" y="140.0" font-size="11" fill="#191919" text-anchor="middle">source</text>
+<path d="M55.0,155.0 L415.0,80.0 L415.0,230.0 Z" fill="#fdebd3" fill-opacity="1" stroke="none" stroke-width="0"/>
+<rect x="415.0" y="78.0" width="12.0" height="154.0" rx="0" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="435.0" y="158.0" font-size="11" fill="#191919" text-anchor="start">detector</text>
+<circle cx="135.0" cy="155.0" r="13" fill="#9aa3ad" stroke="#3b3f46" stroke-width="1.5" fill-opacity="1"/>
+<circle cx="138.9" cy="151.1" r="4" fill="#fff" stroke="#c8372d" stroke-width="1.5" fill-opacity="1"/>
+<line x1="55.0" y1="155.0" x2="415.0" y2="155.0" stroke="#8a929b" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="50.0" y1="210.0" x2="135.0" y2="210.0" stroke="#257de0" stroke-width="1.4" marker-end="url(#ab)" marker-start="url(#ab)"/>
+<text x="92.5" y="225.0" font-size="12" fill="#257de0" text-anchor="middle" font-weight="600">A</text>
+<line x1="50.0" y1="242.0" x2="415.0" y2="242.0" stroke="#257de0" stroke-width="1.4" marker-end="url(#ab)" marker-start="url(#ab)"/>
+<text x="232.0" y="256.0" font-size="11" fill="#191919" text-anchor="middle">B  ·  magnification = B ÷ A ≈ 4.3  ·  voxel ≈ detector pixel ÷ magnification</text>
+<rect x="498.0" y="60.0" width="467.0" height="275.0" rx="8" fill="#f5f7f9" stroke="#dfe3e8" stroke-width="1" fill-opacity="1"/>
+<text x="510.0" y="290.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Large part, further away</text>
+<text x="510.0" y="309.0" font-size="12" fill="#555" text-anchor="start">The whole part must stay inside the beam, so magnification</text>
+<text x="510.0" y="324.0" font-size="12" fill="#555" text-anchor="start">drops and voxels grow.</text>
+<circle cx="533.0" cy="155.0" r="7" fill="#e07b00" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<text x="533.0" y="140.0" font-size="11" fill="#191919" text-anchor="middle">source</text>
+<path d="M538.0,155.0 L898.0,80.0 L898.0,230.0 Z" fill="#fdebd3" fill-opacity="1" stroke="none" stroke-width="0"/>
+<rect x="898.0" y="78.0" width="12.0" height="154.0" rx="0" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="918.0" y="158.0" font-size="11" fill="#191919" text-anchor="start">detector</text>
+<circle cx="753.0" cy="155.0" r="41" fill="#9aa3ad" stroke="#3b3f46" stroke-width="1.5" fill-opacity="1"/>
+<circle cx="765.3" cy="142.7" r="4" fill="#fff" stroke="#c8372d" stroke-width="1.5" fill-opacity="1"/>
+<line x1="538.0" y1="155.0" x2="898.0" y2="155.0" stroke="#8a929b" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="533.0" y1="210.0" x2="753.0" y2="210.0" stroke="#257de0" stroke-width="1.4" marker-end="url(#ab)" marker-start="url(#ab)"/>
+<text x="643.0" y="225.0" font-size="12" fill="#257de0" text-anchor="middle" font-weight="600">A</text>
+<line x1="533.0" y1="242.0" x2="898.0" y2="242.0" stroke="#257de0" stroke-width="1.4" marker-end="url(#ab)" marker-start="url(#ab)"/>
+<text x="715.0" y="256.0" font-size="11" fill="#191919" text-anchor="middle">B  ·  magnification = B ÷ A ≈ 1.7  ·  voxel ≈ detector pixel ÷ magnification</text>
+</svg>

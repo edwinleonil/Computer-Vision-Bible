@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="340" viewBox="0 0 980 340" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Standard lens versus telecentric lens</title>
+<defs><marker id="ab" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#257de0"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#e07b00"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#5f666e"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#c8372d"/></marker><marker id="an" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e8b57"/></marker></defs>
+<rect width="980" height="340" fill="#ffffff"/>
+<text x="15.0" y="28.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">Standard lens versus telecentric lens</text>
+<text x="15.0" y="47.0" font-size="12" fill="#555" text-anchor="start">Two pins of equal diameter but different height. See sections 5.5 and 12.2.</text>
+<rect x="15.0" y="60.0" width="467.0" height="265.0" rx="8" fill="#f5f7f9" stroke="#dfe3e8" stroke-width="1" fill-opacity="1"/>
+<text x="27.0" y="275.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Standard (entocentric) lens</text>
+<text x="27.0" y="294.0" font-size="12" fill="#555" text-anchor="start">Rays converge, so the nearer pin looks larger and</text>
+<text x="27.0" y="309.0" font-size="12" fill="#555" text-anchor="start">its side wall is visible.</text>
+<rect x="85.0" y="240.0" width="200.0" height="10.0" rx="0" fill="#9aa3ad" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="110.0" y="190.0" width="34.0" height="50.0" rx="0" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="220.0" y="150.0" width="34.0" height="90.0" rx="0" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<g transform="translate(182.0 104.0) rotate(0)"><rect x="-18" y="-36" width="36" height="23" rx="3" fill="#3b3f46"/><rect x="-11" y="-13" width="22" height="13" fill="#5f666e"/></g>
+<line x1="182.0" y1="106.0" x2="110.0" y2="190.0" stroke="#e07b00" stroke-width="1.3"/>
+<line x1="182.0" y1="106.0" x2="144.0" y2="190.0" stroke="#e07b00" stroke-width="1.3"/>
+<line x1="182.0" y1="106.0" x2="220.0" y2="150.0" stroke="#e07b00" stroke-width="1.3"/>
+<line x1="182.0" y1="106.0" x2="254.0" y2="150.0" stroke="#e07b00" stroke-width="1.3"/>
+<text x="390.0" y="94.0" font-size="11" fill="#555" text-anchor="middle">image</text>
+<rect x="320.0" y="102.0" width="140.0" height="120.0" rx="0" fill="#eef1f4" stroke="#c3c9d0" stroke-width="1" fill-opacity="1"/>
+<path d="M403.0,148.0 L420.0,145.0 L420.0,179.0 L403.0,176.0 Z" fill="#8a929b" fill-opacity="1" stroke="none" stroke-width="0"/>
+<circle cx="403.0" cy="162.0" r="14" fill="#8a929b" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<circle cx="355.0" cy="162.0" r="14.0" fill="#3b3f46" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<circle cx="420.0" cy="162.0" r="23.0" fill="#3b3f46" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<line x1="341.0" y1="200.0" x2="369.0" y2="200.0" stroke="#e07b00" stroke-width="1.5" marker-end="url(#ao)" marker-start="url(#ao)"/>
+<line x1="397.0" y1="200.0" x2="443.0" y2="200.0" stroke="#e07b00" stroke-width="1.5" marker-end="url(#ao)" marker-start="url(#ao)"/>
+<text x="390.0" y="240.0" font-size="12" fill="#c8372d" text-anchor="middle" font-weight="600">sizes differ</text>
+<rect x="498.0" y="60.0" width="467.0" height="265.0" rx="8" fill="#f5f7f9" stroke="#dfe3e8" stroke-width="1" fill-opacity="1"/>
+<text x="510.0" y="275.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Telecentric lens</text>
+<text x="510.0" y="294.0" font-size="12" fill="#555" text-anchor="start">Only parallel rays are accepted, so both pins measure</text>
+<text x="510.0" y="309.0" font-size="12" fill="#555" text-anchor="start">the same. The lens must be as wide as the field of view.</text>
+<rect x="568.0" y="240.0" width="200.0" height="10.0" rx="0" fill="#9aa3ad" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="593.0" y="190.0" width="34.0" height="50.0" rx="0" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="703.0" y="150.0" width="34.0" height="90.0" rx="0" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M646.0,84.0 L684.0,84.0 L758.0,120.0 L572.0,120.0 Z" fill="#5f666e" fill-opacity="1" stroke="none" stroke-width="0"/>
+<rect x="647.0" y="66.0" width="36.0" height="18.0" rx="3" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="593.0" y1="122.0" x2="593.0" y2="190.0" stroke="#e07b00" stroke-width="1.3"/>
+<line x1="627.0" y1="122.0" x2="627.0" y2="190.0" stroke="#e07b00" stroke-width="1.3"/>
+<line x1="703.0" y1="122.0" x2="703.0" y2="150.0" stroke="#e07b00" stroke-width="1.3"/>
+<line x1="737.0" y1="122.0" x2="737.0" y2="150.0" stroke="#e07b00" stroke-width="1.3"/>
+<text x="873.0" y="94.0" font-size="11" fill="#555" text-anchor="middle">image</text>
+<rect x="803.0" y="102.0" width="140.0" height="120.0" rx="0" fill="#eef1f4" stroke="#c3c9d0" stroke-width="1" fill-opacity="1"/>
+<circle cx="838.0" cy="162.0" r="17.0" fill="#3b3f46" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<circle cx="903.0" cy="162.0" r="17.0" fill="#3b3f46" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<line x1="821.0" y1="200.0" x2="855.0" y2="200.0" stroke="#e07b00" stroke-width="1.5" marker-end="url(#ao)" marker-start="url(#ao)"/>
+<line x1="886.0" y1="200.0" x2="920.0" y2="200.0" stroke="#e07b00" stroke-width="1.5" marker-end="url(#ao)" marker-start="url(#ao)"/>
+<text x="873.0" y="240.0" font-size="12" fill="#2e8b57" text-anchor="middle" font-weight="600">sizes match</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="365" viewBox="0 0 980 365" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Field of view, working distance and depth of field</title>
+<defs><marker id="ab" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#257de0"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#e07b00"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#5f666e"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#c8372d"/></marker><marker id="an" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e8b57"/></marker></defs>
+<rect width="980" height="365" fill="#ffffff"/>
+<text x="15.0" y="28.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">Field of view, working distance and depth of field</text>
+<text x="15.0" y="47.0" font-size="12" fill="#555" text-anchor="start">Thin lens approximation. See section 5.4.</text>
+<rect x="15.0" y="60.0" width="467.0" height="290.0" rx="8" fill="#f5f7f9" stroke="#dfe3e8" stroke-width="1" fill-opacity="1"/>
+<text x="27.0" y="300.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Choosing a focal length</text>
+<text x="27.0" y="319.0" font-size="12" fill="#555" text-anchor="start">Magnification = sensor size ÷ field of view = a′ ÷ a. A longer</text>
+<text x="27.0" y="334.0" font-size="12" fill="#555" text-anchor="start">focal length needs more distance for the same field of view.</text>
+<line x1="35.0" y1="175.0" x2="462.0" y2="175.0" stroke="#b8bec6" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="415.0" y="145.0" width="8.0" height="60.0" rx="0" fill="#257de0" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="419.0" y="136.0" font-size="11" fill="#191919" text-anchor="middle">sensor</text>
+<ellipse cx="325.0" cy="175.0" rx="9" ry="42" fill="#dbe8fa" stroke="#257de0" stroke-width="1.5"/>
+<text x="325.0" y="124.0" font-size="11" fill="#191919" text-anchor="middle">lens</text>
+<rect x="65.0" y="100.0" width="8.0" height="150.0" rx="0" fill="#9aa3ad" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="73.0" y1="102.0" x2="325.0" y2="175.0" stroke="#e07b00" stroke-width="1.3"/>
+<line x1="325.0" y1="175.0" x2="415.0" y2="201.0" stroke="#e07b00" stroke-width="1.3"/>
+<line x1="73.0" y1="248.0" x2="325.0" y2="175.0" stroke="#e07b00" stroke-width="1.3"/>
+<line x1="325.0" y1="175.0" x2="415.0" y2="149.0" stroke="#e07b00" stroke-width="1.3"/>
+<line x1="51.0" y1="100.0" x2="51.0" y2="250.0" stroke="#5f666e" stroke-width="1.5" marker-end="url(#ag)" marker-start="url(#ag)"/>
+<text x="43.0" y="175.0" font-size="11" fill="#191919" text-anchor="middle" transform="rotate(-90 43.0 175.0)">field of view</text>
+<line x1="75.0" y1="265.0" x2="323.0" y2="265.0" stroke="#5f666e" stroke-width="1.5" marker-end="url(#ag)" marker-start="url(#ag)"/>
+<text x="199.0" y="260.0" font-size="11" fill="#191919" text-anchor="middle">working distance a</text>
+<line x1="327.0" y1="265.0" x2="417.0" y2="265.0" stroke="#5f666e" stroke-width="1.5" marker-end="url(#ag)" marker-start="url(#ag)"/>
+<text x="372.0" y="260.0" font-size="11" fill="#191919" text-anchor="middle">a′</text>
+<rect x="498.0" y="60.0" width="467.0" height="290.0" rx="8" fill="#f5f7f9" stroke="#dfe3e8" stroke-width="1" fill-opacity="1"/>
+<text x="510.0" y="300.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Depth of field</text>
+<text x="510.0" y="319.0" font-size="12" fill="#555" text-anchor="start">Closing the aperture narrows the light cone, so blur grows more slowly</text>
+<text x="510.0" y="334.0" font-size="12" fill="#555" text-anchor="start">either side of focus. It also needs more light.</text>
+<text x="510.0" y="122.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Open aperture (F2)</text>
+<ellipse cx="668.0" cy="118.0" rx="7" ry="40" fill="#dbe8fa" stroke="#257de0" stroke-width="1.5"/>
+<path d="M668.0,78.0 L828.0,118.0 L928.0,142.8 L928.0,93.2 L828.0,118.0 L668.0,158.0 Z" fill="#fdebd3" fill-opacity="1" stroke="#e07b00" stroke-width="1.2"/>
+<rect x="798.0" y="90.0" width="60.0" height="56.0" rx="0" fill="#2e8b57" stroke="none" stroke-width="1" fill-opacity="0.16"/>
+<line x1="798.0" y1="152.0" x2="858.0" y2="152.0" stroke="#2e8b57" stroke-width="1.5" marker-end="url(#an)" marker-start="url(#an)"/>
+<text x="828.0" y="166.0" font-size="11" fill="#2e8b57" text-anchor="middle">acceptably sharp</text>
+<text x="510.0" y="222.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Closed aperture (F8)</text>
+<ellipse cx="668.0" cy="218.0" rx="7" ry="40" fill="#dbe8fa" stroke="#257de0" stroke-width="1.5"/>
+<rect x="665.0" y="174.0" width="6.0" height="28.0" rx="0" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="665.0" y="234.0" width="6.0" height="28.0" rx="0" fill="#3b3f46" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M668.0,202.0 L828.0,218.0 L928.0,227.9 L928.0,208.1 L828.0,218.0 L668.0,234.0 Z" fill="#fdebd3" fill-opacity="1" stroke="#e07b00" stroke-width="1.2"/>
+<rect x="753.0" y="190.0" width="150.0" height="56.0" rx="0" fill="#2e8b57" stroke="none" stroke-width="1" fill-opacity="0.16"/>
+<line x1="753.0" y1="252.0" x2="903.0" y2="252.0" stroke="#2e8b57" stroke-width="1.5" marker-end="url(#an)" marker-start="url(#an)"/>
+<text x="828.0" y="266.0" font-size="11" fill="#2e8b57" text-anchor="middle">acceptably sharp</text>
+</svg>
