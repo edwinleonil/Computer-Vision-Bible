@@ -1,0 +1,18 @@
+{
+  "name": "machine-vision-guide-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "dev": "npm run content && astro dev",
+    "test": "node --test tests/*.test.mjs",
+    "build": "npm run content && astro build && node scripts/check-links.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.3",
+    "mermaid": "^13.0.0",
+    "sharp": "^0.35.6"
+  }
+}

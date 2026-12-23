@@ -1,0 +1,7 @@
+site/node_modules/
+site/dist/
+site/.astro/
+# Generated from Machine-Vision-Technology-Guide.md at build time
+site/src/content/docs/guide/
+site/src/generated/
+site/public/images/

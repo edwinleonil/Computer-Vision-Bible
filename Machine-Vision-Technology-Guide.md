@@ -1153,8 +1153,18 @@ Lighting design usually decides whether an inspection works, yet it is the eleme
 | Magnification β′ | image size ÷ object size (y′ ÷ y), also image distance ÷ object distance | Required β′ = sensor size ÷ field of view |
 | Thin lens equation | 1 ÷ f′ = 1 ÷ a + 1 ÷ a′ (f′ focal length, a working distance, a′ image distance) | Estimates focal length for a given working distance; real lenses differ, so check with the vendor's calculator |
 | F-number | focal length ÷ effective aperture diameter | Standard stops 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22; each step halves the light |
-| Depth of field | Grows as the aperture closes and as magnification falls | Closing beyond about F8 makes diffraction limit sharpness; the blur spot should not exceed one pixel |
+| Field of view | sensor size × (a − f′) ÷ f′ | The shorter form, sensor size × a ÷ f′, is close only when a is much longer than f′. It reads 5% too wide at a = 20 f′ and 20% at a = 6 f′ |
+| Depth of field | Grows as the aperture closes and as magnification falls | Closing beyond about F8 makes diffraction limit sharpness. A blur spot of one pixel is a strict limit; up to two pixels is a common allowance |
 | Minimum object distance | Shortest focus distance of a standard lens | Extension tubes allow closer focus but lose infinity focus, reduce light and depth of field; prefer a lens designed for the distance |
+
+**Depth of field calculation**
+
+1. Set the largest acceptable blur spot on the sensor: `c = k × pixel size`, with k from 1 (strict) to 2 (common). Confirm k by trial.
+2. Find the hyperfocal distance: `H = f′² ÷ (N × c) + f′`, where N is the F-number.
+3. Find the limits: `near = a (H − f′) ÷ (H + a − 2f′)` and `far = a (H − f′) ÷ (H − a)`. If a is equal to or greater than H, the far limit is infinity.
+4. Depth of field is far minus near.
+
+*Example:* a 25 mm lens at F4, focused at 500 mm, with 3.45 µm pixels and k = 2, is sharp from about 490 mm to 511 mm: a depth of field of 21 mm. These formulas do not apply to telecentric lenses.
 
 ![Field of view, working distance and image distance through a lens, and depth of field for open and closed apertures](images/lens-geometry.svg)
 

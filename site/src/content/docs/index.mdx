@@ -1,0 +1,40 @@
+---
+title: Machine Vision Guide
+description: Choose, size and validate machine vision, 3D sensing, AI and NDT technologies.
+template: splash
+hero:
+  tagline: Find the right way to see, measure and inspect. Answer a few questions, try the numbers, then read the detail.
+  actions:
+    - text: Find a technology
+      link: tools/selector/
+      icon: right-arrow
+    - text: Read the guide
+      link: guide/how-to-use-this-guide/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Work it out
+
+<CardGrid>
+  <LinkCard title="Technology selector" description="Up to five questions, then a shortlist with reasons." href="tools/selector/" />
+  <LinkCard title="Calculators" description="Resolution, lenses, depth of field, motion blur, stereo, eddy current and CT." href="tools/calculators/" />
+  <LinkCard title="Compare technologies" description="Put two to four side by side." href="tools/compare/" />
+  <LinkCard title="Simulators" description="Move the light, set a threshold and see what the camera sees." href="tools/simulators/" />
+</CardGrid>
+
+## Learn a topic
+
+<CardGrid>
+  <LinkCard title="Cameras and 3D sensing" href="guide/image-acquisition-technologies/" />
+  <LinkCard title="Lighting and optics" href="guide/lighting-and-optics-guidance/" />
+  <LinkCard title="AI methods" href="guide/ai-methods-for-detection-and-classification/" />
+  <LinkCard title="Non-destructive testing" href="guide/non-destructive-testing-ndt-technologies/" />
+  <LinkCard title="Build and validate a system" href="guide/validation-pitfalls-and-scoping-checklist/" />
+  <LinkCard title="Test yourself" description="Eight short questions." href="tools/quiz/" />
+</CardGrid>
+
+:::caution[Draft]
+Performance figures are indicative. Check them against current datasheets and a trial on your own parts. Items marked <span class="mv-confirm">to confirm</span> have not been verified yet.
+:::
