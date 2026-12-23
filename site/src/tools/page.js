@@ -1,11 +1,36 @@
 // Improvements to ordinary guide pages: sortable tables, glossary pop-ups, zoomable figures, flowcharts.
-import { glossary, h } from './ui.js';
+import { base, glossary, h } from './ui.js';
 
 const content = () => document.querySelector('.sl-markdown-content');
 const isGuide = () => location.pathname.includes('/guide/');
 
+const LAST = 'mv-last-page';
+/** Remembers the last guide page in this browser and offers it on the home page. */
+export function resume() {
+  try {
+    if (isGuide()) localStorage.setItem(LAST, JSON.stringify({ url: location.pathname, title: document.querySelector('h1').textContent.trim() }));
+    else if (location.pathname === `${base}/`) {
+      const last = JSON.parse(localStorage.getItem(LAST));
+      if (last?.url.startsWith(`${base}/guide/`)) content()?.prepend(h('p', { class: 'mv-resume' }, 'Continue reading: ', h('a', { href: last.url }, last.title)));
+    }
+  } catch { /* Storage can be blocked. The page works without it. */ }
+}
+
+/** Says so when a table has columns out of sight. */
+function wideTables() {
+  const watch = new ResizeObserver((entries) => { for (const { target: t } of entries) t.mvHint.hidden = t.scrollWidth <= t.clientWidth + 1; });
+  for (const t of content()?.querySelectorAll('table') ?? []) {
+    if (t.closest('mv-tool')) continue;
+    t.mvHint = h('p', { class: 'mv-small mv-hint', hidden: true }, 'Scroll the table sideways for more columns →');
+    t.before(t.mvHint);
+    t.classList.add('mv-wide');
+    watch.observe(t);
+  }
+}
+
 export function tables() {
   if (!isGuide()) return;
+  wideTables();
   for (const t of content()?.querySelectorAll('table') ?? []) {
     const rows = [...t.tBodies[0]?.rows ?? []];
     if (rows.length < 7) continue;
@@ -14,7 +39,7 @@ export function tables() {
       const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
       let shown = 0;
       for (const r of rows) { const ok = words.every((w) => r.textContent.toLowerCase().includes(w)); r.hidden = !ok; shown += ok; }
-      empty.textContent = words.length ? `${shown} of ${rows.length} rows` : '';
+      empty.textContent = !words.length ? '' : shown ? `${shown} of ${rows.length} rows` : 'No rows match. Try fewer words.';
     } });
     t.before(h('div', { class: 'mv-filter' }, search, empty));
     const heads = [...t.tHead.rows[0].cells];

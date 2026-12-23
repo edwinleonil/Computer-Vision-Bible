@@ -37,7 +37,7 @@ const TOOL_AFTER_FIGURE = {
   'eddy-current-depth': ['eddy'],
   'ct-magnification': ['ct'],
 };
-const TOOL_AFTER_TEXT = { '**Ultrasonic wavelength.**': 'ultrasound' };
+const TOOL_AFTER_TEXT = { '**Rare defects change what a reject means.**': 'samples', '**Ultrasonic wavelength.**': 'ultrasound' };
 
 const DATASETS = {
   vision: ['Vision technologies', '15.1 Acquisition technologies'],

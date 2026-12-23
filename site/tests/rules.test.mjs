@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { chooseNdt, chooseVision, rating, GOALS } from '../src/tools/rules.js';
+import { chooseNdt, chooseVision, rating, relevant, steps, GOALS } from '../src/tools/rules.js';
 
 // Needs "npm run content" first. Checks the selector against advice written in the guide.
 const { data, links } = JSON.parse(readFileSync(new URL('../src/generated/data.json', import.meta.url), 'utf8'));
@@ -11,6 +11,15 @@ const ndt = (a) => chooseNdt({ material: 'light', coating: 'none', place: 'lab',
 test('reads ratings', () => {
   assert.deepEqual(rating('●● (inline)'), { score: 2, note: 'inline' });
   assert.equal(rating('–').score, 0);
+});
+test('changing an answer keeps the others that still apply', () => {
+  const form = { type: 'vision', goal: 'form', finish: 'shiny', motion: 'still', size: 'small' };
+  assert.deepEqual(relevant(form), form);
+  assert.deepEqual(relevant({ ...form, goal: 'colour' }), { type: 'vision', goal: 'colour', finish: 'shiny', motion: 'still' });
+  assert.deepEqual(relevant({ ...form, type: 'ndt' }), { type: 'ndt' });
+  assert.deepEqual(relevant({ goal: 'form' }), {}, 'nothing counts before the first question');
+  assert.deepEqual(relevant({ ...form, finish: 'x' }, (id, v) => v !== 'x'), { type: 'vision', goal: 'form', motion: 'still', size: 'small' });
+  assert.equal(steps(relevant({ ...form, goal: 'colour' })).length, 4);
 });
 test('vision advice follows the guide', () => {
   assert.equal(vision({ goal: 'surface' })[0], 'Monochrome area scan');

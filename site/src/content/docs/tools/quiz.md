@@ -1,10 +1,11 @@
 ---
 title: Test yourself
-description: Eight short questions on machine vision and NDT.
+description: Fourteen short questions on machine vision and NDT.
 editUrl: false
+tableOfContents: false
 ---
 
-Eight short questions. Each answer explains why and links to the detail.
+Fourteen short questions, one at a time. Each answer explains why and links to the detail.
 
 <noscript>The tools on this page need JavaScript.</noscript>
 

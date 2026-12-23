@@ -20,6 +20,21 @@ export function h(tag, props = {}, ...children) {
   return el;
 }
 
+/** A button that copies an address. If copying is blocked, the address bar shows it instead. */
+export function copyLink(getUrl, label = 'Copy link') {
+  const button = h('button', { type: 'button', class: 'mv-link', 'aria-live': 'polite', onclick: async () => {
+    const url = new URL(getUrl(), location.href).href;
+    try { await navigator.clipboard.writeText(url); button.textContent = 'Link copied'; }
+    catch { history.replaceState(null, '', url); button.textContent = 'Link is in the address bar'; }
+    setTimeout(() => { button.textContent = label; }, 2500);
+  } }, label);
+  return button;
+}
+
+/** "Question 2 of 5" with a bar. Leave total out while it is not known. */
+export const progress = (now, total) => h('div', { class: 'mv-progress' }, h('span', {}, `Question ${now}${total ? ` of ${total}` : ''}`),
+  h('progress', { value: now - 1, max: total ?? 5, 'aria-hidden': 'true' }));
+
 let n = 0;
 export const uid = (p = 'mv') => `${p}-${++n}`;
 
@@ -50,7 +65,7 @@ export function field(def, onChange) {
   if (def.options) {
     const select = h('select', { id, onchange: () => onChange() },
       def.options.map(([value, label]) => h('option', { value, selected: value === def.value }, label)));
-    return { el: h('div', { class: 'mv-field' }, h('label', { for: id }, def.label), select), get: () => select.value, set: (v) => { select.value = v; } };
+    return { el: h('div', { class: 'mv-field' }, h('label', { for: id }, def.label), select), get: () => select.value, set: (v) => { select.value = v; }, accepts: (v) => def.options.some(([value]) => value === v) };
   }
   const log = def.log ?? false;
   const toSlider = (v) => (log ? Math.log10(v) : v);
@@ -76,37 +91,72 @@ export function field(def, onChange) {
     el: h('div', { class: 'mv-field' }, h('label', { for: id }, def.label, def.unit && h('span', { class: 'mv-unit' }, ` (${def.unit})`)),
       h('div', { class: 'mv-pair' }, slider, number), error),
     get: () => (valid() ? +number.value : NaN),
-    set: (v) => { number.value = v; slider.value = toSlider(v); },
+    set: (v) => { number.value = v; slider.value = toSlider(v); number.setAttribute('aria-invalid', 'false'); error.textContent = ''; },
+    accepts: (v) => v.trim() !== '' && +v >= def.min && +v <= def.max,
   };
 }
 
-/** The shared frame for every tool: title, inputs, results and picture. */
+/** Results listed before the rest move into "More figures". */
+const SHOWN = 6;
+
+/**
+ * The shared frame for every tool: title, inputs, results and picture.
+ * A field with when(values) is shown, and checked, only while that returns true.
+ */
 export function frame(host, { title, intro, fields: defs = [], formula, note }, render) {
   const results = h('dl', { class: 'mv-results' });
+  const more = h('dl', { class: 'mv-results' });
+  const details = h('details', { class: 'mv-more', hidden: true }, h('summary', {}, 'More figures'), more);
+  // Repeats the main result above the inputs on narrow screens, where the full results are out of sight.
+  const summary = h('div', { class: 'mv-live', 'aria-hidden': 'true' });
+  const name = host.getAttribute('name');
   const message = h('div', { class: 'mv-message', 'aria-live': 'polite' });
   const picture = h('div', { class: 'mv-picture' });
   const fields = {};
   const update = () => {
     const v = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.get()]));
+    for (const d of defs) if (d.when) {
+      const on = d.when(v);
+      fields[d.id].el.hidden = !on;
+      if (!on) v[d.id] = d.value;
+    }
     if (Object.values(v).some((x) => typeof x === 'number' && Number.isNaN(x))) {
       message.replaceChildren(h('p', { class: 'mv-warn' }, 'Correct the highlighted value to see a result.'));
-      results.replaceChildren(); picture.replaceChildren();
+      results.replaceChildren(); picture.replaceChildren(); details.hidden = true;
+      summary.replaceChildren('Correct the highlighted value');
       return;
     }
     const r = render(v, picture) ?? {};
-    results.replaceChildren(...(r.results ?? []).map(([label, value, main]) => h('div', { class: main ? 'mv-main' : '' }, h('dt', {}, label), h('dd', {}, value))));
+    const all = r.results ?? [];
+    const row = ([label, value, main]) => h('div', { class: main ? 'mv-main' : '' }, h('dt', {}, label), h('dd', {}, value));
+    results.replaceChildren(...all.slice(0, SHOWN).map(row));
+    more.replaceChildren(...all.slice(SHOWN).map(row));
+    details.hidden = all.length <= SHOWN;
+    const main = all.filter(([, , m]) => m);
+    summary.replaceChildren(...(main.length ? main.map(([label, value]) => h('span', {}, `${label} `, h('strong', {}, value))) : ['No result: see the note below']),
+      ...((r.warn ?? []).some(Boolean) ? [h('span', { class: 'mv-flag' }, '⚠')] : []));
     message.replaceChildren(...(r.warn ?? []).filter(Boolean).map((w) => h('p', { class: 'mv-warn' }, `⚠ ${w}`)), ...(r.ok ?? []).filter(Boolean).map((w) => h('p', { class: 'mv-ok' }, `✓ ${w}`)));
     if (r.svg) picture.innerHTML = r.svg;
   };
   for (const d of defs) fields[d.id] = field(d, update);
-  const reset = h('button', { type: 'button', class: 'mv-link', onclick: () => { defs.forEach((d) => fields[d.id].set(d.value)); host.querySelectorAll('[aria-invalid]').forEach((e) => e.setAttribute('aria-invalid', 'false')); host.querySelectorAll('.mv-error').forEach((e) => { e.textContent = ''; }); update(); } }, 'Reset');
+  const reset = h('button', { type: 'button', class: 'mv-link', onclick: () => { defs.forEach((d) => fields[d.id].set(d.value)); update(); } }, 'Reset');
+  // A shared link carries the inputs: ?tool=lens&f=16&a=400
+  const share = copyLink(() => `${location.pathname}?${new URLSearchParams({ tool: name, ...Object.fromEntries(defs.filter((d) => !fields[d.id].el.hidden).map((d) => [d.id, fields[d.id].get()])) })}`);
+  const asked = new URLSearchParams(location.search);
+  const shared = name && asked.get('tool') === name;
+  if (shared) for (const d of defs) if (asked.has(d.id) && fields[d.id].accepts(asked.get(d.id))) fields[d.id].set(asked.get(d.id));
   const id = uid('t');
   host.replaceChildren(h('section', { class: 'mv-tool', 'aria-labelledby': id },
-    h('header', {}, h('span', { class: 'mv-tag' }, 'Try it'), h('strong', { id }, title), reset),
+    h('header', {}, h('span', { class: 'mv-tag' }, 'Try it'), h('strong', { id }, title), h('span', { class: 'mv-actions' }, share, reset)),
+    summary,
     intro && h('p', { class: 'mv-intro' }, intro),
-    h('div', { class: 'mv-body' }, h('div', { class: 'mv-inputs' }, Object.values(fields).map((f) => f.el)), h('div', { class: 'mv-output' }, picture, results, message)),
+    h('div', { class: 'mv-body' }, h('div', { class: 'mv-inputs' }, Object.values(fields).map((f) => f.el)), h('div', { class: 'mv-output' }, picture, results, message, details)),
     (formula || note) && h('footer', {}, formula && h('code', {}, formula), note && h('span', {}, note))));
   update();
+  if (shared) {
+    const go = () => host.scrollIntoView();
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+  }
 }
 
 /** SVG text helper for pictures drawn from numbers only. */

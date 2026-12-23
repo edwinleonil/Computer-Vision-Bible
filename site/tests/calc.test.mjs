@@ -61,3 +61,44 @@ test('CT and normal distribution', () => {
   near(r.voxel, 0.02, 1e-9); near(r.field, 40, 1e-9); near(r.spotBlur, 0.009, 1e-9);
   near(c.normalCdf(1.96), 0.975, 1e-4); near(c.normalCdf(-1.96), 0.025, 1e-3);
 });
+test('guide 4.7.2: triangulation, checked against the geometry itself', () => {
+  // Raise the surface by dz: the laser spot moves sideways by dz·tan(laser), seen by a camera tilted the other way.
+  const seen = (cam, las) => { const r = Math.PI / 180; return Math.cos(cam * r) * Math.tan(las * r) + Math.sin(cam * r); };
+  for (const [cam, las] of [[30, 0], [0, 30], [20, 25], [45, 10]]) near(c.heightResolution(1, cam, las), 1 / seen(cam, las), 1e-9);
+  near(c.heightResolution(1, 30, 0), 2.0, 1e-9);
+  near(c.heightResolution(1, 0, 30), 1.732, 1e-3);
+});
+test('guide 5.4: aperture at which the diffraction spot covers two pixels', () => {
+  for (const [pixel, N] of [[2.4, 3.6], [2.74, 4.1], [3.45, 5.1], [4.5, 6.7], [5.86, 8.7], [9, 13]]) near(c.airyDiameter(N, 0), 2 * pixel, 0.04);
+});
+test('guide 18.2: sample sizes and proved rates', () => {
+  for (const [rate, none, one] of [[0.9, 29, 46], [0.95, 59, 93], [0.99, 299, 473], [0.999, 2995, 4742]]) {
+    assert.equal(c.samplesNeeded(rate, 0.95), none);
+    assert.equal(c.samplesNeeded(rate, 0.95, 1), one);
+  }
+  near(c.provedRate(20, 0, 0.95), 0.861, 1e-3);
+  assert.ok(c.provedRate(29, 0, 0.95) >= 0.9 && c.provedRate(28, 0, 0.95) < 0.9);
+  assert.equal(c.provedRate(5, 5, 0.95), 0);
+  near(95 / (95 + 198), 0.324, 0.01);
+});
+test('guide 12.2 and 14.2: uncertainty budget, thermography times, near field', () => {
+  const u = Math.hypot(0.003, 0.002, 0.003, 0.003);
+  near(u, 0.0056); near(2 * u, 0.011, 0.02);
+  for (const [a, times] of [[0.42, [2.4, 9.5, 38]], [2.9, [0.34, 1.4, 5.5]], [12, [0.08, 0.33, 1.3]], [50, [0.02, 0.08, 0.32]]]) [1, 2, 4].forEach((z, i) => near((z * z) / a, times[i], 0.05));
+  const w = c.wavelength(5900, 5);
+  near(100 / (4 * w), 21, 0.02); near((Math.asin((1.22 * w) / 10) * 180) / Math.PI, 8.3, 0.01);
+});
+test('the marker register in 20.2 matches the guide', () => {
+  const lines = readFileSync(new URL('../../Machine-Vision-Technology-Guide.md', import.meta.url), 'utf8').split(/\r?\n/);
+  const count = {}; let at = '';
+  for (const l of lines) {
+    const m = /^#{2,4} (\d+(?:\.\d+)*)\.? /.exec(l);
+    if (m) at = m[1];
+    if (!at || /^(20|21)/.test(at)) continue;
+    const k = (count[at] ??= [0, 0]);
+    k[0] += l.split('`[CONFIRM]`').length - 1; k[1] += l.split('(2016 figure)').length - 1;
+  }
+  const register = {};
+  for (const l of lines) { const m = /^\| \[([\d.]+)\]\([^)]*\)[^|]*\| (\d+|–) \| (\d+|–) \|/.exec(l); if (m) register[m[1]] = [+m[2] || 0, +m[3] || 0]; }
+  assert.deepEqual(register, Object.fromEntries(Object.entries(count).filter(([, [a, b]]) => a + b)));
+});

@@ -29,7 +29,7 @@
 <text x="79.0" y="109.0" font-size="10.5" fill="#555" text-anchor="end">6</text>
 <line x1="85.0" y1="105.0" x2="85.0" y2="285.0" stroke="#8a929b" stroke-width="1.2"/>
 <line x1="85.0" y1="285.0" x2="455.0" y2="285.0" stroke="#8a929b" stroke-width="1.2"/>
-<text x="270.0" y="318.0" font-size="12" fill="#191919" text-anchor="middle">Triangulation angle α (laser vertical)</text>
+<text x="270.0" y="318.0" font-size="12" fill="#191919" text-anchor="middle">Laser angle α (camera vertical)</text>
 <text x="39.0" y="195.0" font-size="12" fill="#191919" text-anchor="middle" transform="rotate(-90 39.0 195.0)">ΔZ ÷ ΔX</text>
 <path d="M85.0,114.9 L92.4,130.7 L99.8,143.9 L107.2,155.1 L114.6,164.7 L122.0,173.0 L129.4,180.4 L136.8,186.9 L144.2,192.7 L151.6,197.9 L159.0,202.6 L166.4,206.8 L173.8,210.7 L181.2,214.3 L188.6,217.6 L196.0,220.7 L203.4,223.5 L210.8,226.1 L218.2,228.6 L225.6,230.9 L233.0,233.0 L240.4,235.1 L247.8,237.0 L255.2,238.8 L262.6,240.5 L270.0,242.2 L277.4,243.7 L284.8,245.2 L292.2,246.6 L299.6,248.0 L307.0,249.2 L314.4,250.5 L321.8,251.7 L329.2,252.8 L336.6,253.9 L344.0,255.0 L351.4,256.0 L358.8,257.0 L366.2,258.0 L373.6,258.9 L381.0,259.8 L388.4,260.7 L395.8,261.6 L403.2,262.4 L410.6,263.2 L418.0,264.0 L425.4,264.8 L432.8,265.5 L440.2,266.3 L447.6,267.0 L455.0,267.7" fill="none" fill-opacity="1" stroke="#257de0" stroke-width="2.5"/>
 <circle cx="233.0" cy="233.0" r="5" fill="#e07b00" stroke="none" stroke-width="1.5" fill-opacity="1"/>

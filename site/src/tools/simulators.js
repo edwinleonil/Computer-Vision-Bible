@@ -109,7 +109,7 @@ export const simulators = {
       fields: [
         { id: 'source', label: 'Light source', value: 'ring', options: [['ring', 'Ring light, all round the part'], ['spot', 'Single light, one direction']] },
         { id: 'el', label: 'Light angle above the surface', unit: '°', min: 5, max: 90, step: 1, value: 90 },
-        { id: 'az', label: 'Direction (single light only)', unit: '°', min: 0, max: 360, step: 5, value: 120 },
+        { id: 'az', label: 'Light direction', when: (v) => v.source === 'spot', unit: '°', min: 0, max: 360, step: 5, value: 120 },
         { id: 'gloss', label: 'Surface finish', value: 'shiny', options: [['matte', 'Matte'], ['satin', 'Satin'], ['shiny', 'Shiny']] },
       ],
       note: 'Simplified shading model with the camera directly above and automatic exposure. It shows the principle, not a real part.',

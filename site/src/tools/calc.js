@@ -60,6 +60,35 @@ export function ct({ sod, sdd, pitch, spot, detector }) {
   return { M, voxel: pitch / M, spotBlur: (spot * (M - 1)) / M, field: detector / M };
 }
 
+/** Laser triangulation: height resolution per pixel. Angles in degrees from the surface normal, on opposite sides. */
+export const heightResolution = (pixel, cameraAngle, laserAngle) => {
+  const r = Math.PI / 180;
+  return (pixel * Math.cos(laserAngle * r)) / Math.sin((cameraAngle + laserAngle) * r);
+};
+
+/** Chance of k or fewer events in n independent trials, each with probability q. */
+export function binomialCdf(k, n, q) {
+  if (k >= n) return 1;
+  let logTerm = n * Math.log1p(-q), sum = Math.exp(logTerm);
+  for (let i = 1; i <= k; i++) { logTerm += Math.log((n - i + 1) / i) + Math.log(q) - Math.log1p(-q); sum += Math.exp(logTerm); }
+  return Math.min(1, sum);
+}
+/** Smallest number of parts that proves a detection rate when a given number is missed. */
+export function samplesNeeded(rate, confidence, missed = 0) {
+  const proved = (n) => binomialCdf(missed, n, 1 - rate) <= 1 - confidence + 1e-12;
+  let low = missed, high = missed + 1;
+  while (!proved(high)) { low = high; high *= 2; }
+  while (high - low > 1) { const mid = (low + high) >> 1; if (proved(mid)) high = mid; else low = mid; }
+  return high;
+}
+/** Lowest detection rate still consistent with the result (one sided Clopper-Pearson bound). */
+export function provedRate(n, missed, confidence) {
+  if (missed >= n) return 0;
+  let low = 0, high = 1;
+  for (let i = 0; i < 60; i++) { const q = (low + high) / 2; if (binomialCdf(missed, n, q) > 1 - confidence) low = q; else high = q; }
+  return 1 - high;
+}
+
 /** Standard normal cumulative distribution (Abramowitz and Stegun 7.1.26). */
 export function normalCdf(x) {
   const z = Math.abs(x) / Math.SQRT2;

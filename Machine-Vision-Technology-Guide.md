@@ -3,7 +3,7 @@
 **Purpose.** A selection reference for the team's machine vision capability. It explains each acquisition technology, processing method and AI technique, and links them to use cases in inspection, dimensional measurement (CMM style), stereo and depth sensing, tracking and anomaly detection across metals, plastics and glass, textiles and web materials, food, packaging and electronics, and composites such as carbon fibre. Section [13](#13-sector-guide-aerospace-manufacturing) adds a sector guide for aerospace manufacturing, and section [14](#14-non-destructive-testing-ndt-technologies) covers non-destructive testing (NDT) technologies for flaws that vision cannot see.
 
 > [!WARNING]
-> **Draft v0.4, updated 23 December 2026. All performance figures are indicative.** Use them for orientation only, and confirm them against vendor datasheets and a feasibility trial before quoting them to a customer.
+> **Draft v0.5, updated 23 December 2026. All performance figures are indicative.** Use them for orientation only, and confirm them against vendor datasheets and a feasibility trial before quoting them to a customer.
 >
 > - `[CONFIRM]` marks an item that needs input from the team.
 > - **(2016 figure)** marks a product-level figure from the 2016/17 handbook that has probably changed. Treat it as a lower bound and check current datasheets.
@@ -18,6 +18,7 @@
 | v0.2 | – | Added technical guidance from a published 2016/17 machine vision handbook on illumination, optics, cameras, acquisition, software and system integration. Its physical principles, rules of thumb and worked examples remain valid; its product-level figures are marked **(2016 figure)**. |
 | v0.3 | 18 December 2026 | Added section [13](#13-sector-guide-aerospace-manufacturing), the aerospace sector guide, with checked standards sources. Navigation: full contents list, linked cross-references, quick selection table grouped by task with links to details, diagrams (workflow, sensor layouts, line scan, spectral bands, 3D ranges, lighting, pixels per feature), Mermaid flowcharts, and a marker register in section [20](#20-open-items-for-the-team). |
 | v0.4 | 23 December 2026 | Added section [14](#14-non-destructive-testing-ndt-technologies), NDT technologies: method selection, principles, technology profiles grouped by detection zone (surface to internal), comparison matrix, links with vision and AI, emerging methods, standards and safety. The former sections 14 to 20 are now 15 to 21. Added 20 diagrams across the guide and a list of figures. |
+| v0.5 | 23 December 2026 | Technical review. Corrected the laser triangulation formulas (4.7.2), infrared optics (4.6, 5.5), tracker descriptions (8.8) and fluorescent lamp life (5.8). Added diffraction limits (5.4), contrast to noise (4.0.2), foundation models and licensing (8.10), uncertainty and conformity decisions (12.2), regulation and cyber security (10.8), sample sizes for validation (18.2), TOFD, guided waves and NDT physics (14.2, 14.3.3). Updated camera interfaces (10.3), sensors and standards editions. |
 
 ---
 
@@ -105,6 +106,7 @@
   - [8.7 Anomaly detection (unsupervised and semi supervised)](#87-anomaly-detection-unsupervised-and-semi-supervised)
   - [8.8 Tracking](#88-tracking)
   - [8.9 AI practicalities](#89-ai-practicalities)
+  - [8.10 Foundation models, few labels and licensing](#810-foundation-models-few-labels-and-licensing)
 - [9. Traditional versus AI, and hybrid approaches](#9-traditional-versus-ai-and-hybrid-approaches)
 - [10. Vision system architecture and integration](#10-vision-system-architecture-and-integration)
   - [10.1 Types of vision system](#101-types-of-vision-system)
@@ -114,6 +116,7 @@
   - [10.5 Vision computers](#105-vision-computers)
   - [10.6 Cabling](#106-cabling)
   - [10.7 User control, audit trail and maintenance](#107-user-control-audit-trail-and-maintenance)
+  - [10.8 Regulation and cyber security](#108-regulation-and-cyber-security)
 - [11. Application guides by material](#11-application-guides-by-material)
   - [11.1 Metals and machined parts](#111-metals-and-machined-parts)
   - [11.2 Plastics, glass and transparent materials](#112-plastics-glass-and-transparent-materials)
@@ -538,7 +541,7 @@ Camera choice rests on three things: sensor performance, camera features, and th
 |---|---|
 | **CCD versus CMOS** | CCDs (interline, frame transfer and full frame types) dominated machine vision for image quality. CMOS sensors now match or beat interline CCDs on sensitivity and dynamic range, read out faster and support regions of interest. A major manufacturer announced the end of CCD production in 2015, so CCDs are now a niche for very large, ultra high performance sensors **(2016 figure)**. Choose CMOS for new designs unless there is a specific reason not to |
 | **Fill factor and microlenses** | Interline CCD and CMOS pixels devote part of their area to electronics, so only about 20 to 50% may be light sensitive. Microlenses and light guides steer light onto the sensitive area. Frame transfer and full frame CCDs can reach 100% fill factor |
-| **Front side versus back side illuminated (BSI)** | BSI sensors put the wiring behind the photodiode. They overtake front side designs at pixel sizes of roughly 1 to 2 µm and below. Back side thinned sensors extend the benefit to larger pixels for very low light work |
+| **Front side versus back side illuminated (BSI)** | BSI sensors put the wiring behind the photodiode. Once limited to rolling shutter and very small pixels, BSI is now common in global shutter machine vision sensors, for example at 2.74 µm pixels. It accepts light at steeper angles and keeps quantum efficiency high, but pixels this small demand a sharp lens and a wide aperture (section [5.4](#54-resolution-and-optics-sizing)) |
 | **Full well capacity** | The maximum charge a pixel can hold. It scales roughly with pixel area and sets the upper limit on dynamic range and signal to noise ratio |
 | **Pixel defects** | Dead, hot and warm pixels are normal in small numbers and are listed in the sensor blemish specification. Cameras usually replace them with neighbour values. Cosmic rays can create new defects, notably during air transport |
 | **Global versus rolling shutter** | Global shutter exposes all pixels at once and is the default for moving parts. Rolling shutter exposes rows in sequence, taking up to one frame period, which skews moving objects. Rolling shutter can be acceptable with a short strobe that fires while all rows are exposing |
@@ -553,11 +556,12 @@ Camera choice rests on three things: sensor performance, camera features, and th
 - **Sensitivity** depends on quantum efficiency (the fraction of photons converted to electrons, above 60% at peak for good modern sensors) and on dark noise. Raising **gain** makes the image brighter but adds no signal and amplifies noise.
 - **Maximum signal to noise ratio** is limited by shot noise: SNRmax ≈ √(full well in electrons). For example, 20,000 e⁻ gives √20,000 ≈ 141, or about 43 dB.
 - **Bit depth versus real dynamic range.** 8 bit corresponds to 48 dB, 10 bit to 60 dB and 12 bit to 72 dB. A/D bits beyond the sensor's real SNR only digitise noise.
+- **Contrast to noise ratio (CNR) decides visibility.** CNR is the grey level difference between defect and background, divided by the noise. As a rule of thumb, aim for 5 or more. Example: a background of 10,000 e⁻ has shot noise of 100 e⁻, so a defect with 2% contrast (200 e⁻) has a CNR of only 2 in one pixel. Averaged over 3 × 3 pixels it reaches 6. Better lighting contrast helps far more than extra bits or gain.
 - **Spectral response.** Silicon sensors respond from about 400 nm to about 1000 nm, peaking between roughly 480 and 560 nm, and are far more sensitive to near infrared than the human eye. What a camera sees can therefore differ markedly from what an inspector sees.
 
 #### 4.0.3 Comparing cameras with EMVA 1288
 
-EMVA 1288 is the standard for measuring and reporting camera and sensor performance under defined conditions (no lens, uniform light of a known wavelength). Use its datasheets rather than manufacturers' own sensitivity figures, which are quoted in incompatible units.
+EMVA 1288 is the standard for measuring and reporting camera and sensor performance under defined conditions (no lens, uniform light of a known wavelength). Release 4.0, in force since June 2021, has two parts: *Linear*, which follows on from release 3.1, and *General*, for cameras with a non-linear response or unknown preprocessing. Compare only data measured to the same release and part. Use its datasheets rather than manufacturers' own sensitivity figures, which are quoted in incompatible units.
 
 | EMVA 1288 parameter | Use it to judge |
 |---|---|
@@ -734,7 +738,7 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 
 ![Area scan captures a 2D frame per trigger; line scan builds the image line by line from encoder pulses](images/area-scan-vs-line-scan.svg)
 
-**Indicative performance.** Line widths range from about 512 pixels to well over 16,000 pixels. Line rates run from kilohertz into the hundreds of kilohertz class. `[CONFIRM]` against datasheets for the specific sensor.
+**Indicative performance.** Line widths range from about 512 pixels to well over 16,000 pixels. Line rates run from kilohertz into the hundreds of kilohertz, and 16K TDI cameras reaching 1 MHz were announced in 2024. `[CONFIRM]` against datasheets for the specific sensor.
 
 **Main applications:** web inspection (paper, film, foil, nonwovens, textiles, steel strip), printed material, glass panels, solar cells, battery electrode sheets, flat panel inspection, sorting on conveyors, wafer and PCB scanning, rotating cylindrical parts (unwrapped).
 
@@ -763,7 +767,7 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 
 **Cost and complexity.** Medium to high (camera, line light, encoder, high speed interface).
 
-**Why line scan.** Line sensors had up to 16K pixels when most area sensors topped out near 4K across **(2016 figure)**, so for the same field of view a line scan system resolves much finer detail, with no stitching. On a conveyor the image height simply follows the part length, and lighting one line is far easier than lighting a large area. Rotating a cylinder under a line camera gives an undistorted "unwrapped" image of the whole surface in one pass.
+**Why line scan.** Line sensors offer 16K pixels across. The largest global shutter area sensors have now passed 10K across (about 105 MP), so the resolution gap has narrowed, but the area camera, its lens and its data link cost far more, and long parts still need stitching. On a conveyor the image height simply follows the part length, and lighting one line is far easier than lighting a large area. Rotating a cylinder under a line camera gives an undistorted "unwrapped" image of the whole surface in one pass.
 
 **Design rules**
 
@@ -814,6 +818,8 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 - Lower spatial resolution and speed than simple cameras.
 - Models are sensitive to sample presentation, temperature, moisture and surface geometry, so calibration transfer between lines or products is hard.
 - Carbon fibre and very dark surfaces return little signal.
+- Plastics coloured with carbon black absorb almost all VNIR and SWIR light, so standard sorting systems cannot identify them. MWIR hyperspectral imaging is the usual alternative.
+- VNIR alone separates few clear polymers. Their useful absorption bands lie mainly in the SWIR, above about 1100 nm.
 
 **Lighting and optics.** Broadband halogen or specialised LED sources, with even illumination across the line. SWIR requires lenses and optics rated for the band. Avoid specular glare by using diffuse or dome geometry.
 
@@ -835,11 +841,11 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 | Technology | Wavelength | What it reveals | Typical applications | Notes |
 |---|---|---|---|---|
 | NIR imaging with silicon | about 700 to 1000 nm | Penetration of some dyes and plastics, contrast between materials | Print and ink checks, bruise detection, seeing through some dark plastics | Cheap, works with standard cameras plus filters |
-| SWIR (InGaAs) | about 900 to 1700 nm | Moisture, silicon transparency, some plastics | Moisture in food and paper, solar cell and wafer inspection, sorting | Higher cost, needs SWIR optics |
+| SWIR (InGaAs) | about 900 to 1700 nm (newer sensors about 400 to 1700 nm) | Moisture, silicon transparency, some plastics | Moisture in food and paper, solar cell and wafer inspection, sorting | Higher cost, needs SWIR optics. Newer sensors combine visible and SWIR in one device, with up to about 5 MP and 3.45 µm pixels |
 | UV imaging and UV fluorescence | about 250 to 400 nm excitation | Surface contamination, adhesive and oil residues, coatings, security marks | Adhesive bead presence, glue and sealant checks, label inspection | Safety shielding required, UV rated lenses |
 | Thermal LWIR (microbolometer) | about 8 to 14 µm | Surface temperature | Process monitoring, electronics hot spots, weld monitoring | Glass is opaque in LWIR |
 | Active thermography | LWIR plus heating (flash or lock in) | Subsurface delaminations and voids | Composite panels, bonded joints, coatings | Complementary to ultrasound and X-ray |
-| MWIR thermal (MCT or InSb) | about 3 to 8 µm | Emitted and reflected heat, hot processes | High temperature process monitoring, gas and specialist thermography | Cooled detectors, high cost |
+| MWIR thermal (MCT or InSb) | about 3 to 8 µm; most cameras use 3 to 5 µm, where air is transparent | Emitted and reflected heat, hot processes | High temperature process monitoring, gas and specialist thermography | Cooled detectors, high cost |
 | X-ray (via scintillator and camera) | Below 10 nm | Internal structure, density | Foreign bodies, voids, assembly checks inside packages | A phosphor or scintillator converts X-rays to visible light for the camera; radiation safety applies |
 
 ![Spectral bands from UV to LWIR on a log wavelength scale, with what each reveals and the detector that covers it](images/spectral-bands.svg)
@@ -853,8 +859,8 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 | UV | Silicon with UV transmissive cover (quartz or removed glass), or a fluorescent "lumogen" coating that converts UV to visible | Not usually | Quartz or calcium fluoride (CaF₂) lenses, visible cut and UV pass filters | Visible light resolves features down to about 0.5 µm; UV allows finer detail. Coating thickness is critical in lumogen sensors |
 | VNIR to about 1000 nm | Silicon (CCD or CMOS), NIR enhanced variants | No | Standard glass; NIR corrected lenses stay sharp in visible and NIR | Silicon sensitivity falls steeply above about 1000 nm |
 | SWIR | InGaAs, high QE from about 900 to 1700 nm | Uncooled up to about 1.7 µm; thermoelectric cooling lowers noise | Standard glass with SWIR coatings | Water absorbs strongly and silicon is transparent, so SWIR shows moisture and sees through wafers. Cameras usually include background and defect pixel correction |
-| MWIR | MCT (HgCdTe) or InSb | Cooled, to keep dark current from saturating the signal | Glass transmits reasonably | Used for hotter objects and specialist thermography |
-| LWIR | Microbolometer (vanadium oxide or amorphous silicon) measuring a resistance change | Uncooled | Germanium, crystalline silicon or sapphire, which are costly and mostly fixed focal length | Needs no illumination. Resolutions were typically 320 × 240 or 640 × 480, with megapixel sensors emerging **(2016 figure)**. Glass is opaque |
+| MWIR | MCT (HgCdTe) or InSb | Cooled, to keep dark current from saturating the signal | Silicon, germanium, sapphire or CaF₂. Ordinary glass absorbs strongly beyond about 3 to 4 µm | Used for hotter objects and specialist thermography |
+| LWIR | Microbolometer (vanadium oxide or amorphous silicon) measuring a resistance change | Uncooled | Germanium, zinc selenide or chalcogenide glass, which are costly and mostly fixed focal length. Sapphire is opaque in this band | Needs no illumination. Resolutions were typically 320 × 240 or 640 × 480, with megapixel sensors emerging **(2016 figure)**. Glass is opaque |
 
 **Thermography is not just a thermal picture.** Temperature readings depend on the object's emissivity, reflectivity and IR transmission, and the camera must be calibrated against a black body source. Without this, use thermal images for relative comparisons only.
 
@@ -910,9 +916,11 @@ The handbook's example shows why the conditions matter. A camera with 57% QE and
 
 | Layout | Approximate height resolution |
 |---|---|
-| Camera perpendicular to surface, laser at angle α | ΔZ ≈ ΔX ÷ sin(α) |
-| Laser perpendicular to surface, camera at angle α | ΔZ ≈ ΔX ÷ tan(α) |
-| Both inclined (laser at β, angle α between camera and laser) | ΔZ ≈ ΔX × cos(β) ÷ sin(α + β) |
+| Laser perpendicular to surface, camera at angle α | ΔZ ≈ ΔX ÷ sin(α) |
+| Camera perpendicular to surface, laser at angle α | ΔZ ≈ ΔX ÷ tan(α) |
+| Both inclined, on opposite sides (camera at α, laser at β) | ΔZ ≈ ΔX × cos(β) ÷ sin(α + β) |
+
+Angles are measured from the surface normal, and ΔX is the pixel size measured square to the camera axis. At 30° the first layout gives ΔZ ≈ 2.0 × ΔX and the second 1.7 × ΔX. These are single pixel values: subpixel detection of the line centre typically improves them several times.
 
 A larger angle improves height resolution but returns less light to the camera and creates more occlusion. A smaller angle gives brighter, more stable profiles. Averaging over an area can improve effective height resolution substantially.
 
@@ -1044,7 +1052,7 @@ where Z is distance, f is focal length in pixels, B is baseline and Δd is the d
 | Camera type | What it offers | Typical uses | Watch out for |
 |---|---|---|---|
 | **High speed cameras** | More than 1,000 fps at megapixel resolution **(2016 figure)**, usually recording to internal memory and transferring afterwards | Diagnosing fast machine faults, crash and impact testing, process studies | Needs very powerful lighting; recording length limited by memory |
-| **Ultra high resolution** | Area sensors up to 57 MP and line sensors up to 16K **(2016 figure)**; pixel shift sensors move by ¼ or ⅛ pixel between shots to reach up to about 260 MP | Flat panel, wafer, large part and document inspection | Static part for pixel shift; lens must resolve the pixels |
+| **Ultra high resolution** | Global shutter area sensors of about 105 MP at up to 100 frames per second, and line sensors up to 16K; pixel shift sensors move by a fraction of a pixel between shots to reach higher counts | Flat panel, wafer, large part and document inspection | Static part for pixel shift; the lens must resolve the pixels, and data rates reach about 10 GB/s |
 | **Low light and low noise** | Cooled sensors (Peltier) and electron multiplying CCDs (EMCCD) | Fluorescence, very short exposures, dim processes | Cost; cooling |
 | **Remote head and micro head** | Tiny sensor head on a cable, electronics in a separate unit (or fully integrated in very small heads) | Bores, cavities, tight machine spaces, endoscopy | Cable length and robustness |
 | **Smart cameras and smart sensors** | Sensor, processor and I/O (smart sensors also include optics and lighting) in one unit | Single station inspections, see section [10.1](#101-types-of-vision-system) | Limited processing for complex tasks |
@@ -1154,7 +1162,7 @@ Lighting design usually decides whether an inspection works, yet it is the eleme
 | Thin lens equation | 1 ÷ f′ = 1 ÷ a + 1 ÷ a′ (f′ focal length, a working distance, a′ image distance) | Estimates focal length for a given working distance; real lenses differ, so check with the vendor's calculator |
 | F-number | focal length ÷ effective aperture diameter | Standard stops 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22; each step halves the light |
 | Field of view | sensor size × (a − f′) ÷ f′ | The shorter form, sensor size × a ÷ f′, is close only when a is much longer than f′. It reads 5% too wide at a = 20 f′ and 20% at a = 6 f′ |
-| Depth of field | Grows as the aperture closes and as magnification falls | Closing beyond about F8 makes diffraction limit sharpness. A blur spot of one pixel is a strict limit; up to two pixels is a common allowance |
+| Depth of field | Grows as the aperture closes and as magnification falls | Closing the aperture too far makes diffraction limit sharpness, at a point set by pixel size (see the table below). A blur spot of one pixel is a strict limit; up to two pixels is a common allowance |
 | Minimum object distance | Shortest focus distance of a standard lens | Extension tubes allow closer focus but lose infinity focus, reduce light and depth of field; prefer a lens designed for the distance |
 
 **Depth of field calculation**
@@ -1165,6 +1173,23 @@ Lighting design usually decides whether an inspection works, yet it is the eleme
 4. Depth of field is far minus near.
 
 *Example:* a 25 mm lens at F4, focused at 500 mm, with 3.45 µm pixels and k = 2, is sharp from about 490 mm to 511 mm: a depth of field of 21 mm. These formulas do not apply to telecentric lenses.
+
+**Diffraction sets the smallest useful aperture**
+
+Even a perfect lens spreads a point of light into a spot (the Airy disc) of diameter `2.44 × wavelength × N × (1 + β′)`. When the spot covers more than about two pixels, extra pixels add little detail. These limits are for green light (550 nm) and low magnification:
+
+| Pixel size | F-number at which the spot covers 2 pixels |
+|---|---|
+| 2.4 µm | F3.6 |
+| 2.74 µm | F4.1 |
+| 3.45 µm | F5.1 |
+| 4.5 µm | F6.7 |
+| 5.86 µm | F8.7 |
+| 9 µm | F13 |
+
+You can close further to gain depth of field, but the image softens. At high magnification the limit arrives sooner: at 1:1 the spot is twice as large. Blue light gives a smaller spot than red. If you need both fine detail and depth, consider focus stacking, a tilted (Scheimpflug) sensor or 3D.
+
+**Pixels for measurement.** Size a gauging camera from the tolerance, not from the feature. If edge location repeats to about 0.1 pixel on well lit silhouettes, a pixel of 0.05 mm gives about 0.005 mm from this source alone. Calibration, temperature and part tilt add to it (section [12.2](#122-dimensional-measurement-and-cmm-style-tasks)).
 
 ![Field of view, working distance and image distance through a lens, and depth of field for open and closed apertures](images/lens-geometry.svg)
 
@@ -1198,7 +1223,7 @@ Lighting design usually decides whether an inspection works, yet it is the eleme
 | Hypercentric or pericentric | Sees the top and sides of a part in one view | Cylindrical bores, bottle and can sides | Measurement |
 | Liquid (electrically tunable) | Polymer or liquid lens reshaped by current; refocuses in about 1.4 to 15 ms, rated above a billion cycles | Parts or boxes of varying height, code reading at random distances, focus stacking | Where fixed focus suffices |
 | NIR corrected | Sharp in both visible and NIR | Mixed daylight and NIR lighting | Pure visible work |
-| UV and IR specific | Quartz or CaF₂ for UV; germanium, silicon or sapphire for LWIR | Non visible imaging | Visible work |
+| UV and IR specific | Quartz or CaF₂ for UV; germanium, zinc selenide or chalcogenide glass for LWIR | Non visible imaging | Visible work |
 | Wide angle | Large view at short distance | Enclosures, cell monitoring | Measurement (distortion) |
 
 ![A standard lens shows a nearer pin larger; a telecentric lens shows both pins the same size](images/telecentric-vs-standard.svg)
@@ -1252,7 +1277,7 @@ Sensor "inch" sizes are legacy tube formats and do not equal the physical size. 
 | Source | Life | Strengths | Limitations | Use |
 |---|---|---|---|---|
 | LED | Around 50,000 h to 70% output in continuous use; much longer when strobed | Stable, uniform, any colour from UV to IR, instant switching, can be overdriven | Heat reduces life and output; white LEDs are blue rich | Default choice |
-| Fluorescent | Around 1,000 h | Large, cheap, high intensity areas | Flicker with AC supply affects short exposures; short life | Legacy large web lighting |
+| Fluorescent | Around 10,000 h or more, but output and colour drift much sooner | Large, cheap, high intensity areas | Flicker with AC supply affects short exposures. Most T5 and T8 tubes can no longer be placed on the EU market (since August 2023) or the GB market (since February 2024) | Existing systems only: plan the change to LED |
 | Laser diode | Depends strongly on temperature | Thin, bright, coherent lines and patterns | Speckle, eye safety classification, cost | Triangulation, alignment |
 | OLED | Up to about 50,000 h | Very thin, large, even emitting surfaces, little heat | Young technology, mainly backlights | Slim backlights |
 | Halogen | Short | Broadband, smooth spectrum | Heat, drift, short life | Hyperspectral and colour reference |
@@ -1277,11 +1302,11 @@ Sensor "inch" sizes are legacy tube formats and do not equal the physical size. 
 
 ### 5.9 Illumination safety
 
-**Lasers** are classified by output power and wavelength under IEC/EN 60825-1 (the handbook refers to the classification introduced in 2011 `[CONFIRM]` current edition). Classes run from 1 and 1M (eye safe under normal use), through 2 and 2M (visible, protected by the blink reflex), 3R (use with caution), to 3B and 4 (hazardous, requiring a laser safety officer, interlocks, key switches, warning labels, eye protection and training). Spreading the beam into a fan changes the class, so check the classification of the complete laser and optic. Even "eye safe" lasers should never be aimed at people.
+**Lasers** are classified by output power and wavelength under IEC/EN 60825-1 (IEC 60825-1:2014, with EN amendment A11:2021 in Europe; a revision appears to be in draft, so check before you specify). Classes run from 1 and 1M (eye safe under normal use; 1M becomes hazardous with magnifying optics), 1C (contact use, mainly medical and cosmetic), through 2 and 2M (visible, protected by the blink reflex), 3R (use with caution), to 3B and 4 (hazardous, requiring a laser safety officer, interlocks, key switches, warning labels, eye protection and training). Spreading the beam into a fan changes the class, so check the classification of the complete laser and optic. Even "eye safe" lasers should never be aimed at people.
 
 **LEDs** are assessed under IEC/EN 62471 for photobiological safety, in four risk groups: exempt, group 1 (low risk), group 2 (moderate risk, protected by aversion to bright light) and group 3 (high risk even for brief exposure). UV and IR LEDs need special care because the eye cannot see whether they are on: do not look into them, wear suitable eye protection, limit skin exposure to UV, and fit warning labels. Visible LED lights are safe under normal viewing conditions.
 
-Within the EU, lighting products and power supplies must also meet the machinery, EMC and low voltage requirements and carry CE marking.
+Within the EU, lighting products and power supplies must also meet the EMC, low voltage and, where relevant, machinery requirements and carry CE marking. Section [10.8](#108-regulation-and-cyber-security) covers rules that are changing.
 
 [↑ Back to contents](#contents)
 
@@ -1389,7 +1414,7 @@ These learned classifiers are "classical" machine learning: lighter and easier t
 
 **Codes and OCR in practice**
 
-- **Reading versus grading.** Data Matrix and QR codes include error correction, so a reader may decode a code that is only about 80% intact. That does not mean the code meets its print standard or will read reliably downstream. **Code verification** grades symbol contrast, damage and distortion (numeric grades 4 down to 0, or letters A to F, under ISO/IEC 15415 and 15416, and ISO/IEC TR 29158 for direct part marks `[CONFIRM]` current editions).
+- **Reading versus grading.** Data Matrix and QR codes include error correction, so a reader may decode a code that is only about 80% intact. That does not mean the code meets its print standard or will read reliably downstream. **Code verification** grades symbol contrast, damage and distortion (numeric grades 4 down to 0, or letters A to F, under ISO/IEC 15415:2024 for 2D codes, ISO/IEC 15416:2025 for linear codes and ISO/IEC 29158:2025 for direct part marks).
 - **OCR tool types.** Contour based OCR handles scale and rotation well on clean backgrounds; contrast based OCR is more robust when contrast is poor or variable. Check support for proportional fonts, easy teaching of new fonts, and rejection of complex backgrounds such as security print.
 - **Curved text.** Polar unwrap or cylindrical de-warp turns circular or curved print into straight lines before OCR.
 
@@ -1508,7 +1533,7 @@ AI (deep learning) learns features from examples instead of relying on hand writ
 - Lighting is decisive: laser etched or dot peen marks on metal need low angle or diffuse dome lighting. Embossed text on plastic suits dark field or photometric stereo.
 - Validate with representative worn, dirty and poorly marked samples, not just ideal ones.
 - Combine OCR with logic checks (format, checksum, expected value lookup) to reduce misreads.
-- For quality grading of print or codes (ISO/IEC 15415 and 15416 for 2D and linear symbol quality, and ISO/IEC TR 29158 for direct part marks), use verifiers designed for grading. `[CONFIRM]` standards applicable to your customers.
+- For quality grading of print or codes (ISO/IEC 15415 and 15416 for 2D and linear symbol quality respectively, and ISO/IEC 29158 for direct part marks), use verifiers designed for grading. `[CONFIRM]` standards applicable to your customers.
 
 **Use cases:** batch and lot codes, date codes, serial numbers on parts, nameplates, label verification, pallet and shipping labels, tyre sidewall codes, engraved part IDs.
 
@@ -1516,7 +1541,9 @@ AI (deep learning) learns features from examples instead of relying on hand writ
 
 **What it is.** Learns what "normal" looks like from good samples and flags deviations, often producing a heatmap. Useful when defects are rare, varied or unknown.
 
-**Common approaches.** Feature embedding and memory bank methods (for example PatchCore, PaDiM), student teacher networks (for example STFPM, EfficientAD), reconstruction based models (autoencoders and variants), normalising flows, and few shot or foundation model assisted variants. Open source toolkits such as anomalib collect many of these. The MVTec AD dataset is a common benchmark.
+**Common approaches.** Feature embedding and memory bank methods (for example PatchCore, PaDiM), student teacher networks (for example STFPM, EfficientAD), reconstruction based models (autoencoders and variants), normalising flows, and few shot or foundation model assisted variants. Open source toolkits such as anomalib collect many of these. The MVTec AD dataset is a common benchmark. Methods that compare patches from a pretrained foundation model can work from a handful of good images (section [8.10](#810-foundation-models-few-labels-and-licensing)).
+
+**Read benchmark scores with care.** Many methods score above 95% on the original MVTec AD dataset, so it no longer separates them. On its harder successor, MVTec AD 2, the authors reported that the best methods stayed below 60% average AU-PRO, a measure of how well defects are localised. A high benchmark score says little about your part: test on your own images, including changes in lighting and position.
 
 **Strengths:** no or few defect examples needed, detects unseen defect types, quick to set up on consistent products.
 
@@ -1539,8 +1566,8 @@ AI (deep learning) learns features from examples instead of relying on hand writ
 | Approach | Description | Fit |
 |---|---|---|
 | Encoder or position based tracking | Uses conveyor encoder and trigger to know where an object is | Standard on production lines, deterministic |
-| Classical filtering and association | Detection plus Kalman filter and assignment | Simple, predictable motion |
-| Detection plus learned association | Detector with re identification features (for example SORT, DeepSORT, ByteTrack families) | Crowded or irregular motion, parts that overlap |
+| Motion based association | Detector plus Kalman filter and assignment on box overlap (SORT); ByteTrack also uses low score detections to bridge short occlusions | Simple, predictable motion; fast, with no extra training |
+| Appearance based association | Adds re identification features so objects can be matched after a gap (DeepSORT, BoT-SORT with re identification) | Crowded or irregular motion, longer occlusions. Of little help when parts look identical |
 | Marker or fiducial tracking | Tracks retroreflective, coded or printed markers | Precise 3D tracking, fixtures, robot calibration |
 | 3D pose tracking | Estimates 6 DoF pose over time using depth or multi view data | Robot guidance, assembly alignment |
 
@@ -1551,14 +1578,45 @@ AI (deep learning) learns features from examples instead of relying on hand writ
 | Topic | Guidance |
 |---|---|
 | **Labelling** | Define a written defect catalogue with example images, borderline cases and annotation rules. Use more than one annotator and measure agreement. Poor labels are the main cause of poor models |
-| **Data balance and coverage** | Collect across shifts, batches, suppliers, lighting drift and seasons. Keep a hold out test set never used in tuning |
+| **Data balance and coverage** | Collect across shifts, batches, suppliers, lighting drift and seasons. Keep a hold out test set never used in tuning. **Split by part, batch or date, never by image:** several views of one part in both training and test sets leak information and inflate the result |
 | **Augmentation** | Use realistic augmentations (small shifts, lighting variation, noise). Avoid augmentations that create impossible parts or change defect meaning |
 | **Synthetic data** | Can supplement rare defects, but verify against real data. Do not validate only on synthetic images |
-| **Metrics** | Classification: precision, recall, F1, confusion matrix. Detection: mAP at stated IoU thresholds. Segmentation: IoU or Dice. Panoptic: PQ. Anomaly: image level and pixel level AUROC, per region overlap. Always report **false reject** and **false accept (escape)** rates in production terms |
+| **Metrics** | Classification: precision, recall, F1, confusion matrix. Detection: mAP at stated IoU thresholds. Segmentation: IoU or Dice. Panoptic: PQ. Anomaly: image level AUROC, plus AU-PRO for localisation. AUROC and pixel accuracy look flattering when defects are rare or small, so also give precision and recall at the chosen threshold. Always report **false reject** and **false accept (escape)** rates in production terms |
 | **Explainability** | Provide heatmaps or saliency, store images with decisions, and keep traceable model versions |
-| **Deployment** | Choose between PC with GPU, embedded accelerator, or smart camera. Check latency, throughput and thermal limits. Quantisation and model compression can raise speed with small accuracy cost |
+| **Deployment** | Choose between PC with GPU, embedded accelerator, or smart camera. Check latency, throughput and thermal limits. Quantisation and model compression can raise speed with small accuracy cost. Export to a portable format (such as ONNX), then repeat the acceptance test on the exported model and target hardware, because results can differ. Size the line on worst case latency, not the average |
 | **Lifecycle** | Monitor performance, collect misclassified images, retrain under change control and re validate before release. `[CONFIRM]` governance process |
 | **Robustness** | Test against lighting change, new product variants, camera replacement and dirt on optics |
+| **Confidence** | A network's score is not a probability. Calibrate it on validation data, set the threshold from the cost of escapes and false rejects, and send uncertain cases to a person |
+| **Unfamiliar input** | A classifier gives a confident answer even for a part it has never seen. Add an anomaly or image quality check in front of it |
+| **Small defects** | Resizing a 20 MP image to 640 pixels removes small defects. Work out how many pixels the defect covers *at the network input*, then crop to the region of interest or use overlapping tiles |
+
+### 8.10 Foundation models, few labels and licensing
+
+Foundation models are large networks pretrained on very broad image sets. They reduce the labelled data a project needs, but do not remove the need for a good image or for validation.
+
+| Type | What it does | Useful for | Watch out for |
+|---|---|---|---|
+| **Self supervised backbones** (DINOv2, DINOv3) | Turn an image into general purpose features without task labels | Few shot classification, anomaly detection by comparing patches, image search | Trained mostly on natural images: X-ray, thermal and very fine texture may need fine tuning |
+| **Promptable segmentation** (Segment Anything family; SAM 3 also accepts short text prompts and example images) | Returns masks from a click, a box or a phrase | Much faster labelling; masks for picking or measurement | Finds objects and regions, not "defects". Thin, faint scratches are often missed |
+| **Open vocabulary detection** (for example Grounding DINO) | Finds objects described in words | First labels, prototypes, unusual objects | Engineering terms may not be understood; slower than a trained detector |
+| **Vision language models** | Answer questions about an image in text | Describing defects, searching records, helping an operator | Can state wrong answers with confidence, count and measure poorly, and may vary between runs. Do not use as the accept or reject decision |
+
+**A practical route with few labels**
+
+1. Start with a pretrained backbone and a few dozen good images as an anomaly detection baseline.
+2. Use promptable segmentation to draft masks, and have an expert correct them.
+3. Train a small, dedicated model on the corrected labels. It is faster, cheaper to run and easier to freeze and validate than the foundation model.
+4. Use **active learning**: label next the images on which the model is least certain, instead of a random sample.
+5. Compare against the baseline on the same hold out set, and stop when more data no longer helps.
+
+**Check the licence before building.** Code, pretrained weights and training data can each carry different terms.
+
+- **AGPL-3.0:** Ultralytics YOLO uses this licence by default. The supplier states that a paid licence is needed if you do not want to open source the project.
+- **Permissive (Apache 2.0, MIT):** generally allow closed commercial use. Some model families license only certain sizes this way, so check the exact variant.
+- **Custom model licences:** Segment Anything 3 has its own licence. Read it for each use.
+- **Benchmark datasets:** many, including MVTec AD, are licensed for non-commercial use only. Do not train a product on them.
+
+Record the model, version and licence with the project, and keep a local copy of the weights so the system can be rebuilt.
 
 [↑ Back to contents](#contents)
 
@@ -1620,6 +1678,7 @@ A working inspection depends as much on how the system is built and connected as
 | Industrial Ethernet protocols | Modbus TCP, PROFINET, EtherNet/IP and similar | Often built into vision systems; fieldbuses such as PROFIBUS or DeviceNet usually need gateway modules |
 | Robot interfaces | Part position and orientation in robot coordinates | Needs hand eye calibration |
 | MES and traceability links | Serial numbers, results, images | Plan data volumes and retention |
+| OPC UA | Jobs, recipes, results and system state in a common, vendor neutral model | OPC 40100-1 (2019) defines control, recipes and results for machine vision, and OPC 40100-2 (2024) asset management and condition monitoring. Use it for data, not for hard real-time triggers or rejects |
 
 **Reject timing.** If the reject station is downstream, the decision must follow the part. Use encoder counts or time stamps rather than fixed delays, so rejects stay correct when the conveyor changes speed, stops or restarts (see [10.4](#104-robust-image-acquisition-and-synchronisation)).
 
@@ -1627,13 +1686,16 @@ A working inspection depends as much on how the system is built and connected as
 
 | Interface | Cable length | Data rate | Frame grabber | Notes |
 |---|---|---|---|---|
-| GigE Vision (1 GigE) | About 100 m, more with switches or fibre | Below about 110 MB/s | No | Most common; low cost; GenICam; PTP synchronisation; needs good network hardware |
-| USB3 Vision | Below about 5 m (more with active or optical cables) | Below about 350 MB/s | No | Simple and fast for short distances; connectors need locking solutions |
-| Camera Link | About 7 to 15 m | Up to about 850 MB/s | Yes | Long established; version 2.0 adopts GenICam; no CRC data integrity check |
-| CoaXPress | Up to about 100 m on coax | Above about 2,400 MB/s with multiple links | Yes | Very fast, long cables, power over coax |
-| Camera Link HS | About 15 m copper, 300 m fibre | Above about 2,000 MB/s | Yes | Built-in error correction with automatic resend |
+| GigE Vision, 1 GigE | About 100 m, more with switches or fibre | About 115 MB/s | No | Low cost and widely used; GenICam; power over Ethernet; PTP synchronisation |
+| GigE Vision, 2.5, 5 and 10 GigE | Up to about 100 m on suitable copper, more on fibre | About 280, 570 and 1,150 MB/s | No | Same software as 1 GigE; cameras run hotter and CPU load rises |
+| GigE Vision, 25 GigE and above | Short copper, or fibre | About 2,900 MB/s at 25 GigE | No, but needs a suitable network card | GigE Vision 3.0 (May 2026) adds optional RDMA streaming (RoCEv2), which writes images to memory with little CPU load. Camera and card must both support it |
+| USB3 Vision | About 3 to 5 m (more with active or optical cables) | About 350 to 400 MB/s | No | Simple and fast for short distances; use locking connectors |
+| CoaXPress 2.x (CXP-12) | About 30 to 40 m at full speed, longer at lower speeds | About 1,250 MB/s per cable; about 5,000 MB/s with four | Yes | Very fast; low, predictable latency; power and trigger over coax |
+| Camera Link HS | About 15 m copper, 300 m fibre | Above about 2,000 MB/s **(2016 figure)** | Yes | Built-in error correction with automatic resend |
+| Camera Link | About 7 to 15 m | Up to about 850 MB/s | Yes | Long established, now mainly for existing systems; no CRC data integrity check |
+| MIPI CSI-2 (embedded) | Usually well under 1 m | Depends on lanes and processor | No | Lowest cost and size for a camera built into a product; needs driver work for each processor |
 
-All figures are **(2016 figures)**. Faster versions (10 GigE and above, higher CoaXPress speeds, newer USB generations) have since become common, so `[CONFIRM]` against current specifications. Legacy interfaces (FireWire, analogue, parallel digital) still exist in installed systems but are not recommended for new designs. Broadcast and security interfaces (SDI, HDMI, ONVIF, UVC) lack machine vision features such as asynchronous triggering. Interface choice is usually settled by the required data rate and cable length.
+Rates are approximate usable figures after protocol overhead. Confirm the camera's real frame rate over the chosen link `[CONFIRM]`. Legacy interfaces (FireWire, analogue, parallel digital) still exist in installed systems but are not recommended for new designs. Broadcast and security interfaces (SDI, HDMI, ONVIF, UVC) lack machine vision features such as asynchronous triggering. Interface choice is usually settled by the required data rate and cable length.
 
 **Data rate check:** `data rate ≈ pixels per frame × bytes per pixel × frames per second` (add the number of cameras sharing a link). Leave headroom.
 
@@ -1690,6 +1752,26 @@ Intermittent faults are often caused by acquisition design, not algorithms. Desi
 - Use **user roles and passwords**, and log every change of parameters or jobs with who, what and when. Regulated industries such as pharmaceuticals require this (for example 21 CFR Part 11 in the United States). Some systems centralise audit trails for all vision stations in a factory.
 - Plan **spare processing capacity** and a **maintenance process**: lens and window cleaning, lighting checks (LED ageing), reference part checks, calibration verification and controlled software or model updates.
 - **Feasibility first.** Run sample evaluations on real good and defective parts before committing. Decide early whether to build in-house (more control and knowledge, needs training and support) or use a turnkey integrator for complex systems.
+
+### 10.8 Regulation and cyber security
+
+This is orientation, not legal advice. Dates were checked in December 2026. Ask a specialist how each rule applies to your system, and check UK rules separately.
+
+| EU rule | Key date | Why it matters to vision systems |
+|---|---|---|
+| **Machinery Regulation** (EU) 2023/1230 | Replaces the Machinery Directive from 20 January 2027 | Applies to machines that include vision. Covers safety software and protection against tampering |
+| **Cyber Resilience Act** (EU) 2024/2847 | Vulnerability and incident reporting since 11 September 2026; most duties from 11 December 2027 | Cameras, vision computers and software sold in the EU are likely to count as products with digital elements |
+| **AI Act** (EU) 2024/1689, as amended by (EU) 2026/1744 | High risk duties postponed to 2 December 2027 (stand-alone systems) and 2 August 2028 (AI within regulated products) | Ordinary product inspection is not normally high risk. AI that acts as a safety component, or that monitors and evaluates workers, may be |
+
+**An inspection camera is not a safety device.** Guarding people needs certified safety components and a safety assessment (for example to ISO 13849-1 or IEC 62061), however good the detection is.
+
+**Basic security measures**
+
+- Put vision systems on their own network segment, with no direct internet access. GigE Vision cameras have little or no built-in access control.
+- Change default passwords, close unused services, and control remote support access.
+- Keep a list of the software components and versions in each system, and agree who supplies security updates and for how long.
+- Back up recipes, models and calibration files offline, and test the restore.
+- Images can contain people, customer parts or export controlled designs. Agree where they are stored and who can see them, especially with cloud training.
 
 [↑ Back to contents](#contents)
 
@@ -1909,12 +1991,27 @@ For aerospace alloys (aluminium, titanium, nickel superalloys) and their specifi
 
 **Key requirements for credible metrology**
 
-- **Traceable calibration** to artefacts with documented uncertainty. Relevant standards include the ISO 10360 series (acceptance and reverification of CMMs, including parts for optical distance sensors and imaging probing systems) and VDI/VDE 2634 for optical 3D measuring systems. `[CONFIRM]` current editions and which apply to your customers.
-- **Measurement system analysis.** Perform gauge repeatability and reproducibility (Gauge R&R) and report measurement uncertainty. A common guideline is that measurement uncertainty should be a small fraction of the tolerance (for example one tenth to one fifth). `[CONFIRM]` customer specific rules.
+- **Traceable calibration** to artefacts with documented uncertainty. Relevant standards include the ISO 10360 series (acceptance and reverification of CMMs, including parts for optical distance sensors and imaging probing systems) and ISO 10360-13:2021, which covers optical 3D coordinate measuring systems such as structured light scanners. VDI/VDE 2634 parts 2 and 3, still quoted on many datasheets, have been withdrawn, with ISO 10360-13 recommended in their place. Figures from the two are not directly comparable. `[CONFIRM]` which apply to your customers.
+- **Measurement system analysis.** Perform gauge repeatability and reproducibility (Gauge R&R) and report measurement uncertainty. A common guideline is that measurement uncertainty should be a small fraction of the tolerance (for example one tenth to one fifth). `[CONFIRM]` customer specific rules. For Gauge R&R, the usual automotive guideline is: under 10% of tolerance is acceptable, 10 to 30% may be acceptable depending on the application, and over 30% is not. The number of distinct categories should be 5 or more.
 - **Temperature control** and thermal compensation. Parts and metrology frames expand with temperature.
 - **Fixturing and datum definition** consistent with the drawing, evaluated against **GD&T** (ISO 1101 or ASME Y14.5).
 - **Surface preparation** (matte spray, targets) where needed, with documented effect on measurement.
 - **Software.** Point cloud registration (best fit, datum based), feature fitting (planes, cylinders, spheres), deviation maps, and reporting.
+
+**Uncertainty budget: worked example.** A camera measures a 100 mm aluminium part with a tolerance of ±0.05 mm.
+
+| Source | Standard uncertainty |
+|---|---|
+| Repeatability | 0.003 mm |
+| Calibration artefact | 0.002 mm |
+| Temperature (±2 °C, not compensated) | 0.003 mm |
+| Edge position change with lighting and surface | 0.003 mm |
+| **Combined** (square root of the sum of squares) | **0.0056 mm** |
+| **Expanded, k = 2** (about 95% confidence) | **0.011 mm** |
+
+The expanded uncertainty is about 11% of the 0.1 mm tolerance band. Repeatability alone would have suggested about half that. A Gauge R&R study does not reveal a constant offset, so check against a calibrated artefact as well.
+
+**Deciding pass or fail near the limit.** A reading just inside the limit may belong to a part that is just outside. ISO 14253-1 gives decision rules: to prove conformity, shrink the acceptance limits by a **guard band** based on the uncertainty. In the example, using the full 0.011 mm means accepting only readings within ±0.039 mm. Agree the rule with the customer before the trial.
 
 **Accuracy versus repeatability versus resolution.** Resolution is the smallest increment displayed. Repeatability is the scatter of repeated measurements. Accuracy (trueness) is the closeness to the true value. A system can have fine resolution but poor accuracy.
 
@@ -2078,17 +2175,17 @@ Two principles shape every aerospace application:
 
 | Standard or programme | What it covers | Relevance to vision |
 |---|---|---|
-| AS9100 / EN 9100 | Aerospace quality management system | Control of monitoring and measuring resources, including software used for product acceptance; FOD prevention provisions |
+| AS9100 / EN 9100, moving to IA9100 | Aerospace quality management system. IA9100:2026 was published in December 2026 as the successor to AS9100; the transition plan is expected in 2027 | Control of monitoring and measuring resources, including software used for product acceptance; FOD prevention provisions. Work to the edition in your contract until the transition is confirmed |
 | AS9102 / EN 9102 | First article inspection (FAI) | Vision and 3D results can provide FAI measurement evidence when the method is validated |
 | AS9145 | Advanced product quality planning and production part approval (APQP/PPAP) | Measurement system analysis and process capability evidence |
 | AS9132 / EN 9132 | Data Matrix quality requirements for metallic part marking (dot peen, laser, electrochemical etch) | Marking verification and validation for DPM reading |
-| ISO/IEC 16022 and ISO/IEC TR 29158 | Data Matrix symbology; DPM quality guidance | Code reading and grading |
+| ISO/IEC 16022 and ISO/IEC 29158:2025 | Data Matrix symbology; DPM quality grading | Code reading and grading |
 | AS9146 and NAS 412 | FOD prevention programme requirements and guidance | Vision based FOD and closure checks as programme controls |
 | Nadcap (administered by PRI) | Industry accreditation of special processes such as NDT, welding, heat and chemical treatment, coatings and composites | A vision system used inside an accredited process (for example FPI evaluation) falls under that process's procedures and audits |
 | ASTM E1417 and ASTM E3022 | Liquid penetrant practice; requirements for UV-A LED lamps | E1417 requires UV-A irradiance of at least 1,000 µW/cm² at the examination surface and limits ambient visible light; E3022 covers LED UV-A lamps `[CONFIRM]` current editions |
 | NAS 410 / EN 4179 | Qualification and certification of NDT personnel | Who may interpret or accept NDT results |
 | AWS D17.1 | Fusion welding for aerospace applications | Weld acceptance criteria, including visual criteria `[CONFIRM]` applicability |
-| ISO 10360 series, VDI/VDE 2634 | Acceptance and verification of CMMs and optical 3D systems | Proving optical metrology performance |
+| ISO 10360 series, including ISO 10360-13:2021 | Acceptance and verification of CMMs and optical 3D systems | Proving optical metrology performance (see [12.2](#122-dimensional-measurement-and-cmm-style-tasks) on VDI/VDE 2634) |
 | ISO 23952 (QIF) | Quality Information Framework for metrology data exchange | Linking measurements to model based definitions and the digital thread |
 | MIL-HDBK-1823A | Reliability assessment of NDE systems (probability of detection) | Method for demonstrating detection capability, for example a90/95 flaw size |
 
@@ -2098,7 +2195,7 @@ Customer and prime contractor specifications often add their own requirements `[
 
 1. **Define the role** in the quality plan: process monitor, inspection aid with human disposition, or acceptance authority. Acceptance authority needs the strongest evidence.
 2. **Define acceptance criteria from the controlling documents** (drawing, specification, NDT procedure), not from what the system can easily detect.
-3. **Demonstrate detection capability** with probability of detection (POD) studies on seeded defect or reference parts, reporting the smallest flaw size reliably detected (for example a90/95). Report false call rates in production terms.
+3. **Demonstrate detection capability** with probability of detection (POD) studies on seeded defect or reference parts, reporting the smallest flaw size reliably detected (for example a90/95). Report false call rates in production terms. A quick demonstration at one flaw size needs 29 detections out of 29 independent flaws to show 90% POD with 95% confidence; a single miss raises the number to 46 (section [18.2](#182-acceptance-criteria-and-validation)).
 4. **Demonstrate measurement capability** with uncertainty budgets and Gauge R&R against traceable artefacts.
 5. **Keep acceptance logic deterministic and explainable.** A common pattern: AI finds candidate defects, classical tools measure them, and documented rules or an authorised inspector decide. Store the images and heatmaps behind every decision.
 6. **Control configuration.** Version the software, models, recipes, lighting settings and calibration. Any change triggers documented impact assessment and revalidation before release.
@@ -2201,7 +2298,7 @@ START: Where is the flaw?
 |---|---|---|---|
 | Fine surface cracks, bare metal | Fluorescent penetrant; magnetic particle on ferromagnetic steel | Eddy current | Smeared metal or residual coating closes the crack to penetrant |
 | Surface cracks under paint | Eddy current array | ACFM | Conductive or uneven metallic coatings disturb the signal |
-| Crack depth sizing | ACFM (surface-breaking); TFM or phased array | Eddy current with matched reference cracks | Inclined and clustered cracks are hard to size |
+| Crack depth sizing | ACFM (surface-breaking); TFM, phased array or TOFD | Eddy current with matched reference cracks | Inclined and clustered cracks are hard to size |
 | Cracks in threads and at stress raisers | ACFM or shaped eddy current probes | Magnetic particle after disassembly (steel) | Probe must reach the root |
 | Pitting and corrosion on an exposed surface | Laser scanning or structured light | Contact gel imaging, eddy current array | Optical methods measure the coating, not the metal |
 | Hidden corrosion and wall loss | Ultrasonic thickness or corrosion mapping | EMAT, low frequency or pulsed eddy current | Pit tips can be missed by a coarse scan |
@@ -2238,11 +2335,28 @@ The physical principle largely decides which flaws can be found and whether a co
 
 The formula ignores coil size, lift-off and part thickness, so real reach is often less, especially with small probes. Use it to choose a starting frequency, then prove depth on a reference block.
 
+The eddy currents also **lag in phase** by about one radian (57°) for each standard depth, and the measured signal turns by roughly twice that because the effect travels down and back. This is how an operator, or an algorithm, separates deep flaws from shallow ones and from lift-off. Keep the phase, not only the amplitude, when recording data for AI.
+
 ![Log chart of eddy current penetration depth against frequency for titanium, magnesium, aluminium and ferromagnetic steel](images/eddy-current-depth.svg)
 
 **Ultrasonic wavelength.** Wavelength is sound velocity divided by frequency. A common rule of thumb is that a flaw needs to be about half a wavelength or larger to be detected reliably. At 5 MHz, longitudinal waves are about 1.2 mm long in steel and 1.3 mm in aluminium, and shear waves in steel about 0.65 mm. Raising the frequency improves resolution but increases attenuation, particularly in coarse-grained castings and composites.
 
+**Ultrasonic beam: near field and spread.** Close to the probe the sound pressure rises and falls irregularly, so sizing there is unreliable. For a round probe this near field ends at about `N = D² ÷ (4 × wavelength)`, and beyond it the beam widens by a half angle of `sin γ = 1.22 × wavelength ÷ D`. A 10 mm, 5 MHz probe on steel has a near field of about 21 mm and a half angle of about 8°. A larger probe or higher frequency gives a narrower beam but a longer near field. A delay line or dual element probe helps with thin parts, and phased arrays can only focus within the near field of their active aperture.
+
 **CT resolution.** Voxel size is roughly the detector pixel pitch divided by the geometric magnification, and a feature normally needs to span several voxels. Larger parts sit further from the source, so magnification falls: small parts can be scanned finely, large parts cannot.
+
+**Radiographic sharpness.** The focal spot blurs edges by `Ug = focal spot × (part to detector ÷ source to part)`. A 1 mm spot, 1,000 mm from the flaw with the detector 50 mm behind it, gives 0.05 mm of blur. Keep the detector close to the part, or use a micro focus source when magnifying. Prove image quality on every set-up with an image quality indicator (IQI).
+
+**Thermography time and depth.** Heat reaches a flaw at depth z after roughly `t ≈ z² ÷ α`, where α is the thermal diffusivity. Twice the depth takes four times as long, and contrast falls sharply. Calculated from typical properties:
+
+| Material (assumed diffusivity) | 1 mm | 2 mm | 4 mm |
+|---|---|---|---|
+| CFRP, through thickness (0.42 mm²/s) | 2.4 s | 9.5 s | 38 s |
+| Titanium alloy (2.9 mm²/s) | 0.34 s | 1.4 s | 5.5 s |
+| Steel (12 mm²/s) | 0.08 s | 0.33 s | 1.3 s |
+| Aluminium alloy (50 mm²/s) | 0.02 s | 0.08 s | 0.32 s |
+
+This is why thermography suits composites, and why aluminium needs a short, powerful flash and a camera running at hundreds of frames per second. As a rule of thumb, a flaw should be at least about twice as wide as it is deep.
 
 ![A small part near the source has high magnification; a large part further away has low magnification](images/ct-magnification.svg)
 
@@ -2325,6 +2439,8 @@ For borescope measurement, about ±0.05 mm is achievable only under ideal condit
 | **FMC / TFM** | Records every transmit and receive pair, then focuses at every image point | Sharper images and better flaw characterisation | Data heavy; result depends on the chosen wave path. ISO 23865 assumes homogeneous, isotropic material |
 | **Plane wave (PWI) and phase coherence imaging (PCI)** | PWI speeds up TFM; PCI uses signal phase rather than amplitude | Faster scans; small or diffraction-type indications | Newer, so fewer procedures and codes |
 | **Dual array (pitch-catch)** | Separate transmit and receive arrays | Near-surface flaws and noisy materials | Needs a host instrument; probe size |
+| **Time of flight diffraction (TOFD)** | Separate transmitter and receiver either side of a weld; times the weak signals diffracted from the flaw tips | Measuring crack height accurately in thick welds, with little dependence on flaw angle | Dead zones at both surfaces; coarse grain hides the weak signals; usually paired with pulse echo or phased array |
+| **Guided waves** | Low frequency waves travel tens of metres along pipe or plate from one position | Screening long or buried pipe for metal loss | Screening only: follow up with local thickness checks. Range falls with coatings, soil and fittings |
 | **EMAT** | Generates sound in the metal electromagnetically, with no couplant | Hot, rough or coated surfaces, thickness, guided waves | Conductive or ferromagnetic metals only; weak signal that falls quickly with lift-off |
 | **Air-coupled UT** | No liquid couplant | Sandwich panels and light composites | Large losses at the air boundary; poor for dense metals |
 
@@ -2342,6 +2458,7 @@ For borescope measurement, about ±0.05 mm is achievable only under ideal condit
 - **Finds:** porosity, voids, inclusions, wall thickness variation, assembly errors. CT also gives internal dimensions and comparison with CAD.
 - **Strengths:** full volume, unaffected by paint, no line of sight needed, intuitive images. CT is a strong reference for checking what other methods report, and a source of geometry for simulation.
 - **Limitations:** a tight crack shows only when it lies close to the beam direction (DR) or opens wider than the voxel size allows (CT). Thick steel limits penetration. CT is a fixed installation with limits on part size and weight, and radiation controls apply.
+- **Common misreading:** a clean radiograph does not prove the absence of cracks. Detection falls quickly once the crack plane tilts more than about 10° from the beam, so take more than one angle or add ultrasonics.
 - **Before choosing CT:** check scan envelope, payload and penetration for each part.
 
 ##### Thermography and shearography
@@ -2430,6 +2547,10 @@ Key as in section [1](#1-how-to-use-this-guide): ●●● strong, ●● good, 
 - Keep the raw signal (A-scan, impedance plane, 16-bit image). Screenshots with a colour map lose information.
 - Real defects are scarce. Use seeded flaws and simulation for training, but keep real flaws for the test set.
 - Validate with POD and false call rate (section [13.5](#135-quality-standards-certification-and-validation)), not only mAP or IoU.
+- Decide whether the software **assists** a qualified inspector or **replaces** the decision. The evidence needed is very different. ASTM E3327 gives guidance on qualifying assisted defect recognition for digital radiography, and does not cover systems with no human review.
+- ENIQ Recommended Practice 13 (2021) describes how to qualify NDT systems that use machine learning. It was written for the nuclear industry but is a useful model elsewhere.
+- Freeze the model for qualified inspection. A model that keeps learning in service is no longer the one that was qualified.
+- Watch for **automation bias**: inspectors tend to accept what the software marks and look less hard elsewhere. Test the inspector and software together, not the software alone.
 - Published progress is strongest in nuclear ultrasonic testing, where AI has been used in qualified inspections. Do not assume that this evidence transfers to another part or sector.
 
 ### 14.7 Emerging NDT technologies
@@ -2465,8 +2586,11 @@ Editions were checked in December 2026 through publishers' and resellers' public
 | ACFM | ASTM E2261/E2261M | Examination of welds |
 | Ultrasonic | ASTM E2375; ASTM E2700 | Wrought products; phased array testing of welds |
 | Ultrasonic arrays | [ISO 23865:2021](https://www.iso.org/standard/78034.html); [ISO 18563-1:2022](https://www.iso.org/standard/82513.html) | General use of FMC/TFM; phased array instrument verification |
+| Ultrasonic, TOFD | [ISO 16828:2025](https://www.iso.org/standard/86368.html); [ISO 10863:2020](https://www.iso.org/standard/75443.html) | General principles for detection and sizing; use on welds |
 | Ultrasonic, composites | [ASTM E2580-24](https://store.astm.org/e2580-24.html) | Flat panel composites and sandwich core in aerospace |
 | Radiography and CT | [ASTM E1742/E1742M-23](https://store.astm.org/e1742_e1742m-23.html); ASTM E2698; ASTM E1570; ISO 15708 (parts 1 to 4) | Radiographic practice; digital detector arrays; fan beam CT; CT terminology, principles, operation and qualification |
+| Radiography of welds | [ISO 17636-2:2022](https://www.iso.org/standard/78320.html) | X-ray and gamma techniques with digital detectors |
+| AI and assisted evaluation | [ASTM E3327/E3327M-21](https://store.astm.org/e3327_e3327m-21.html); [ENIQ RP 13](https://snetp.eu/wp-content/uploads/2021/06/ENIQ_RP13_Issue1.pdf) | Assisted defect recognition in digital radiography; qualification of NDT systems that use machine learning |
 | Thermography | [ASTM E2582-21(2025)](https://store.astm.org/e2582-21r25.html) | Flash thermography of aerospace composite panels and repairs |
 | Shearography | [ASTM E2581-14(2023)](https://store.astm.org/e2581-14r23.html) | Aerospace polymer composites and sandwich core |
 | Resonance | [ASTM E2534-20(2025)](https://store.astm.org/e2534-20r25.html) | PCRT with swept sine input |
@@ -2618,7 +2742,7 @@ Relative ratings, not currency values. Convert to real figures from vendor quote
 | Time of flight | Lower resolution depth map (mostly below VGA in 2016, megapixel emerging) | High frame rate | Millimetre to centimetre class; centimetre repeatability over about 1 m was typical in 2016 |
 | Photometric stereo | Pixel level relief | Several exposures | Good relative detail, weaker absolute height |
 | Deflectometry | High sensitivity to slope | Several patterns | Very sensitive to small form errors |
-| TDI line scan | Up to about 16K pixels per line **(2016 figure)** | Up to 256 integration stages for high line rates in low light **(2016 figure)** | Needs speed matched within about 2 to 4% |
+| TDI line scan | Up to about 16K pixels per line, line rates up to 1 MHz | Up to 256 integration stages for high line rates in low light **(2016 figure)** | Needs speed matched within about 2 to 4% |
 | LWIR thermal (microbolometer) | Typically 320 × 240 or 640 × 480, megapixel emerging **(2016 figure)** | Video rates | Temperature accuracy depends on emissivity and black body calibration |
 | High speed cameras | Megapixel | Above 1,000 fps, recorded to camera memory **(2016 figure)** | Not a measurement class |
 | Liquid lenses | Not applicable | Refocus in about 1.4 to 15 ms | Repeatable focus under software control |
@@ -2674,6 +2798,19 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 
 ![Overlapping score distributions for good and bad parts, with a threshold splitting false rejects from escapes](images/decision-threshold.svg)
 
+**How many parts prove it?** A system that catches all 20 defects in a trial has not proved 100% detection. With 95% confidence it has shown only about 86%. The number of *different* bad parts needed depends on the claim and on how many are missed:
+
+| Detection rate to prove (95% confidence) | Bad parts needed, none missed | Bad parts needed, one missed |
+|---|---|---|
+| 90% | 29 | 46 |
+| 95% | 59 | 93 |
+| 99% | 299 | 473 |
+| 99.9% | 2,995 | 4,742 |
+
+Ten images of one defect count as one sample, not ten. The same table works for false rejects: 299 good parts with none rejected shows a false reject rate below 1%. Choose defects at the smallest size that matters, because easy defects prove nothing about hard ones.
+
+**Rare defects change what a reject means.** Take 10,000 parts, 1% of them bad, with 95% detection and a 2% false reject rate. The system catches 95 of the 100 bad parts and rejects 198 good ones, so only about one reject in three is really bad. Plan for re-inspection, and do not judge the system by the share of rejects that prove good.
+
 **Recommended validation steps**
 1. Build a **golden set** of good, bad and borderline parts, labelled by agreement of several experts.
 2. Keep a **hold out test set** separate from tuning or training data.
@@ -2692,7 +2829,8 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | Ignoring part presentation variation | False rejects | Fixturing, alignment, normalisation |
 | Training AI only on lab samples | Fails in production | Collect data across real conditions |
 | Unrepresentative or noisy labels | Poor model, hard to diagnose | Written defect catalogue, multi annotator review |
-| Testing on training data | Overstated accuracy | Strict hold out sets, time based splits |
+| Testing on training data, or on other images of the same parts | Overstated accuracy | Strict hold out sets, split by part, batch or date |
+| Claiming a detection rate from a handful of defects | Escapes appear in production | Size the trial from the claim (section [18.2](#182-acceptance-criteria-and-validation)) |
 | Unmanaged changes (new lot, supplier, lens) | Silent performance drop | Change control and reference checks |
 | Treating colour cameras as spectrophotometers | Inaccurate colour judgements | Calibrate and verify against an instrument |
 | Using 3D sensors on unsuitable surfaces | Noisy or missing data | Test materials early, consider matte coatings, other modalities |
@@ -2718,6 +2856,7 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **Advanced coaxial** | Coaxial lighting with an extra reflection chamber for more even light on uneven reflective surfaces |
 | **AE** | Acoustic emission |
 | **AFP / ATL** | Automated fibre placement / automated tape laying |
+| **Airy disc** | Smallest spot a perfect lens can form, set by diffraction |
 | **AOI** | Automated optical inspection |
 | **AoLP** | Angle of linear polarisation |
 | **AS9100 / EN 9100** | Aerospace quality management system standard |
@@ -2730,6 +2869,7 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **BSI** | Back side illuminated sensor, with wiring behind the photodiode |
 | **CIS** | Contact image sensor: line sensor with 1:1 rod lens array, as long as the object |
 | **CMM** | Coordinate measuring machine |
+| **CNR** | Contrast to noise ratio: defect contrast divided by noise |
 | **Collimated light** | Light whose rays are parallel, giving sharp edges and revealing shallow dents |
 | **Couplant** | Liquid or gel that carries ultrasound between probe and part |
 | **CRC** | Cyclic redundancy check, used to detect corrupted image data packets |
@@ -2754,6 +2894,7 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **Flat field correction (FFC)** | Per pixel gain and offset correction for sensor non-uniformity and uneven lighting |
 | **FMC / TFM** | Full matrix capture / total focusing method (ultrasonic arrays) |
 | **FOD** | Foreign object debris |
+| **Foundation model** | Large network pretrained on very broad data and adapted to many tasks |
 | **FOV** | Field of view |
 | **FPI** | Fluorescent penetrant inspection |
 | **Full well capacity** | Maximum charge a pixel can hold; limits dynamic range and SNR |
@@ -2761,10 +2902,12 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **GenICam** | Generic software interface standard for cameras across all physical interfaces |
 | **GigE Vision / USB3 Vision / CoaXPress / Camera Link (HS)** | Machine vision camera interface standards |
 | **Global shutter** | All pixels exposed at the same time (suited to motion) |
+| **Guard band** | Margin taken off a tolerance limit to allow for measurement uncertainty |
 | **HDR** | High dynamic range imaging |
 | **Hyperspectral** | Many narrow contiguous spectral bands per pixel |
 | **InGaAs** | Indium gallium arsenide, the usual SWIR detector material (about 900 to 1700 nm) |
 | **IoU** | Intersection over union, overlap measure for boxes and masks |
+| **IQI** | Image quality indicator, a test piece that proves radiographic sensitivity |
 | **LiDAR** | Light detection and ranging |
 | **Lift-off** | Gap between an electromagnetic probe and the metal, including any coating |
 | **Lumogen coating** | Fluorescent sensor coating that converts UV to visible light |
@@ -2779,6 +2922,7 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **MT / PT / UT** | Magnetic particle, penetrant and ultrasonic testing |
 | **Nadcap** | Industry accreditation programme for aerospace special processes, administered by PRI |
 | **NDT / NDE** | Non-destructive testing / evaluation |
+| **Near field** | Zone close to an ultrasonic probe where sound pressure varies irregularly |
 | **NIR / SWIR / LWIR** | Near, short wave and long wave infrared |
 | **OCR / OCV** | Optical character recognition / verification |
 | **Overdrive** | Pulsing an LED above its continuous current rating for higher brief intensity |
@@ -2788,6 +2932,7 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **PCRT** | Process compensated resonance testing |
 | **Photometric stereo** | Surface shape from images under different lighting directions |
 | **POD** | Probability of detection |
+| **POD curve** | Probability of detection plotted against flaw size |
 | **Powell lens** | Optic that produces a laser line of uniform intensity |
 | **PQ** | Panoptic quality metric |
 | **PRNU** | Photo response non-uniformity: pixel to pixel gain differences under uniform light |
@@ -2795,6 +2940,7 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **Push broom** | Line by line scanning imaging spectrograph |
 | **QE** | Quantum efficiency: fraction of photons converted to electrons |
 | **QIF** | Quality Information Framework (ISO 23952) for metrology data |
+| **RDMA** | Remote direct memory access: network data written to memory with little CPU load |
 | **ROI** | Region of interest: the part of the sensor that is read out or analysed |
 | **Rolling shutter** | Rows exposed at slightly different times (can distort motion) |
 | **RVI** | Remote visual inspection, usually by borescope |
@@ -2808,6 +2954,7 @@ Ask these questions at the start. The answers narrow technology choice quickly.
 | **TDI** | Time delay integration line scan sensor |
 | **Telecentric lens** | Lens with constant magnification over depth and no perspective error |
 | **ToF** | Time of flight |
+| **TOFD** | Time of flight diffraction, an ultrasonic method that sizes flaws from signals diffracted at their tips |
 | **UV-A** | Long wave ultraviolet, about 315 to 400 nm, used to excite penetrant dyes |
 | **VNIR** | Visible and near infrared, about 400 to 1000 nm |
 
@@ -2822,7 +2969,7 @@ Complete these before the guide is used externally.
 ### 20.1 Actions
 
 1. **Confirm indicative figures** (sensor sizes, line rates, accuracies, spectral ranges) against current vendor datasheets and the team's equipment.
-2. **Confirm standards and editions** cited (ISO 10360 series, VDI/VDE 2634, ISO/IEC print and code grading, ISO 1101 or ASME Y14.5) and which apply to your sectors.
+2. **Confirm standards and editions** cited (ISO 10360 series, ISO/IEC print and code grading, ISO 1101 or ASME Y14.5) and which apply to your sectors.
 3. **Replace relative cost ratings** with price ranges where the team has quotes.
 4. **Add the team's own capability evidence** (equipment, software, past projects) using the table below.
 5. **Confirm data volume guidance** for supervised and anomaly detection models from pilot experience.
@@ -2835,6 +2982,7 @@ Complete these before the guide is used externally.
 12. **Confirm aerospace requirements** for each target customer: applicable standards and editions (13.5), customer specifications, Nadcap scope, whether vision results may be used for acceptance, POD targets, and image and data retention periods.
 13. **Confirm material data** used in 13.1 (thermal expansion of the specific alloys and layups).
 14. **Confirm NDT content** in section [14](#14-non-destructive-testing-ndt-technologies): quoted figures, standards editions, and the readiness views in 14.7.
+15. **Review the regulation summary** in section [10.8](#108-regulation-and-cyber-security) with a compliance specialist, and add the equivalent UK position.
 
 ### 20.2 Marker register
 
@@ -2844,23 +2992,21 @@ Every `[CONFIRM]` and **(2016 figure)** marker outside this section, by subsecti
 |---|---|---|---|
 | [4.0.1](#401-sensor-technologies) Sensor technologies | – | 1 | CCD versus CMOS |
 | [4.3](#43-polarised-cameras) Polarised cameras | 1 | – | Indicative performance |
-| [4.4](#44-line-scan-cameras-line-scanners) Line scan cameras (line scanners) | 1 | 2 | Indicative performance; Why line scan; TDI (time delay and integration) |
+| [4.4](#44-line-scan-cameras-line-scanners) Line scan cameras (line scanners) | 1 | 1 | Indicative performance; TDI (time delay and integration) |
 | [4.5](#45-hyperspectral-imaging-and-multispectral) Hyperspectral imaging (and multispectral) | 2 | – | Indicative performance; Composite and resin cure applications |
 | [4.6](#46-other-spectral-and-thermal-options-swir-nir-uv-thermal) Other spectral and thermal options (SWIR, NIR, UV, thermal) | – | 1 | LWIR |
 | [4.7.1](#471-structured-light-fringe-projection) Structured light (fringe projection) | 1 | – | Indicative performance |
 | [4.7.2](#472-laser-line-triangulation-profilers) Laser line triangulation (profilers) | 1 | – | Indicative performance |
 | [4.7.5](#475-time-of-flight-tof) Time of flight (ToF) | – | 1 | Handbook context (2016 figure) |
 | [4.7.6](#476-photometric-stereo) Photometric stereo | 1 | 1 | Speed and size |
-| [4.8](#48-specialist-cameras) Specialist cameras | – | 2 | High speed cameras; Ultra high resolution |
+| [4.8](#48-specialist-cameras) Specialist cameras | – | 1 | High speed cameras |
 | [5.4](#54-resolution-and-optics-sizing) Resolution and optics sizing | 1 | – | Pixels per feature |
 | [5.5](#55-lens-types) Lens types | – | 2 | Standard resolution fixed focal (entocentric); High resolution fixed focal |
-| [5.9](#59-illumination-safety) Illumination safety | 1 | – | Lasers |
-| [7](#7-traditional-machine-vision) Traditional machine vision | 1 | – | Reading versus grading |
 | [8.2](#82-classification) Classification | 1 | – | Data guidance (indicative) |
 | [8.6](#86-ocr-and-code-reading) OCR and code reading | 1 | – | Print and code grading standards |
 | [8.7](#87-anomaly-detection-unsupervised-and-semi-supervised) Anomaly detection (unsupervised and semi supervised) | 1 | – | Number of good images for training |
 | [8.9](#89-ai-practicalities) AI practicalities | 1 | – | Lifecycle |
-| [10.3](#103-camera-interfaces-and-standards) Camera interfaces and standards | 1 | 1 | Interface data rates |
+| [10.3](#103-camera-interfaces-and-standards) Camera interfaces and standards | 1 | 1 | Real frame rate over the link; Camera Link HS |
 | [12.2](#122-dimensional-measurement-and-cmm-style-tasks) Dimensional measurement and CMM style tasks | 2 | – | Traceable calibration; Measurement system analysis |
 | [13.1](#131-aerospace-materials-and-how-they-image) Aerospace materials and how they image | 1 | – | Temperature matters for measurement |
 | [13.2](#132-defect-types-and-how-to-detect-them) Defect types and how to detect them | 1 | – | Coating and surface treatment issues |
@@ -2874,7 +3020,7 @@ Every `[CONFIRM]` and **(2016 figure)** marker outside this section, by subsecti
 | [14.7](#147-emerging-ndt-technologies) Emerging NDT technologies | 1 | – | Readiness views |
 | [14.8](#148-ndt-standards-qualification-and-safety) NDT standards, qualification and safety | 1 | – | Standards editions |
 | [16](#16-cost-complexity-and-maturity) Cost, complexity and maturity | 1 | – | Pricing assumptions |
-| [17](#17-performance-summary-indicative) Performance summary (indicative) | – | 4 | TDI line scan; LWIR thermal (microbolometer); High speed cameras |
+| [17](#17-performance-summary-indicative) Performance summary (indicative) | – | 3 | TDI line scan; LWIR thermal (microbolometer); High speed cameras |
 
 ### 20.3 Team capability mapping template
 
@@ -2913,6 +3059,12 @@ Every `[CONFIRM]` and **(2016 figure)** marker outside this section, by subsecti
 - STEMMER IMAGING, *The Imaging & Vision Handbook*, 2016/17 edition (preview). Used for the v0.2 additions on illumination, optics, cameras, line scan, specialist and 3D cameras, acquisition and interfaces, software tools, computers, cabling and system integration. Product names from the handbook are not reproduced; figures from it are marked **(2016 figure)** where they are likely to have changed.
 - Standards information checked for the aerospace section (v0.3): [SAE AS9132B, Data Matrix Quality Requirements for Parts Marking](https://saemobilus.sae.org/content/AS9132B); [EN 9132:2017 (BSI summary)](https://knowledge.bsigroup.com/products/aerospace-series-quality-management-systems-data-matrix-quality-requirements-for-parts-marking); [SAE AS9146, FOD Prevention Program](https://saemobilus.sae.org/content/AS9146); [ASTM E3022, LED UV-A lamps for penetrant and magnetic particle testing](https://store.astm.org/e3022-26.html); [ASTM E2297, UV-A and visible light sources and meters](https://store.astm.org/e2297-23.html).
 - NDT principles for section 14 (v0.4): general NDT practice; [EMAT performance and lift-off (open access paper)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7570755/); [Barkhausen noise and grinding burn (open access paper)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10004644/); [HSE, industrial radiography](https://www.hse.gov.uk/radiation/ionising/indradiography.htm). Standards are linked where they are used in section 14. Most were checked from public listings and summaries, not full documents.
+- Checked for the technical review (v0.5), mostly from public listings, press releases and abstracts, not full standards:
+  - Cameras and interfaces: [EMVA 1288 release 4.0](https://www.emva.org/press/new-release-4-0-of-emva-1288-standard-for-camera-characterization/); [GigE Vision 3.0 FAQ (A3)](https://www.automate.org/vision/blogs/gige-vision-3-0-standard-answers-to-frequently-asked-questions-faq); [16K TDI camera at 1 MHz](https://www.teledynevisionsolutions.com/company/news/dalsa/teledyne-unveils-the-first-16k-tdi-line-scan-camera-with-a-1-megahertz-line-rate/); [105 MP global shutter sensor](https://www.vision-systems.com/cameras-accessories/image-sensors/news/55320450/sony-to-release-new-high-speed-high-resolution-sensor); [5.3 MP SWIR sensor](https://www.sony.eu/presscentre/sony-semiconductor-solutions-to-release-swir-image-sensor-for-industrial-applications-with-industry-leading-532-effective-megapixels); [OPC UA for machine vision](https://reference.opcfoundation.org/specs/OPC-40100-1).
+  - Codes, metrology and safety: [ISO/IEC 15415:2024](https://www.iso.org/standard/76876.html); [ISO/IEC 15416:2025](https://www.iso.org/standard/83390.html); [ISO/IEC 29158:2025](https://www.iso.org/standard/87123.html); [ISO 10360-13:2021](https://www.iso.org/standard/74957.html) and [DIN note on VDI/VDE 2634](https://www.dinmedia.de/de/norm/din-en-iso-10360-13/341772652); [IEC 60825-1:2014](https://webstore.iec.ch/en/publication/3587).
+  - AI: [MVTec AD 2](https://arxiv.org/abs/2503.21622); [AnomalyDINO](https://arxiv.org/abs/2405.14529); [SAM 3](https://github.com/facebookresearch/sam3); [Ultralytics licence](https://www.ultralytics.com/license).
+  - Validation: [NASA on the 29 of 29 method](https://ntrs.nasa.gov/citations/20110015149).
+  - Regulation and quality: [Machinery Regulation](https://osha.europa.eu/en/legislation/directive/regulation-20231230eu-machinery); [Cyber Resilience Act dates](https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/cyber-resilience-act-reporting-obligations-take-effect-on-11-september-2026-102nzmk); [AI Act changes](https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai); [IA9100:2026](https://www.webdisclosure.com/press-release/iaqg-publishes-ia91002026-lWH0SGOxHjO); [mercury lamps in GB](https://www.legislation.gov.uk/uksi/2023/658/made).
 - General aerospace NDT, metrology and quality practice.
 - General machine vision, metrology and machine learning practice for the remaining content (v0.1). Figures are indicative and need confirmation as listed in section [20](#20-open-items-for-the-team).
 

@@ -20,6 +20,35 @@ function pyramid(r, a) {
 }
 
 export const calculators = {
+  samples: (el) => frame(el, {
+    title: 'How many parts prove it?',
+    fields: [
+      { id: 'solve', label: 'Calculate', value: 'n', options: [['n', 'Parts needed, from a target'], ['rate', 'What a finished trial has proved']] },
+      { id: 'rate', label: 'Detection rate to prove', unit: '%', when: (v) => v.solve === 'n', min: 50, max: 99.99, step: 0.1, value: 95 },
+      { id: 'n', label: 'Different bad parts tested', when: (v) => v.solve === 'rate', min: 1, max: 100000, log: true, value: 20 },
+      { id: 'missed', label: 'Bad parts missed', min: 0, max: 50, step: 1, value: 0 },
+      { id: 'conf', label: 'Confidence', value: '0.95', options: [['0.9', '90%'], ['0.95', '95%: usual'], ['0.99', '99%']] },
+    ],
+    formula: 'chance of this few misses, if the real rate were lower ≤ 1 − confidence     none missed: n = ln(1 − confidence) ÷ ln(rate)',
+    note: 'Exact binomial method. Parts must be independent and typical: ten images of one defect count as one. For false rejects, enter good parts and wrong rejects instead.',
+  }, (v) => {
+    const missed = Math.round(v.missed), conf = +v.conf, sure = `${fmt(conf * 100)}% confidence`;
+    if (v.solve === 'n') {
+      const need = c.samplesNeeded(v.rate / 100, conf, missed);
+      return {
+        results: [['Different bad parts needed', need.toLocaleString('en-GB'), true], ['If one more is missed', c.samplesNeeded(v.rate / 100, conf, missed + 1).toLocaleString('en-GB')]],
+        ok: [`${need.toLocaleString('en-GB')} bad parts with ${missed || 'none'} missed proves ${fmt(v.rate, 4)}% detection with ${sure}.`],
+        warn: [need > 1000 && 'Few projects can collect this many real defects. Consider a lower claim for the camera plus a second, independent check.'],
+      };
+    }
+    const n = Math.round(v.n);
+    if (missed > n) return { warn: ['More parts missed than tested. Check the numbers.'] };
+    return {
+      results: [['Proved detection rate', `at least ${fmt(c.provedRate(n, missed, conf) * 100)}%`, true], ['Rate seen in the trial', `${fmt(((n - missed) / n) * 100)}%`]],
+      warn: [n < 29 && 'A small trial. Even with no misses, fewer than 29 parts cannot prove 90% detection with 95% confidence.'],
+    };
+  }),
+
   camera: (el) => frame(el, {
     title: 'Camera and lens analysis',
     fields: [
@@ -84,17 +113,12 @@ export const calculators = {
       { id: 'solve', label: 'Calculate', value: 'fov', options: [['fov', 'Field of view, from a lens'], ['f', 'Focal length, from a field of view']] },
       { id: 'sensor', label: 'Sensor size, one axis', unit: 'mm', min: 1, max: 60, step: 0.1, value: 8.8 },
       { id: 'a', label: 'Working distance', unit: 'mm', min: 20, max: 10000, log: true, value: 500 },
-      { id: 'f', label: 'Focal length (used for field of view)', unit: 'mm', min: 2, max: 300, log: true, value: 25 },
-      { id: 'fov', label: 'Field of view (used for focal length)', unit: 'mm', min: 1, max: 10000, log: true, value: 150 },
+      { id: 'f', label: 'Focal length', when: (v) => v.solve === 'fov', unit: 'mm', min: 2, max: 300, log: true, value: 25 },
+      { id: 'fov', label: 'Field of view you need', when: (v) => v.solve === 'f', unit: 'mm', min: 1, max: 10000, log: true, value: 150 },
     ],
     formula: 'FOV = sensor × (a − f) ÷ f     f = a × sensor ÷ (FOV + sensor)',
     note: 'Thin lens estimate, with distance measured from the lens itself. Check real lenses with the maker’s data.',
   }, (v) => {
-    for (const [id, on] of [['f', v.solve === 'fov'], ['fov', v.solve === 'f']]) {
-      const i = ['solve', 'sensor', 'a', 'f', 'fov'].indexOf(id);
-      const row = el.querySelectorAll('.mv-field')[i];
-      if (row) row.hidden = !on;
-    }
     const f = v.solve === 'fov' ? v.f : c.lens.focalLength(v.sensor, v.fov, v.a);
     if (v.a <= f * 1.05) return { warn: ['The working distance must be longer than the focal length, or no image forms. Move back or choose a shorter lens.'], svg: ' ' };
     const fov = c.lens.fieldOfView(v.sensor, f, v.a);

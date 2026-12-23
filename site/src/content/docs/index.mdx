@@ -15,13 +15,15 @@ hero:
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-## Work it out
+## What do you want to do?
 
 <CardGrid>
-  <LinkCard title="Technology selector" description="Up to five questions, then a shortlist with reasons." href="tools/selector/" />
-  <LinkCard title="Calculators" description="Resolution, lenses, depth of field, motion blur, stereo, eddy current and CT." href="tools/calculators/" />
+  <LinkCard title="Inspect or measure something visible" description="Answer a few questions and get a shortlist of cameras and 3D sensors." href="tools/selector/#type=vision" />
+  <LinkCard title="Find hidden flaws or tight cracks" description="Answer a few questions and get a shortlist of NDT methods." href="tools/selector/#type=ndt" />
+  <LinkCard title="Size a camera and lens" description="Calculators for resolution, lenses, depth of field, motion blur, 3D and NDT." href="tools/calculators/" />
   <LinkCard title="Compare technologies" description="Put two to four side by side." href="tools/compare/" />
-  <LinkCard title="Simulators" description="Move the light, set a threshold and see what the camera sees." href="tools/simulators/" />
+  <LinkCard title="See how lighting and thresholds work" description="Simulators: move the light and watch what the camera sees." href="tools/simulators/" />
+  <LinkCard title="Test yourself" description="Fourteen short questions with explanations." href="tools/quiz/" />
 </CardGrid>
 
 ## Learn a topic
@@ -32,7 +34,7 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   <LinkCard title="AI methods" href="guide/ai-methods-for-detection-and-classification/" />
   <LinkCard title="Non-destructive testing" href="guide/non-destructive-testing-ndt-technologies/" />
   <LinkCard title="Build and validate a system" href="guide/validation-pitfalls-and-scoping-checklist/" />
-  <LinkCard title="Test yourself" description="Eight short questions." href="tools/quiz/" />
+  <LinkCard title="Glossary" href="guide/glossary-and-abbreviations/" />
 </CardGrid>
 
 :::caution[Draft]

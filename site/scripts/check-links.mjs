@@ -22,7 +22,8 @@ for (const [file, text] of html) {
     let target = path.slice(repo.length + 2);
     if (target === '' || target.endsWith('/')) target += 'index.html';
     if (!existsSync(join(dist, target))) problems.push(`${file}: ${ref}`);
-    else if (url.hash && ids.has(target) && !ids.get(target).has(decodeURIComponent(url.hash.slice(1)))) problems.push(`${file}: ${ref} (no such heading)`);
+    // "#type=ndt" is a tool setting, not a heading.
+    else if (url.hash && !url.hash.includes('=') && ids.has(target) && !ids.get(target).has(decodeURIComponent(url.hash.slice(1)))) problems.push(`${file}: ${ref} (no such heading)`);
   }
 }
 if (problems.length) { console.error([...new Set(problems)].join('\n')); process.exit(1); }

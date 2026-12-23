@@ -1,5 +1,5 @@
-import { chooseNdt, chooseVision } from './rules.js';
-import { data, h, link, uid } from './ui.js';
+import { chooseNdt, chooseVision, relevant, steps } from './rules.js';
+import { base, copyLink, data, h, link, progress } from './ui.js';
 
 const Q = {
   type: ['Can a camera see the feature?', [['vision', 'Yes, or it might with the right light', 'Defects, sizes, shape, colour, codes'], ['ndt', 'No, it is hidden or too tight', 'Tight cracks, flaws under paint, internal flaws']]],
@@ -12,9 +12,8 @@ const Q = {
   coating: ['Is there paint on it?', [['none', 'None, or it can be removed'], ['stays', 'Yes, and it must stay on']]],
   place: ['Where will you inspect?', [['lab', 'In a laboratory or cell'], ['site', 'On site, by hand']]],
 };
-const steps = (a) => (!a.type ? ['type'] : a.type === 'ndt' ? ['type', 'zone', 'material', 'coating', 'place'] : ['type', 'goal', 'finish', 'motion', ...(a.goal === 'form' ? ['size'] : [])]);
-
-const PAGES = {
+/** Guide page for each technology in the tables. */
+export const PAGES = {
   'Monochrome area scan': '41-monochrome-cameras', 'Colour area scan': '42-colour-cameras', 'Polarised camera': '43-polarised-cameras',
   'Line scan (mono or colour)': '44-line-scan-cameras-line-scanners', 'TDI line scan': '44-line-scan-cameras-line-scanners', 'Contact image sensor (CIS)': '44-line-scan-cameras-line-scanners',
   'Hyperspectral (VNIR, SWIR)': '45-hyperspectral-imaging-and-multispectral', 'NIR or SWIR imaging': '46-other-spectral-and-thermal-options-swir-nir-uv-thermal', 'Thermal and active thermography': '46-other-spectral-and-thermal-options-swir-nir-uv-thermal',
@@ -40,33 +39,33 @@ const next = {
 };
 
 export function selector(host) {
-  // Answers live in the address, so a result can be bookmarked or shared.
-  const read = () => {
-    const p = new URLSearchParams(location.hash.slice(1)), a = {};
-    for (let go = true; go;) {
-      go = false;
-      for (const s of steps(a)) if (!a[s] && Q[s][1].some(([v]) => v === p.get(s))) { a[s] = p.get(s); go = true; }
-    }
-    return a;
-  };
+  // Answers live in the address, so a result can be bookmarked or shared and the Back button undoes an answer.
+  const allowed = (id, value) => Q[id][1].some(([v]) => v === value);
+  const read = () => relevant(Object.fromEntries(new URLSearchParams(location.hash.slice(1))), allowed);
+  const address = (a) => (Object.keys(a).length ? `#${new URLSearchParams(a)}` : location.pathname);
   let answers = read();
+  let editing = null;
   const live = h('div', { class: 'mv-sr', 'aria-live': 'polite' });
   const body = h('div');
-  const save = () => { history.replaceState(null, '', Object.keys(answers).length ? `#${new URLSearchParams(answers)}` : location.pathname); draw(true); };
+  const save = (next) => {
+    editing = null;
+    answers = relevant(next, allowed);
+    if (address(answers) !== (location.hash || location.pathname)) history.pushState(null, '', address(answers));
+    draw(true);
+  };
+  addEventListener('popstate', () => { editing = null; answers = read(); draw(true); });
 
-  function question(id, number, current) {
-    const name = uid('q');
+  /** Earlier answers as small buttons. Changing one keeps the others where they still apply. */
+  const summary = (ids) => h('ul', { class: 'mv-answers', 'aria-label': 'Your answers' }, ids.map((id) => {
+    const chosen = Q[id][1].find(([v]) => v === answers[id])[1];
+    return h('li', {}, h('button', { type: 'button', 'aria-label': `Change answer. ${Q[id][0]} ${chosen}`, onclick: () => { editing = id; draw(true); } },
+      h('small', {}, Q[id][0]), h('span', {}, chosen), h('span', { class: 'mv-edit' }, 'Change')));
+  }));
+
+  function question(id) {
     const [title, options] = Q[id];
-    if (!current) {
-      const chosen = options.find(([v]) => v === answers[id])[1];
-      return h('div', { class: 'mv-answered' }, h('span', {}, `${number}. ${title} `, h('strong', {}, chosen)), h('button', { type: 'button', class: 'mv-link', 'aria-label': `Change: ${title}`, onclick: () => {
-        const order = steps(answers);
-        for (const s of order.slice(order.indexOf(id))) delete answers[s];
-        save();
-      } }, 'Change'));
-    }
-    return h('fieldset', { class: 'mv-question' }, h('legend', { tabindex: '-1', id: name }, `${number}. ${title}`),
-      h('div', { class: 'mv-options' }, options.map(([v, label, hint]) => h('button', { type: 'button', onclick: () => { answers[id] = v; save(); } }, label, hint && h('small', {}, hint)))));
+    return h('fieldset', { class: 'mv-question' }, h('legend', { tabindex: '-1' }, title),
+      h('div', { class: 'mv-options' }, options.map(([v, label, hint]) => h('button', { type: 'button', class: answers[id] === v ? 'mv-chosen' : '', 'aria-current': answers[id] === v && 'true', onclick: () => save({ ...answers, [id]: v }) }, label, hint && h('small', {}, hint)))));
   }
 
   const dots = (n) => '●'.repeat(n) + '○'.repeat(3 - n);
@@ -78,10 +77,12 @@ export function selector(host) {
     const cards = top.map((t) => h('li', { class: tied(t) ? 'mv-best' : '' },
       h('div', { class: 'mv-card-head' }, h('a', { href: link(PAGES[t.name]) }, t.name), h('span', { class: 'mv-chip' }, tied(t) ? 'Best match' : 'Also consider')),
       t.parts.length > 0 && h('ul', { class: 'mv-reasons' }, t.parts.map((p) => h('li', {}, h('span', { class: 'mv-dots', 'aria-label': `${p.score} out of 3` }, dots(p.score)), ` ${p.col}${p.note ? ` (${p.note})` : ''}`)))));
-    const calc = `${link('41-monochrome-cameras').split('/guide/')[0]}/tools/calculators/`;
+    const calc = `${base}/tools/calculators/`;
+    const compare = `${base}/tools/compare/#${new URLSearchParams({ set: ndt ? 'ndt' : 'vision', pick: top.map((t) => t.name).join('|') })}`;
     return h('div', { class: 'mv-shortlist' },
       h('h3', { tabindex: '-1' }, top.length ? 'Shortlist to investigate' : 'No single technology fits'),
       top.length ? h('ol', {}, cards) : h('p', {}, 'Every technology in the tables is weak on at least one of these needs. Change an answer, or combine two technologies.'),
+      top.length > 1 && h('p', {}, h('a', { class: 'mv-button', href: compare }, `Compare these ${top.length} side by side`)),
       !ndt && h('p', {}, h('strong', {}, 'Lighting to try first: '), LIGHT[answers.finish], ' ', h('a', { href: link('52-lighting-choices-by-surface-type') }, 'More on lighting')),
       ndt && h('p', { class: 'mv-warn' }, '⚠ This is a starting point only. A qualified NDT specialist must choose and prove the method for your part.'),
       h('p', {}, h('strong', {}, 'Next: '), next[ndt ? 'ndt' : 'vision'].flatMap(([label, s], i) => [i ? ' · ' : '', h('a', { href: s === 'calc' ? calc : link(s) }, label)])),
@@ -90,10 +91,16 @@ export function selector(host) {
 
   function draw(moveFocus) {
     const order = steps(answers);
-    const current = order.find((s) => !answers[s]);
-    const shown = order.filter((s) => answers[s]);
-    body.replaceChildren(...shown.map((s, i) => question(s, i + 1, false)), current ? question(current, shown.length + 1, true) : results(),
-      ...(shown.length ? [h('button', { type: 'button', class: 'mv-link', onclick: () => { answers = {}; save(); } }, 'Start again')] : []));
+    const current = editing ?? order.find((s) => !answers[s]);
+    const shown = order.filter((s) => answers[s] && s !== current);
+    const known = answers.type === 'ndt' || answers.goal;
+    body.replaceChildren(...(current
+      ? [!editing && progress(order.indexOf(current) + 1, known ? order.length : null), question(current), shown.length > 0 && summary(shown)].filter(Boolean)
+      : [summary(shown), results()]),
+    h('div', { class: 'mv-bar mv-foot' },
+      editing && h('button', { type: 'button', class: 'mv-link', onclick: () => { editing = null; draw(true); } }, 'Keep my answer'),
+      !current && copyLink(() => address(answers), 'Copy link to this result'),
+      Object.keys(answers).length > 0 && h('button', { type: 'button', class: 'mv-link', onclick: () => save({}) }, 'Start again')));
     if (moveFocus) { body.querySelector('legend, h3')?.focus(); live.textContent = current ? '' : 'Shortlist ready'; }
   }
   host.replaceChildren(h('section', { class: 'mv-tool mv-selector', 'aria-label': 'Technology selector' }, body, live));

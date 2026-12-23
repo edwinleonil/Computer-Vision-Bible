@@ -6,6 +6,16 @@ export function rating(cell) {
   return { score: (cell.match(/●/g) ?? []).length, note: /\(([^)]+)\)/.exec(cell)?.[1] ?? '' };
 }
 
+/** The questions to ask, in order, given the answers so far. */
+export const steps = (a) => (!a.type ? ['type'] : a.type === 'ndt' ? ['type', 'zone', 'material', 'coating', 'place'] : ['type', 'goal', 'finish', 'motion', ...(a.goal === 'form' ? ['size'] : [])]);
+
+/** Keeps the answers that still apply, for example after an earlier answer changes. */
+export function relevant(answers, allowed = () => true) {
+  const kept = {};
+  for (let id; (id = steps(kept).find((s) => !(s in kept) && answers[s] && allowed(s, answers[s])));) kept[id] = answers[id];
+  return kept;
+}
+
 const table = (d) => d.rows.map((r) => ({ name: r.name, get: (col) => {
   const i = d.columns.indexOf(col);
   if (i < 0) throw new Error(`Column not in the guide: ${col}`);
